@@ -1,0 +1,138 @@
+{
+  "min_wcag_contrast_overall": 4.58,
+  "seasons": [
+    {
+      "season": "True Spring",
+      "crosswalk_12": "True Spring (12-Season Core)",
+      "pocket_card": "01_True_Spring_Pocket_Card.png",
+      "cheat_sheet": "01_True_Spring_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 5.64,
+      "status": "PASS"
+    },
+    {
+      "season": "Warm Spring",
+      "crosswalk_12": "True Spring / Warm Spring",
+      "pocket_card": "02_Warm_Spring_Pocket_Card.png",
+      "cheat_sheet": "02_Warm_Spring_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.67,
+      "status": "PASS"
+    },
+    {
+      "season": "Light Spring",
+      "crosswalk_12": "Light Spring",
+      "pocket_card": "03_Light_Spring_Pocket_Card.png",
+      "cheat_sheet": "03_Light_Spring_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 5.13,
+      "status": "PASS"
+    },
+    {
+      "season": "Bright Spring",
+      "crosswalk_12": "Bright Spring",
+      "pocket_card": "04_Bright_Spring_Pocket_Card.png",
+      "cheat_sheet": "04_Bright_Spring_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 5.56,
+      "status": "PASS"
+    },
+    {
+      "season": "True Summer",
+      "crosswalk_12": "True Summer (12-Season Core)",
+      "pocket_card": "05_True_Summer_Pocket_Card.png",
+      "cheat_sheet": "05_True_Summer_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.74,
+      "status": "PASS"
+    },
+    {
+      "season": "Cool Summer",
+      "crosswalk_12": "True Summer / Cool Summer",
+      "pocket_card": "06_Cool_Summer_Pocket_Card.png",
+      "cheat_sheet": "06_Cool_Summer_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.66,
+      "status": "PASS"
+    },
+    {
+      "season": "Light Summer",
+      "crosswalk_12": "Light Summer",
+      "pocket_card": "07_Light_Summer_Pocket_Card.png",
+      "cheat_sheet": "07_Light_Summer_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.91,
+      "status": "PASS"
+    },
+    {
+      "season": "Soft Summer",
+      "crosswalk_12": "Soft Summer",
+      "pocket_card": "08_Soft_Summer_Pocket_Card.png",
+      "cheat_sheet": "08_Soft_Summer_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.71,
+      "status": "PASS"
+    },
+    {
+      "season": "True Autumn",
+      "crosswalk_12": "True Autumn (12-Season Core)",
+      "pocket_card": "09_True_Autumn_Pocket_Card.png",
+      "cheat_sheet": "09_True_Autumn_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 5.04,
+      "status": "PASS"
+    },
+    {
+      "season": "Warm Autumn",
+      "crosswalk_12": "True Autumn / Warm Autumn",
+      "pocket_card": "10_Warm_Autumn_Pocket_Card.png",
+      "cheat_sheet": "10_Warm_Autumn_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.86,
+      "status": "PASS"
+    },
+    {
+      "season": "Soft Autumn",
+      "crosswalk_12": "Soft Autumn",
+      "pocket_card": "11_Soft_Autumn_Pocket_Card.png",
+      "cheat_sheet": "11_Soft_Autumn_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.59,
+      "status": "PASS"
+    },
+    {
+      "season": "Deep Autumn",
+      "crosswalk_12": "Deep Autumn",
+      "pocket_card": "12_Deep_Autumn_Pocket_Card.png",
+      "cheat_sheet": "12_Deep_Autumn_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 5.58,
+      "status": "PASS"
+    },
+    {
+      "season": "True Winter",
+      "crosswalk_12": "True Winter (12-Season Core)",
+      "pocket_card": "13_True_Winter_Pocket_Card.png",
+      "cheat_sheet": "13_True_Winter_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.59,
+      "status": "PASS"
+    },
+    {
+      "season": "Cool Winter",
+      "crosswalk_12": "True Winter / Cool Winter",
+      "pocket_card": "14_Cool_Winter_Pocket_Card.png",
+      "cheat_sheet": "14_Cool_Winter_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.97,
+      "status": "PASS"
+    },
+    {
+      "season": "Bright Winter",
+      "crosswalk_12": "Bright Winter",
+      "pocket_card": "15_Bright_Winter_Pocket_Card.png",
+      "cheat_sheet": "15_Bright_Winter_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.82,
+      "status": "PASS"
+    },
+    {
+      "season": "Deep Winter",
+      "crosswalk_12": "Deep Winter",
+      "pocket_card": "16_Deep_Winter_Pocket_Card.png",
+      "cheat_sheet": "16_Deep_Winter_Cheat_Sheet.pdf",
+      "min_wcag_contrast": 4.79,
+      "status": "PASS"
+    }
+  ],
+  "quick_cards_count": 16,
+  "full_cards_count": 16,
+  "total_pocket_pngs": 32,
+  "min_full_card_label_px": 24,
+  "lookbook_pages_each": 2
+}

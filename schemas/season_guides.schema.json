@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "season_guides.json (F6)",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "required": ["review_status", "hair", "makeup", "gems_accessories", "outfit_boards"],
+    "properties": {
+      "review_status": { "type": "string", "enum": ["pending", "approved", "changes_requested"] },
+      "hair": {
+        "type": "object",
+        "required": ["shades", "ask_your_colourist", "test_with_caution"],
+        "properties": {
+          "shades": { "type": "array", "minItems": 8, "maxItems": 8 },
+          "ask_your_colourist": { "type": "array", "minItems": 3, "maxItems": 3 },
+          "test_with_caution": { "type": "array", "minItems": 3, "maxItems": 3 }
+        }
+      },
+      "makeup": {
+        "type": "object",
+        "required": ["lip", "blush", "eye"],
+        "properties": {
+          "lip": { "type": "array", "minItems": 4, "maxItems": 4 },
+          "blush": { "type": "array", "minItems": 3, "maxItems": 3 },
+          "eye": { "type": "array", "minItems": 3, "maxItems": 3 }
+        }
+      },
+      "gems_accessories": {
+        "type": "object",
+        "required": ["gems", "metal_finishes", "frames_scarves"],
+        "properties": {
+          "gems": { "type": "array", "minItems": 6, "maxItems": 6 },
+          "metal_finishes": { "type": "array", "minItems": 3, "maxItems": 3 },
+          "frames_scarves": { "type": "array", "minItems": 3, "maxItems": 3 }
+        }
+      },
+      "outfit_boards": { "type": "array", "minItems": 4, "maxItems": 4 }
+    }
+  }
+}

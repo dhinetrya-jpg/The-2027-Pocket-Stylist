@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "glowup.v2.results saved results array (F7)",
+  "type": "array",
+  "maxItems": 20,
+  "items": {
+    "type": "object",
+    "required": [
+      "schemaVersion",
+      "id",
+      "createdAt",
+      "appVersion",
+      "season",
+      "runnerUp",
+      "confidence",
+      "method",
+      "candidates",
+      "votes",
+      "lighting",
+      "castFixApplied",
+      "sampledHex",
+      "note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "schemaVersion": { "type": "integer", "const": 2 },
+      "id": { "type": "string", "minLength": 4, "maxLength": 64 },
+      "createdAt": { "type": "string", "minLength": 10 },
+      "appVersion": { "type": "string", "minLength": 2 },
+      "season": { "type": "string", "minLength": 3 },
+      "runnerUp": { "type": "string", "minLength": 3 },
+      "confidence": { "type": "string", "enum": ["Clear", "Leaning", "Close call"] },
+      "method": { "type": "string", "enum": ["settle-it", "manual"] },
+      "candidates": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } },
+      "votes": {
+        "type": "object",
+        "required": ["A", "B", "tie"],
+        "properties": {
+          "A": { "type": "integer", "minimum": 0 },
+          "B": { "type": "integer", "minimum": 0 },
+          "tie": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "lighting": { "type": "string", "maxLength": 80 },
+      "castFixApplied": { "type": "boolean" },
+      "sampledHex": {
+        "oneOf": [
+          { "type": "null" },
+          {
+            "type": "object",
+            "required": ["skin", "hair", "eye", "lip"],
+            "properties": {
+              "skin": { "type": ["string", "null"] },
+              "hair": { "type": ["string", "null"] },
+              "eye": { "type": ["string", "null"] },
+              "lip": { "type": ["string", "null"] }
+            }
+          }
+        ]
+      },
+      "note": { "type": "string", "maxLength": 200 }
+    }
+  }
+}

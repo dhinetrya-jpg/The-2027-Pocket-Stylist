@@ -1,0 +1,315 @@
+CAPSULE GLOW STUDIO · 2027 EDITION · MODULE 04
+AI Personal Stylist Prompt Vault (12 Prompts)
+Privacy-First Rule: Share sampled hex codes from the Studio Hex Sampler or garment descriptions—never your face
+photo. Any skin depth can suit any season.
+12 Copy-Ready Styling Prompts (Synced with /app/ & Studio)
+1. Four-Hex 16-Season Shortlist & Tie-Breaker Check
+When to use: When you have sampled your four local hex codes (cheek, hair, iris, lip) in the Studio Hex Sampler and want a
+structured starting shortlist.
+Inputs: Four sampled hex codes (cheek skin, hair, eye iris, lip), lighting label, cast-fix status, and the 16-season reference.
+Treat this as subjective self-guided styling—never a clinical or consultant service. Rules: share hex codes not 
+the face; any skin depth can suit any season; do not default brown or deep skin to Deep Autumn or Deep Winter; 
+olive can pair with warm or cool palettes.
+Sampled hexes: skin (cheek) {{SKIN_HEX}}, hair {{HAIR_HEX}}, eye (iris) {{EYE_HEX}}, lip {{LIP_HEX}}.
+Lighting label: {{LIGHTING_LABEL}} ({{CAST_FIX_NOTE}}).
+Use the hexes only to gauge relative lightness and contrast alongside my real drape observations—never infer 
+undertone from pixels alone. Give my top two candidate seasons from the 16-season list with a confidence label 
+(Clear / Leaning / Close call), plus one daylight fabric tie-breaker and one lip-family tie-breaker.
+2. Buy or Skip? Online Cart Checker
+When to use: Before paying for clothes, eyewear, or makeup online.
+Inputs: Item colour/fabric description (or hex from Colour Match), your season block, and budget.
+Treat this as subjective styling. Any skin depth can suit any season. Item: [COLOUR HEX/NAME, FABRIC & 
+SILHOUETTE]. My palette: [PASTE MY 40-COLOUR SEASON BLOCK]. Context: [PRICE, OCCASION, OWNED PAIRINGS]. Return 
+Palette Fit (In Palette / Close / Style with Caution), Placement (near face vs. bottom/bag/shoe), 3 Closet 
+Pairings, and a BUY / SKIP / BUFFER recommendation.
+3. 24-Piece Capsule Wardrobe Architect
+When to use: Planning a cohesive seasonal capsule around your real work and weekend week.
+Inputs: Climate, weekly schedule, budget, owned staples, and your season block.
+Build a practical 24-piece capsule around [CLIMATE & WEEKLY SCHEDULE] using [PASTE MY SEASON BLOCK] and keeping my 
+owned staples [LIST ITEMS]. Group into Tops, Bottoms, Layers, Occasionwear, Footwear, and Bags—using Power 
+Neutrals for coats/trousers/bags and Core or Accent colours near the collar.
+4. Style-With-Caution & Cultural Garment Buffer
+When to use: Wearing a beloved, uniform, bridal, or culturally meaningful garment outside your core palette.
+Inputs: Garment colour/type, occasion, and your season block.
+I am wearing [GARMENT & COLOUR] for [OCCASION] while honouring my [PASTE MY SEASON BLOCK] harmony. Suggest 3 
+concrete ways to frame or buffer my neckline using my Power Neutrals, best metal finishes, scarves/layers, and lip 
+family.
+5. 7-Day Carry-On Travel Packing Matrix
+When to use: Packing light with maximum outfit combinations and zero orphan items.
+Inputs: Destination weather, trip length, activities, and your season block.
+Create a 10-item carry-on packing list for [DESTINATION, DAYS & ACTIVITIES] anchored in 2 Power Neutrals, 2 Core 
+Shades, and 1 Accent Shade from [PASTE MY SEASON BLOCK]. List 10 complete daytime/evening outfits from those 10 
+pieces.
+---PAGE---
+6. Makeup Shade Family In-Store Tester Guide
+When to use: Testing lip, blush, and eye shade families in natural daylight without guessing.
+Inputs: Preferred finish (sheer/satin/velvet), occasion, and your season block.
+Using [PASTE MY SEASON BLOCK], translate my lip, blush, and eyeshadow shade families into practical daylight 
+swatching cues on the back of my hand. Focus strictly on shade families and undertone—do not invent brand or SKU 
+names.
+7. Salon Colourist Tone & Dimension Brief
+When to use: Preparing clear, photo-free tone notes to discuss with your hairstylist.
+Inputs: Natural hair depth, maintenance preference, and your season block.
+Write a concise visual brief to show my hairstylist based on [NATURAL DEPTH & MAINTENANCE LEVEL] and [PASTE MY 
+SEASON BLOCK]. Describe flattering tonal reflections, face-framing placement, and tones to test with caution—using 
+zero chemical or formula instructions.
+8. Wedding, Festive & Special-Occasion Outfit Builder
+When to use: Planning guest, bridal, festive, or formal outfits with metal, gem, and lip harmony.
+Inputs: Event dress code, cultural traditions, weather, and your season block.
+Design 3 head-to-toe occasion outfits for [EVENT & CULTURAL/DRESS CODE] using [PASTE MY SEASON BLOCK]. Specify 
+garment shade, accent colour, metal finish, gemstone family, shoe/bag neutral, and lip harmony.
+9. Closet Audit Action Plan (After F8 Scan)
+When to use: Turning your Closet Audit results and Wardrobe Gaps into tidy rail combinations.
+Inputs: List of Close/Outside items + Wardrobe Gap shades from Closet Audit, and your season block.
+Here are my Closet Audit items marked Close/Outside [LIST ITEMS] and my missing Core Shades [LIST GAPS] for [PASTE 
+MY SEASON BLOCK]. Show me how to pair the Close/Outside pieces with buffers I already own, and pick the top 2 gap 
+colours that unlock the most outfits.
+10. Pattern, Print & Stripe Harmony Check
+When to use: Deciding whether a floral, stripe, check, or paisley print suits your palette.
+Inputs: Background colour, accent colours, print scale/contrast, and your season block.
+Evaluate this print [BACKGROUND SHADE, ACCENT SHADES, CONTRAST LEVEL] against [PASTE MY SEASON BLOCK]. Explain 
+whether the dominant ground colour and contrast level harmonise near my face and how to pair it with a solid 
+layer.
+11. Eyewear, Jewellery & Neckwear Selector
+When to use: Choosing frames, earrings, gemstones, and scarves that sit right on or near your face.
+Inputs: Accessory type, daily style, and your season block.
+Recommend 4 versatile options for [GLASSES / SUNGLASSES / JEWELLERY / SCARF] using [PASTE MY SEASON BLOCK], 
+covering acetate/tortoise tones, metal finishes, and stone/fabric families.
+12. Quarterly Budget & Cost-Per-Wear Priority Planner
+When to use: Planning calm, intentional purchases with low cost-per-wear.
+Inputs: Quarterly budget, top 3 wardrobe gaps, expected wears per month, and your season block.
+Prioritise my wardrobe gaps [LIST GAPS] within a budget of [BUDGET] using [PASTE MY SEASON BLOCK]. Calculate 
+target Cost-Per-Wear from [EXPECTED MONTHLY WEARS] and assign each item to a Power Neutral, Core Colour, or Accent 
+Colour.
+---PAGE---
+Canonical 40-Colour Season Reference Blocks
+True Spring
+True Spring (12-Season Match: True Spring (12-Season Core)) | Warm | Light-Medium | Clear/Luminous
+Core (12) · Fresh Coral #FF6F61, Clear Aqua #2EC4B6, Bright Buttercup #FFD13B, Spring Leaf #6ECB63, Warm Periwinkle 
+#7B8CDE, Peach Blossom #FFAB91, Lagoon Teal #17A2B8, Crisp Watermelon #FF597B, Daffodil Yellow #FFE047, Mint Meadow 
+#4CD99B, Clear Flamingo #FF85A1, Sky Turquoise #48CAE4
+Extended core (8) · Sunlit Nectar #FF6E74, Meadow Clover #00B1AE, Papaya Fizz #6DCA7E, Clear Periwinkle #FF917F, 
+Guava Petal #1FB3C2, Island Lagoon #FF7F8A, Golden Freesia #00CE7A, Fresh Verbena #EF778A
+Accents (8) · Coral Hibiscus #00B3CF, Turquoise Reef #FF585D, Honeybell Tangelo #00C8AB, Spring Grass #3DC75A, Pink 
+Begonia #EE806E, Warm Cornflower #4DA8B4, Pineapple Glow #E47277, Clear Chartreuse #53C78B
+Power neutrals (8) · Ivory #FBF0D6, Honey #E3B975, Canvas #D7BA8D, Wheat #EAD2A4, Caramel #B17843, Golden Navy 
+#344E57, Toasted Almond #FF837F, Warm Dove #55A6A3
+Style with caution (4) · Icy Lilac #DDD5F8, Blue Fuchsia #BD237D, Ash Gray #85868D, Blue Black #151C31
+Metals · Polished Yellow Gold, Light Brushed Gold | Gems · Peridot, Warm Turquoise, Citrine, Peach Moonstone, Coral 
+Cabochon, Honey Amber
+Warm Spring
+Warm Spring (12-Season Match: True Spring / Warm Spring) | Warm | Medium-Deep | Rich/Sun-Baked
+Core (12) · Spiced Pumpkin #CF4B17, Deep Marigold #CC8408, Warm Olive-Lime #5C8F1A, Deep Warm Turquoise #0E7D6F, 
+Burnt Terracotta-Coral #C23B1E, Golden Amber #CC7900, Toasted Apricot #C96220, Mossy Chartreuse #70961C, Copper 
+Persimmon #B94414, Sunlit Ochre #BB7A02, Warm Jade-Teal #146F5D, Roasted Papaya #D75930
+Extended core (8) · Tangerine Zest #E15A15, Marigold Honey #B46E00, Papaya Terracotta #4D9B00, Sunlit Fern #EF5626, 
+Cinnamon Coral #CA6D00, Golden Bamboo #DA6500, Warm Verdigris #60AB14, Nectarine Flame #E4492D
+Accents (8) · Persimmon Glow #BD8500, Spiced Saffron #00795C, Tropical Lime #D66936, Lagoon Jade #C95204, Amber 
+Poppy #E08600, Sunbaked Melon #5D9836, Golden Citrine #F66725, Warm Peacock #AA7412
+Power neutrals (8) · Vanilla #F9EBCB, Biscuit #E5C69A, Camel #C99356, Butterscotch #B88142, Toast #A36D43, Warm Ink 
+#385456, Oatmeal Cream #CC4D2F, Brushed Bronze #AC7D0A
+Style with caution (4) · Powder Blue #C5D8ED, Plum Smoke #795D79, Paper White #FFFFFF, Blue Gray #6D788A
+Metals · Brushed Yellow Gold, Satin Champagne Gold | Gems · Carnelian, Golden Topaz, Warm Jade, Tiger's Eye, 
+Spessartine Garnet, Turquoise Matrix
+Light Spring
+Light Spring (12-Season Match: Light Spring) | Warm-Neutral | Light | Medium-Light
+Core (12) · Pastel Peach #FBC8B2, Apricot Sorbet #F9B8A0, Cream Jonquil #F9E686, Spring Mint #B2E4B8, Shell Pink 
+#FBD0C4, Pale Aqua #A4E4DD, Soft Coral-Peach #F8A294, Light Pistachio #D2E49B, Lemon Chiffon #FCF0B2, Breeze 
+Turquoise #9ADAE2, Light Salmon-Pink #F9BCB0, Pale Melon #FCE0BE
+Extended core (8) · Apricot Mist #FFE4D1, Buttercup Silk #FFD8C1, Seafoam Glass #E3DFA4, Petal Guava #CCF2C4, 
+Primrose Cream #FFDFD3, Warm Aqua Veil #C2FBF1, Melon Blossom #FFCBC7, Tender Sprout #E9F0C2
+Accents (8) · Coral Chiffon #FDEEC9, Sweet Pea Pink #B2F3F5, Clear Mimosa #E9C1BB, Pastel Lagoon #FCEAD5, Peach 
+Ranunculus #ECCDBE, Dewdrop Mint #FFD6B2, Sunlit Camellia #ECE99A, Light Periwinkle #A4D59B
+Power neutrals (8) · Cream #FBF3DD, Oat #EBD8B5, Pale Camel #D6B68D, Almond #E3CAB2, Light Cocoa #B18A70, Soft Ink 
+#56727C, Whipped Flax #EBD8CD, Warm Pebble #E1CBC5
+Style with caution (4) · Aubergine #482C50, Heavy Rust #943E27, Pitch Black #000000, Dark Olive #48482D
+Metals · Pale Champagne Gold, Polished Light Rose Gold | Gems · Morganite, Aquamarine, Lemon Quartz, Freshwater 
+Cream Pearl, Light Peridot, Rose Quartz
+Bright Spring
+Bright Spring (12-Season Match: Bright Spring) | Warm-Neutral | Medium | Bright/Clear
+Core (12) · Clear Coral #FF6458, Tangerine #FF8C39, Daffodil #FADD37, Apple #87C541, Lagoon #00B6AC, Flamingo 
+#FF6E83, Clear Turquoise #0ABDD0, Scarlet #F33E37, Zest #ECA522, Bright Kiwi #A9D338, Watermelon #F95063, Vivid 
+Jade #12AD76
+Extended core (8) · Electric Papaya #FF4B4F, Sunburst Lime #F05802, Clear Cerise #5ACC31, Tropical Cyan #00AEAE, 
+Vivid Tangerine #FF6770, Luminous Kelly #00B1BC, Bright Begonia #FF4D37, Sunny Cobalt #ADFC51
+Accents (8) · Poppy Punch #FF5676, Laser Guava #39DE84, Vivid Chartreuse #E75B50, Reef Aquamarine #FF6A1C, 
+Dragonfruit Pink #48BC1E, Golden Canary #00BEBE, Emerald Fizz #E76572, Clear Hyacinth #00B0C9
+Power neutrals (8) · Cream White #FFF5DF, Golden Sand #DCB986, Light Tan #C79C71, Espresso #4A3831, Clear Navy 
+#233F60, Warm Stone #A49583, Warm Ivory Silk #FF8082, Crisp Espresso #DA6B36
+Style with caution (4) · Dusty Rose #AF7E87, Muted Sage #899783, Earth Brown #795742, Fog Gray #A0A2AA
+Metals · Polished Champagne Gold, High-Shine Yellow Gold | Gems · Paraiba-Style Teal Tourmaline, Vivid Coral Stone, 
+Imperial Topaz, Emerald Cut Peridot, Clear Citrine, Luminous Pearl
+---PAGE---
+True Summer
+True Summer (12-Season Match: True Summer (12-Season Core)) | Cool | Light-Medium | Soft/Powdery
+Core (12) · Dusty Rose #CE94A8, Misty Sky Blue #96BCE0, Pale Lilac-Gray #BDB4D1, Soft Seafoam #96CEC7, Powder 
+Periwinkle #A2B0DD, Watercolor Pink #DDACC0, Misty Sage-Aqua #9AC0B8, Soft Heather #C1A4C1, Cloud Blue #A7BDDC, 
+Blush Mauve #C59DAB, Faded Wisteria #B4AAD3, Pale Glacier Mint #B1DBD4
+Extended core (8) · Rosewater Mist #BC869F, Hydrangea Blue #94ABCA, Silver Eucalyptus #9788A4, Powder Mauve 
+#8CB4B2, Cool Delphinium #90B2EB, Soft Boysenberry #B38FA2, Seafoam Slate #A6BDB8, Wisteria Haze #B589AB
+Accents (8) · Crushed Raspberry #9EAEC0, Periwinkle Mist #B498A3, Cool Jade Veil #918BB5, Heather Rose #84BCB5, 
+Fjord Blue #E3A0B7, Orchid Smoke #9BCCF9, Bluebell Dust #8F8BA5, Soft Mulberry #A8CAC8
+Power neutrals (8) · Cool Pearl #EDEAF1, Dove #BAC0CF, Soft Navy #3C4D67, Rose Taupe #94818C, Blue Charcoal 
+#485364, Mushroom #A99DA6, Oyster Shell #CBABB3, Smoky Slate #A1BBD1
+Style with caution (4) · Marigold #EDA816, Tomato #E4492E, Orange Copper #B46237, Warm Khaki #A09665
+Metals · Satin Silver, Brushed White Gold | Gems · Rose Quartz, Blue Chalcedony, White Akoya-Style Pearl, 
+Aquamarine, Amethyst Cabochon, Moonstone
+Cool Summer
+Cool Summer (12-Season Match: True Summer / Cool Summer) | Cool | Medium | Crisp/Cool
+Core (12) · Cool Rose-Berry #B8457D, Cornflower Sapphire #3570C2, Crisp Sea-Teal #1F8594, Vivid Wisteria #686FC7, 
+Slate Periwinkle #4A7CB7, Raspberry Rose #C24271, Atlantic Blue #2165A8, Cool Verdigris #248C8A, Orchid Mauve-Rose 
+#AD5094, Cool Cerise #CE4D8E, Iris Blue-Violet #5866B5, Steel Azure #397AA6
+Extended core (8) · Berry Damask #B05A8C, Nordic Cornflower #0074C3, Spruce Marine #007F9B, Cool Cyclamen #6775AB, 
+Iris Slate #0F7FC5, Pomegranate Rose #AC5577, Twilight Denim #5A77B8, Blue Spruce #00858B
+Accents (8) · Wild Boysenberry #A56688, Sapphire Mist #C34495, Cool Amethyst #496ED0, Deep Seafoam #0D759F, Magenta 
+Thistle #BD5E85, Baltic Blue #0080E5, Plum Carnation #488190, Glacier Teal #7678C1
+Power neutrals (8) · Blue White #EFF1F7, Silver Mist #B4BBCB, Cool Slate #5F6680, Blue Navy #39476A, Lilac Taupe 
+#998C9F, Soft Graphite #52536A, Cool Alabaster #A16579, Storm Pewter #677899
+Style with caution (4) · Golden Camel #BF945E, Warm Coral #F5836A, Olive Brown #736239, Strong Apricot #F3A16D
+Metals · Brushed Silver, Satin Platinum | Gems · Blue Sapphire, Rhodolite Garnet, Iolite, Cool Grey Pearl, 
+Tanzanite, Lapis Lazuli
+Light Summer
+Light Summer (12-Season Match: Light Summer) | Cool-Neutral | Light | Soft-Light/Airy
+Core (12) · Chiffon Rose #FDE2F0, Whisper Lilac #EEE8FD, Baby Sky #DEF1FF, Frosted Seafoam #DEFAF6, Ballet Pink 
+#FBE6E9, Cool Mist Mint #D7F1E3, Sheer Orchid #E2D6F0, Ice Periwinkle #E2EAFF, Hydrangea Mist #D5D7F2, Pastel Peony 
+#F6D0E1, Porcelain Pink #ECDFEC, Cloud Aqua #D9EFF3
+Extended core (8) · Tulle Rose #DFCDD3, Baby Hydrangea #D7D0E1, Crystal Seafoam #D4E1E8, Sweet Lavender #D6E9E4, 
+Cool Carnation #DEC3C4, Morning Sky #C7D7CE, Misty Ice Mint #F7E4FF, Pale Wisteria #EBF3FF
+Accents (8) · Ballet Peony #CDD0E0, Powder Periwinkle-Ice #E3C2CD, Soft Melon-Rose #D0C9D1, Glacier Robin #C5E1E3, 
+Lilac Whisper #C0BCC9, Cool Blossom #C8E3F1, Silverbrook Blue #C4E2DB, Pastel Berry #CABBBB
+Power neutrals (8) · Porcelain #F4F2F8, Pearl #E0DEEB, Cool Sand #C3B3BE, Light Slate #9CA6BC, Soft Taupe #AFA0AB, 
+Airy Navy #667C9A, Cloud Ivory #E7DEE2, Misty Dove #B2B0B5
+Style with caution (4) · Dark Rust #913822, Black Olive #464832, Opaque Black #111111, Orange Ochre #B97A28
+Metals · Light Satin Silver, Polished White Gold | Gems · Pink Opal, Celestite Blue, White Seed Pearl, Light 
+Kunzite, Milky Aquamarine, Lavender Jade
+Soft Summer
+Soft Summer (12-Season Match: Soft Summer) | Cool-Neutral | Medium | Soft/Smoky
+Core (12) · Smoked Mauve #705262, Heather Taupe #755C66, Pewter Lavender #5C586B, Stormy Slate #495B68, Greyed 
+Spruce #3E5C5F, Dusty Plum-Grey #504056, Vintage Rose-Ash #774B5D, Lichen Sage #566960, Flannel Lavender #62616C, 
+Faded Denim-Slate #344E65, Ash Lilac #6C5F6E, Cocoa Mauve #836471
+Extended core (8) · Velvet Mauve #877280, Eucalyptus Mist #66585F, Dusty Thistle #726D79, Dusk Periwinkle #5E6770, 
+Faded Boysenberry #495A5D, Sea-Fog Green #7F7584, Pigeon Blue #8C6E76, Heather Fig #54605C
+Accents (8) · Antique Mallow #56545F, Stormy Teal #677383, Velvet Greige-Rose #7B6C80, Dusk Lavender #927183, Muted 
+Mulberry #624E5A, Sagebrook #847479, Shadow Iris #696579, Cool Rosewood #4A535B
+Power neutrals (8) · Soft White #EAE5EA, Stone #B8B0B6, Cool Cocoa #786872, Faded Navy #46566C, Rose Mushroom 
+#9C8790, Slate #656A78, Flint Mist #6E666B, Charcoal Plum #5B5457
+Style with caution (4) · Orange Peel #EE7D29, Neon Lime #C6FA29, Bright Scarlet #E72534, Golden Brass #B18C43
+Metals · Oxidized Silver, Muted Rose Gold | Gems · Labradorite, Smoky Quartz, Tahitian-Style Grey Pearl, Amethyst 
+Sage, Chalcedony, Blue Lace Agate
+---PAGE---
+True Autumn
+True Autumn (12-Season Match: True Autumn (12-Season Core)) | Warm | Medium-Deep | Muted/Earthy
+Core (12) · Classic Rust #9C4A2D, Forest Moss #4F6B38, Rich Mahogany #873F30, Warm Olive-Green #6E7333, Mallard 
+Peacock #276E68, Umber Brick #9D4437, Autumn Cedar #875333, Woodland Fern #55734D, Burnt Sienna #A65736, Bronze 
+Olive #787033, Deep Jade-Teal #276464, Chestnut Red #823A1D
+Extended core (8) · Cinnamon Bark #6C3720, Olive Grove #526136, Terracotta Tile #753427, Mallard Green #68632A, 
+Spiced Persimmon #006359, Harvest Ochre #83302D, Redwood Clay #63391B, Mossy Spruce #415F2B
+Accents (8) · Paprika Ember #784220, Forest Juniper #6D693E, Burnished Gold #006E72, Peacock Bayou #742B14, 
+Pomegranate Clay #72340F, Tawny Pumpkin #5F7045, Deep Lichen #792119, Copper Leaf #575414
+Power neutrals (8) · Cream #F3E4C7, Khaki #A79A69, Caramel #A97642, Walnut #704631, Warm Charcoal #514C41, Tan 
+#C3A47A, Raw Rawhide #824D3A, Espresso Bark #435522
+Style with caution (4) · Icy Aqua #C7F1F7, Magenta #C71F8A, Blue White #F5FAFF, Electric Violet #713EF0
+Metals · Antique Brass, Hammered Yellow Gold | Gems · Amber, Moss Agate, Carnelian, Red Jasper, Malachite, Golden 
+South-Sea-Style Pearl
+Warm Autumn
+Warm Autumn (12-Season Match: True Autumn / Warm Autumn) | Warm | Medium-Light | Golden/Toasted
+Core (12) · Golden Turmeric #EBB82E, Toasted Apricot-Clay #DE944E, Harvest Chartreuse #B5BA3E, Sunlit Honey-Gold 
+#FECD4F, Spiced Peach-Clay #EC9F63, Saffron Wheat #EFCF50, Golden Ochre #DBA832, Golden Meadow-Sage #A0AE3D, 
+Cinnamon Buff #C98945, Pear Gold #CCC74A, Muted Lagoon-Gold #58AD9B, Warm Honey-Melon #E8A454
+Extended core (8) · Turmeric Spice #AC7F3A, Honeyed Pumpkin #C6925E, Golden Olive #ACA939, Toasted Papaya #BE9351, 
+Saffron Amber #D5892A, Warm Artichoke #A38441, Cinnamon Ginger #BD8532, Harvest Teal #9B9C36
+Accents (8) · Curry Gold #DBA26A, Persimmon Clay #A6A652, Sunlit Moss #D1984C, Spiced Nectar #96722A, Ambergris 
+Gold #B98352, Warm Bayou #AAA000, Toasted Kumquat #E0B754, Burnished Mandarin #B57A36
+Power neutrals (8) · Custard #F4E2B7, Saddle #A76C3E, Suede #B38A58, Golden Fawn #C5A473, Cacao #623C29, Tobacco 
+#79583A, Beeswax Linen #A08357, Roasted Pecan #CF8E60
+Style with caution (4) · Icy Pink #F4D8EF, Blue Raspberry #AD2466, Cobalt Blue #244BCA, Cool Mint #AEE8E3
+Metals · Antique Yellow Gold, Brushed Copper | Gems · Citrine, Hessonite Garnet, Golden Tiger's Eye, Peridot Olive, 
+Warm Coral Stone, Imperial Topaz
+Soft Autumn
+Soft Autumn (12-Season Match: Soft Autumn) | Warm-Neutral | Medium | Soft/Muted
+Core (12) · Clay Rose #B67E71, Muted Apricot #CE997D, Dried Thyme #848D6D, Soft Olive #939164, Desert Sage #9BA68A, 
+Faded Teal #71928B, Toasted Peach #DC9E8A, Muted Mustard #B39B59, Soft Brick #A96D60, Coastal Pine #698275, Dusty 
+Papaya #C38A71, Pale Moss #A5A27C
+Extended core (8) · Canyon Rose #A37B70, Sagebrush #AD8674, Oatmeal Peach #979A7B, Lichen Olive #9D977C, Faded 
+Terracotta #8A8E79, Eucalyptus Clay #7D8F89, Warm Heather-Sand #A57964, Muted Eucalyptus #AA9D6D
+Accents (8) · Terracotta Blush #9F716C, Bay Leaf #728076, Honeyed Fig #957064, Misty Bayou #8E8B6D, Tawny Rose 
+#BD9081, Chamomile Gold #B98D70, Dusk Cedar #9BA479, Soft Clove #ADA58A
+Power neutrals (8) · Linen #EFE4D2, Driftwood #AA9482, Soft Camel #B39672, Putty #C5B59E, Warm Cocoa #816858, Deep 
+Khaki #69644D, Flaxen Sand #87716B, Smoked Walnut #9C7F72
+Style with caution (4) · Fuchsia #D8268F, Icy Lilac #E7D9FA, Blue Black #14172A, Bright Orange #FF731D
+Metals · Satin Antique Brass, Soft Brushed Rose Gold | Gems · Smoky Topaz, Green Aventurine, Peach Aventurine, 
+Champagne Pearl, Dendritic Agate, Sunstone
+Deep Autumn
+Deep Autumn (12-Season Match: Deep Autumn) | Warm-Neutral | Deep | Deep/Burnished
+Core (12) · Espresso Oxblood #5E1D10, Darkest Mustard-Bronze #664C0C, Blackened Olive #3E4211, Black Forest Pine 
+#1F3B1E, Abyssal Petrol #153D34, Roasted Clove #542611, Burnished Umber #693814, Midnight Pomegranate #5C1717, Dark 
+Tamarind #61400E, Deepest Bark-Moss #2E3C0F, Nocturnal Lagoon #144A40, Dark Paprika-Root #6F2D1F
+Extended core (8) · Roasted Mahogany-Bark #4C1400, Dark Cardamom #513800, Blackened Pine #293000, Spiced Raisin 
+#122F03, Deep Turmeric-Root #003223, Nocturnal Bayou #562600, Burnished Brick #4C2900, Forest Shadow #5A0500
+Accents (8) · Chili Espresso #553300, Bronze Mustard #344302, Abyssal Olive #00251A, Mulled Clove #470500, Deep 
+Persimmon-Bark #3D1500, Dark Peacock-Moss #544100, Pomegranate Umber #3D3A00, Roasted Tamarind #254218
+Power neutrals (8) · Parchment #EADBBD, Dark Camel #A47C51, Chestnut #754C35, Dark Espresso #392922, Deep Umber 
+#52382A, Warm Ink #263A3A, Toasted Sesame #5D2B1F, Bitter Chocolate #433300
+Style with caution (4) · Ice Lavender #E3D9FB, Glacial Mint #C0F1E7, Blue Pink #EF8FBC, Lemon Ice #F8F7AC
+Metals · Antique Brass, Deep Brushed Yellow Gold | Gems · Almandine Garnet, Smoky Citrine, Dark Green Tourmaline, 
+Tiger's Eye, Red Carnelian, Bronze Pearl
+---PAGE---
+True Winter
+True Winter (12-Season Match: True Winter (12-Season Core)) | Cool | High-Contrast | Pure/Electric
+Core (12) · Pure Blue-Red #D90429, Primary Electric Cobalt #0047AB, Crisp Pine-Emerald #00875A, Pure Icy Cyan 
+#9BF6FF, Vivid Pure Magenta #E0007A, Stark Icy Pink #FFD6EC, Laser Royal Blue #0055D4, True Jewel Emerald #009E6B, 
+Electric Fuchsia #F20089, Glacier Ice Blue #BDE8FF, Crimson Ruby #C90035, Pure Turquoise-Jade #00A88F
+Extended core (8) · Crimson Jewel #DE003B, Sapphire Bolt #009672, True Pine Jewel #72E8FC, Glacier Cyan #BD0042, 
+Royal Fuchsia #369365, Frost Camellia #A5003C, Ultramarine Crisp #D50947, Jadeite Jewel #00937D
+Accents (8) · Ruby Laser #C33A48, Cobalt Ice #009955, Vivid Peacock-Blue #E60060, Magenta Star #34A47F, Arctic Mint 
+#FC0076, Imperial Cobalt #EA004D, Cerise Jewel #4E9B82, Diamond Sky #B20030
+Power neutrals (8) · Optic White #FFFFFF, Jet Black #000000, Blue Charcoal #313949, Cool Navy #172848, Pewter 
+#7F899C, Ice Gray #DDE6F0, Pure Chalk #C40020, Raven Charcoal #368C6E
+Style with caution (4) · Toasted Camel #BB905C, Orange Clay #B55D37, Muted Olive #818354, Golden Cream #F4E1AC
+Metals · Polished Silver, Mirror Platinum | Gems · Emerald, Ruby, Royal Blue Sapphire, Clear Quartz / Diamond-Cut 
+Crystal, Black Onyx, White South-Sea-Style Pearl
+Cool Winter
+Cool Winter (12-Season Match: True Winter / Cool Winter) | Cool | Medium-Deep | Frosted/Violet-Jewel
+Core (12) · Royal Amethyst #6624B8, Ultramarine Jewel #3B34AB, Cool Magenta-Plum #991F78, Imperial Purple #5228A1, 
+Deep Cerise-Ruby #A11C5E, Cobalt Violet #4D42BB, Jewel Mulberry #871E66, Arctic Peacock #225882, Icy Violet 
+#D8CFF7, Glacial Rose #ECCCE3, Polar Ice Blue #C8D8F5, Frost Lilac #DAC5EA
+Extended core (8) · Imperial Iris #6300AA, Cranberry Velvet #3D12AA, Sapphire Frost #830071, Plum Damask #4F33CB, 
+Arctic Cerise #890053, Midnight Cornflower #633BB4, Glacial Thistle #7B005A, Deep Peacock-Ice #00437A
+Accents (8) · Byzantine Violet #E1CBFE, Berry Velvet #DDBCDB, Nordic Sapphire #EEC9F7, Icy Hyacinth #7B01B4, 
+Mulberry Jewel #1328BA, Polar Periwinkle #930086, Royal Boysenberry #4E0095, Frost Magenta #8A0045
+Power neutrals (8) · Snow White #F9FCFF, Ink Black #111521, Slate Charcoal #363C50, Indigo Navy #20294E, Steel 
+#8592AC, Polar Gray #D7E1F1, Glacier White #67008F, Onyx Slate #4B2188
+Style with caution (4) · Gold Ochre #C29935, Spiced Orange #C36437, Warm Taupe #AA8B72, Mustard Olive #8D7A34
+Metals · Polished White Gold, High-Shine Silver | Gems · Amethyst, Blue Sapphire, Rhodolite, Icy Chalcedony, Silver 
+Tahitian-Style Pearl, Spinel
+Bright Winter
+Bright Winter (12-Season Match: Bright Winter) | Cool-Neutral | Medium-Light | Electric/Vivid
+Core (12) · Neon Rose-Pink #FF2496, Electric Cyan-Blue #14A8FF, Vivid Mint-Emerald #12E098, Electric Violet 
+#9438FF, Laser Cherry #FF1F5A, Icy Electric Aqua #75F8FF, Neon Turquoise #0AD4E0, Candy Flamingo-Pink #FF66B5, 
+Electric Azure #3377FF, Vivid Orchid-Neon #D640FF, Laser Lemon-Ice #EAFF70, Glacial Mint-Ice #B5FFEA
+Extended core (8) · Laser Fuchsia #FF67D5, Cyan Spark #00F9FF, Vivid Shamrock #56FFD7, Neon Iris #DB66FF, Cherry 
+Pop #FF4F94, Arctic Aqua #3FEAF7, Electric Periwinkle #00E2E5, Crystal Mint #FF73F2
+Accents (8) · Shocking Cerise #31C5FF, Cobalt Neon #EE5AE9, Emerald Laser #97FFF1, Ultraviolet Glow #FF4EC0, 
+Watermelon Ice #87F0FF, Turquoise Bolt #91FFD5, Orchid Spark #C063FF, Glacier Lemon #FF317B
+Power neutrals (8) · Bright White #FCFEFF, Black Ink #101521, Blue Graphite #343D53, Midnight Navy #1A2C55, Silver 
+Blue #91A4BF, Icy Silver #E3EDF9, Diamond White #F74DA8, Carbon Navy #63E5FF
+Style with caution (4) · Dusty Peach #C89783, Olive Drab #7A7C4E, Beige Brown #A78F75, Soft Mauve #A58497
+Metals · Mirror Silver, Polished Rhodium | Gems · Blue Topaz, Fuchsia Tourmaline, Vivid Emerald, Clear Rock 
+Crystal, Black Spinel, Bright White Pearl
+Deep Winter
+Deep Winter (12-Season Match: Deep Winter) | Cool-Neutral | Deep | Inky/Nocturnal
+Core (12) · Black Cherry-Wine #450A24, Obsidian Sapphire #0D1740, Abyssal Emerald #052E24, Nocturnal Aubergine 
+#250C33, Inky Cranberry #581833, Midnight Teal #072833, Darkest Fuchsia-Plum #3F0C33, Blackberry Ink #2E0F2E, 
+Obsidian Pine #123430, Deepest Damsel #481E36, Night Indigo #1E143D, Deep Royal Navy #18275A
+Extended core (8) · Nocturnal Berry #34021D, Abyssal Indigo #0D0C41, Dark Viridian #001F16, Plum Eclipse #300136, 
+Crimson Night #380014, Midnight Petrol #061C22, Blackcurrant Wine #290B1F, Shadow Sapphire #210E24
+Accents (8) · Damson Ink #002321, Royal Night-Blue #2E0023, Darkest Jade #1E073D, Imperial Fig #001751, Garnet 
+Shadow #4F001E, Arctic Abyss #15102D, Mulberry Night #162C23, Frost Blackberry #301648
+Power neutrals (8) · Ice White #F2F6FC, Black Onyx #10101B, Storm Charcoal #353745, Dark Navy #1D2843, Dark Cool 
+Cocoa #493644, Steel Taupe #827986, Alabaster Ice #2D0B17, Obsidian Ink #0B132D
+Style with caution (4) · Golden Camel #C69C62, Dusty Ochre #B8A052, Warm Peach #F5B292, Rust Orange #B86131
+Metals · Polished White Gold, Dark Gunmetal | Gems · Garnet Wine, Deep Blue Sapphire, Black Onyx, Dark Green 
+Emerald, Amethyst Deep, Peacock Dark Pearl
+Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.
+7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does
+not work as described, email within 7 days for a fix or full refund.

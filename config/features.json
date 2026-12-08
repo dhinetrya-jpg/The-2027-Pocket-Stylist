@@ -1,0 +1,14 @@
+{
+  "deep_palette": true,
+  "settle_it": true,
+  "cast_fix": true,
+  "sampler": true,
+  "colour_match": true,
+  "saved_results": true,
+  "guides": true,
+  "closet_audit": true,
+  "pwa": true,
+  "human_review": false,
+  "drape_duel": false,
+  "palette_twins": false
+}

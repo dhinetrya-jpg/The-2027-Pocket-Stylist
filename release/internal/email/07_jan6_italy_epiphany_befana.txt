@@ -1,0 +1,11 @@
+[TYPE: MARKETING (ITALY / EUROPE) — SEND ONLY TO EXPLICIT OPT-IN SUBSCRIBERS]
+Subject: Un pensiero digitale per l'Epifania / An Epiphany style gift & 12+4 guide
+
+Hi {{first_name}},
+
+Celebrating Epiphany (6 January)? Our Personal Color & Capsule Styling Kit (2027 edition) includes a full 16-to-12 season crosswalk compatible with the classic 12+4 seasonal palette approach, plus printable A4 lookbooks and a personalised greeting card studio.
+
+- Gift a separate copy: [GUMROAD_GIFT_PRODUCT_URL]
+- One payment, no subscription, no auto-renew. Covered by our 7-Day Fix-or-Refund Promise (in addition to your statutory rights).
+
+Unsubscribe anytime: {{unsubscribe_url}}

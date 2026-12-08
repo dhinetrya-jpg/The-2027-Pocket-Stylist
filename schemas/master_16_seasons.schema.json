@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "master_16_seasons v2 (additive over v1)",
+  "type": "array",
+  "minItems": 16,
+  "maxItems": 16,
+  "items": {
+    "type": "object",
+    "required": [
+      "season_id",
+      "season_name",
+      "tagline",
+      "undertone",
+      "value",
+      "chroma",
+      "crosswalk_12",
+      "core_colors",
+      "power_neutrals",
+      "avoid_colors",
+      "best_metals",
+      "makeup_guide",
+      "hair_directions",
+      "inclusive_skin_note"
+    ],
+    "properties": {
+      "schema_version": { "type": "integer", "enum": [1, 2] },
+      "season_id": { "type": "string", "minLength": 3 },
+      "season_name": { "type": "string", "minLength": 3 },
+      "family": { "type": "string", "enum": ["Spring", "Summer", "Autumn", "Winter"] },
+      "crosswalk_12": { "type": "string", "minLength": 3 },
+      "core_colors": { "type": "array", "minItems": 12, "maxItems": 12 },
+      "extended_core_colors": { "type": "array", "minItems": 8, "maxItems": 8 },
+      "accent_colors": { "type": "array", "minItems": 8, "maxItems": 8 },
+      "power_neutrals": { "type": "array", "minItems": 6, "maxItems": 8 },
+      "avoid_colors": { "type": "array", "minItems": 4, "maxItems": 4 }
+    }
+  }
+}

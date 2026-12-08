@@ -1,0 +1,17 @@
+[TYPE: FEEDBACK REQUEST — REQUIRE CONSENT; NEVER INCENTIVISE POSITIVE REVIEWS]
+Subject: Quick question on your Personal Color & Capsule Styling Kit (2027 edition) experience
+
+Hi {{first_name}},
+
+You have had your Personal Color & Capsule Styling Kit (2027 edition) for a week now, and I would love your honest feedback—including anything that felt confusing or could be improved:
+
+1. Did your season shortlist feel right once you checked it in daylight?
+2. Was saving your Pocket Swatch Card or opening the tracker straightforward on your phone?
+
+Reply directly to this email or leave an honest note here: {{review_or_survey_url}}
+(We ask for candid feedback—positive, mixed, or critical—with zero rewards tied to rating scores.)
+
+And if any file or link gave you trouble, remember your order is backed by our 7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does not work as described, email within 7 days for a fix or full refund.
+
+Support: dhinetrya@gmail.com
+Unsubscribe: {{unsubscribe_url}}

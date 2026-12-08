@@ -1,0 +1,47 @@
+{
+  "_locale": "en",
+  "_status": "LIVE",
+  "brand_name": "Capsule Glow Studio",
+  "edition_label": "2027 edition",
+  "product_name": "Personal Color & Capsule Styling Kit",
+  "privacy_badge": "Photos stay on your device; no upload",
+  "studio": {
+    "title": "Digital Draping Studio",
+    "kicker": "Module 01 · Interactive Color Calibration",
+    "hero_heading": "Find the colors that work for you",
+    "hero_sub": "Upload a natural-light selfie, center your face, and explore undertones, inclusive calibration, and all 16 seasons.",
+    "upload_btn": "Upload Natural-Light Selfie",
+    "reset_btn": "Reset Position",
+    "steps_strip": "1. Upload · 2. Compare drapes · 3. Save shortlist",
+    "tab_1": "1. Undertone & Metals",
+    "tab_2": "2. Inclusive Calibration",
+    "tab_3": "3. All 16 Seasons",
+    "tab_4": "4. Sister-Season Tie-Breakers",
+    "pan_hint": "Drag or use arrow keys to center face · +/- to zoom",
+    "shortlist_heading": "Your Shortlist",
+    "shortlist_note": "Confirm in daylight; your preference counts too.",
+    "any_skin_depth": "Any skin depth can suit any season.",
+    "caution_label": "Style with caution (buffer near face)",
+    "gift_cta": "Send a gift copy to a friend"
+  },
+  "gift": {
+    "title": "Gift Voucher Studio",
+    "open_gift_label": "Open your gift kit:",
+    "footer_promise": "One copy per recipient. Covered by our 7-Day Fix-or-Refund Promise.",
+    "licence_line": "Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use."
+  },
+  "taster": {
+    "title": "Free 60-Second Season Family Taster",
+    "disclaimer": "This is a taster shortlist. Confirm with the full kit.",
+    "cta": "Explore the Full 16-Season Kit ($19 · One Payment, No Subscription)"
+  },
+  "portal": {
+    "welcome": "Start here.",
+    "in_app_note": "Opening links from Instagram or TikTok? Tap the three dots and choose Open in browser."
+  },
+  "policy": {
+    "refund_sentence": "7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does not work as described, email within 7 days for a fix or full refund.",
+    "one_payment": "One payment, no subscription, no auto-renew.",
+    "support_sla": "We reply within 1 business day."
+  }
+}

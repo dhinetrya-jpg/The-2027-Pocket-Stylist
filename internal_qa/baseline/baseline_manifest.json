@@ -1,0 +1,1143 @@
+{
+  "files": {
+    "master_16_seasons.json": {
+      "bytes": 83373,
+      "sha256": "a49a4cdb37ec86218573026b4b3cf63d32da6b3f54541b00aa9682c70a580c7a"
+    },
+    "links.config.json": {
+      "bytes": 1493,
+      "sha256": "f62c3250acbf8aeebc6a3bda78f8e9420fee8006061d377889af037d2629e8e2"
+    },
+    "00_START_HERE_Master_Portal.html": {
+      "bytes": 107787,
+      "sha256": "ca6022bdf2107f7cea066d64b8e9ec4791e5d4b93a6ba6019a562342097533c5"
+    },
+    "dist/CUSTOMER_CHECKOUT_FILE/START_HERE_2027_Glow_Up_Kit.pdf": {
+      "bytes": 236637,
+      "sha256": "7e6c269d500e973d6f255934b6585c2221244519f9d321ff37a4ab9dca742768"
+    },
+    "dist/CUSTOMER_CHECKOUT_FILE/START_HERE_Mobile_9x16.pdf": {
+      "bytes": 236661,
+      "sha256": "057bd4ee55650f9de22d9ccec69c169d275315209f630a0303f466e5c63d8826"
+    },
+    "dist/deploy_web/app/icons/icon-192.png": {
+      "bytes": 3191,
+      "sha256": "b562dd426515065f725c9a143de3ba6b12c8da871c89df9aedd536799ca67843"
+    },
+    "dist/deploy_web/app/icons/icon-512.png": {
+      "bytes": 9075,
+      "sha256": "d13ea4fdf15495d2c2aedfb36dc8b2d9630bcdb49c4b01756b8cf8053f650890"
+    },
+    "dist/deploy_web/app/index.html": {
+      "bytes": 81186,
+      "sha256": "38abaf696907ccdc22323d4344b5abce1029087ebed37793c5ec80dd1839677d"
+    },
+    "dist/deploy_web/app/manifest.webmanifest": {
+      "bytes": 700,
+      "sha256": "8445cd95d76f4a87bb23b8109fb44d693c25dcde011733cf86b4310da9215519"
+    },
+    "dist/deploy_web/assets/cards/01_True_Spring_Full_Card.png": {
+      "bytes": 256440,
+      "sha256": "398bbf88f6aa24b2aa050342e4b8a0f1fdad9363722dd6b7bc9eb3113fb8f8b4"
+    },
+    "dist/deploy_web/assets/cards/01_True_Spring_Pocket_Card.png": {
+      "bytes": 137011,
+      "sha256": "ab44927fdda08f663873a8b48046dd6b20087d99d6444dd91c34083568fde70c"
+    },
+    "dist/deploy_web/assets/cards/02_Warm_Spring_Full_Card.png": {
+      "bytes": 259505,
+      "sha256": "95dc351bc8dc5435fc87e82774d3067191b6d272152279ef713210f5bed89120"
+    },
+    "dist/deploy_web/assets/cards/02_Warm_Spring_Pocket_Card.png": {
+      "bytes": 145947,
+      "sha256": "8d0609b4b0f5846480539286ef382507edb7206dbfab65058d0e570696d57fb8"
+    },
+    "dist/deploy_web/assets/cards/03_Light_Spring_Full_Card.png": {
+      "bytes": 254221,
+      "sha256": "f2e5d82bab960a109cd3595f52b5ae6f79d1c11901ff3531601640f67a9a3e4a"
+    },
+    "dist/deploy_web/assets/cards/03_Light_Spring_Pocket_Card.png": {
+      "bytes": 137660,
+      "sha256": "1416f29c8309ec89c9354d1a5f88248e142179517e665ef6597a2bdd8fa6e675"
+    },
+    "dist/deploy_web/assets/cards/04_Bright_Spring_Full_Card.png": {
+      "bytes": 248542,
+      "sha256": "fda1946f3daad472cc9e43cc99247b65fd7b36e0ea42f89db473c71ee235ebf5"
+    },
+    "dist/deploy_web/assets/cards/04_Bright_Spring_Pocket_Card.png": {
+      "bytes": 134189,
+      "sha256": "302cd3f38f329646e754ed7e728a21522f039c7029925b39c17b9e7686bdb792"
+    },
+    "dist/deploy_web/assets/cards/05_True_Summer_Full_Card.png": {
+      "bytes": 276897,
+      "sha256": "be6ff0e0e5511b8a5fe4e82f889792a5889b388268e0e1d9c906bce02d2d938c"
+    },
+    "dist/deploy_web/assets/cards/05_True_Summer_Pocket_Card.png": {
+      "bytes": 140573,
+      "sha256": "aac55be908022ac2510553ce1a441299ebcad563c023e05324e73ed67e03b1be"
+    },
+    "dist/deploy_web/assets/cards/06_Cool_Summer_Full_Card.png": {
+      "bytes": 272118,
+      "sha256": "2a7b3e4f4ec8b5975841e65298bee2616d523ef263cd0e46e8e1bc9f6e18b59d"
+    },
+    "dist/deploy_web/assets/cards/06_Cool_Summer_Pocket_Card.png": {
+      "bytes": 143604,
+      "sha256": "0a085a1d48728f19d10e50214eca747a0784be098fa84005244ab234a8fbcfa4"
+    },
+    "dist/deploy_web/assets/cards/07_Light_Summer_Full_Card.png": {
+      "bytes": 252702,
+      "sha256": "bf2e4ecc864b9740250d910a468b65149d5ff4d256b2c214e4b6f2bc597389f0"
+    },
+    "dist/deploy_web/assets/cards/07_Light_Summer_Pocket_Card.png": {
+      "bytes": 135356,
+      "sha256": "64ba14d5ef5da661e23ba6eef7e9f6705467ea109c9e1ec4194efcc0edfdb893"
+    },
+    "dist/deploy_web/assets/cards/08_Soft_Summer_Full_Card.png": {
+      "bytes": 265420,
+      "sha256": "3f0145505c4299fcfb86fc10bb9241397870c43f58165cdcc5d7bb373007e3da"
+    },
+    "dist/deploy_web/assets/cards/08_Soft_Summer_Pocket_Card.png": {
+      "bytes": 141786,
+      "sha256": "73662e70947433cb8845cee7dc719eec5c4d5d854ad9e076716d4ff1caadd13f"
+    },
+    "dist/deploy_web/assets/cards/09_True_Autumn_Full_Card.png": {
+      "bytes": 266366,
+      "sha256": "53daf57db1e5bc24785e850f9eb77f4943a1756060f2d1aad50a8ec7995ab3ce"
+    },
+    "dist/deploy_web/assets/cards/09_True_Autumn_Pocket_Card.png": {
+      "bytes": 134910,
+      "sha256": "31c8d9536acb386d5cf68b090c510761254a0100953c36c135d912047e90b46a"
+    },
+    "dist/deploy_web/assets/cards/10_Warm_Autumn_Full_Card.png": {
+      "bytes": 277324,
+      "sha256": "ec8f7c61e8c95e5210ba6b04fb3bab1922d83c08d338bc93f35ad795bcf2e490"
+    },
+    "dist/deploy_web/assets/cards/10_Warm_Autumn_Pocket_Card.png": {
+      "bytes": 145751,
+      "sha256": "5ff605c553dafb9f23c855eeef118a425b3e069343c1e0cbe80c9b1b8cc14995"
+    },
+    "dist/deploy_web/assets/cards/11_Soft_Autumn_Full_Card.png": {
+      "bytes": 264213,
+      "sha256": "3611be5b1b67a13ac6a9737fcc8ec6bc1dfbbe67b66cb92cc32a78b648bf93ac"
+    },
+    "dist/deploy_web/assets/cards/11_Soft_Autumn_Pocket_Card.png": {
+      "bytes": 138777,
+      "sha256": "db4f8de3b448bd071726a51d0f0be8899796764466fa96efea50d1c3b5de8017"
+    },
+    "dist/deploy_web/assets/cards/12_Deep_Autumn_Full_Card.png": {
+      "bytes": 271165,
+      "sha256": "42949e122d8e5e1f4bb2aca5121fee35f94464718b23d9991f73b397806941c4"
+    },
+    "dist/deploy_web/assets/cards/12_Deep_Autumn_Pocket_Card.png": {
+      "bytes": 144839,
+      "sha256": "322a0c7eae32f4cc2b8b72821a571b877eb02d0a6ca0ec3eec59bef5d5daf4e3"
+    },
+    "dist/deploy_web/assets/cards/13_True_Winter_Full_Card.png": {
+      "bytes": 256278,
+      "sha256": "c8a03c721c63a647a9bb0bf4b99ecf50aa7d699e8b7abf5bf4062add2e794a64"
+    },
+    "dist/deploy_web/assets/cards/13_True_Winter_Pocket_Card.png": {
+      "bytes": 134495,
+      "sha256": "f5e43bc98c228b06eda9ef96de5de29c1a3d05a86dbbdd514842bc2045672698"
+    },
+    "dist/deploy_web/assets/cards/14_Cool_Winter_Full_Card.png": {
+      "bytes": 267349,
+      "sha256": "c07937a736874d891471bb4533b7e4a3bb4e10021cef0a8290a8eb191c0b196c"
+    },
+    "dist/deploy_web/assets/cards/14_Cool_Winter_Pocket_Card.png": {
+      "bytes": 142077,
+      "sha256": "69a59046b71c1cd5b389e36b3ca72f4c551359411c4c0e9fdf53427c53f52041"
+    },
+    "dist/deploy_web/assets/cards/15_Bright_Winter_Full_Card.png": {
+      "bytes": 253775,
+      "sha256": "5f7b0a5855aeeddbeb78bba084f4068ad4e50669bdace7b817bbdde004fb442c"
+    },
+    "dist/deploy_web/assets/cards/15_Bright_Winter_Pocket_Card.png": {
+      "bytes": 137023,
+      "sha256": "6deb029179b194916c5df07de7de79e8126071e8a63fa93ec7724bffc07cd63e"
+    },
+    "dist/deploy_web/assets/cards/16_Deep_Winter_Full_Card.png": {
+      "bytes": 272679,
+      "sha256": "8455fa465d767dd85318716363156871aabbba77766a91ca53f40c050bac87c2"
+    },
+    "dist/deploy_web/assets/cards/16_Deep_Winter_Pocket_Card.png": {
+      "bytes": 145532,
+      "sha256": "6a67e8818e52456426979838050aecc04054cfa78af6f184aed2d282e7ac6e99"
+    },
+    "dist/deploy_web/assets/lookbooks/01_True_Spring_Cheat_Sheet.pdf": {
+      "bytes": 269473,
+      "sha256": "8ceb6b13f3f4c20ab42f55fc765f80cf947984b2fb1bf2b494e12ba25566e5e7"
+    },
+    "dist/deploy_web/assets/lookbooks/02_Warm_Spring_Cheat_Sheet.pdf": {
+      "bytes": 270735,
+      "sha256": "21d64aa143e9b11b36b08ddce3ef246f16374c0376839616af88b724c4ba5c3f"
+    },
+    "dist/deploy_web/assets/lookbooks/03_Light_Spring_Cheat_Sheet.pdf": {
+      "bytes": 268014,
+      "sha256": "d977b5730bcdcffba2b3181bfae0ff4a46bc74c3478d9da2634240a890654680"
+    },
+    "dist/deploy_web/assets/lookbooks/04_Bright_Spring_Cheat_Sheet.pdf": {
+      "bytes": 268720,
+      "sha256": "f1d38613ea398315471374f04e6fbd4faacb414f1d5e5b6b48fd1aa5e2223cc4"
+    },
+    "dist/deploy_web/assets/lookbooks/05_True_Summer_Cheat_Sheet.pdf": {
+      "bytes": 272342,
+      "sha256": "40b2a117f1b861f14a8cc3c94784d7bc828c0145fd6d8fc490d66fcfecafbb76"
+    },
+    "dist/deploy_web/assets/lookbooks/06_Cool_Summer_Cheat_Sheet.pdf": {
+      "bytes": 266320,
+      "sha256": "de197a159cd4b9945d2be99a2095e7fffcd7b9621c7d479903912e0ced830e09"
+    },
+    "dist/deploy_web/assets/lookbooks/07_Light_Summer_Cheat_Sheet.pdf": {
+      "bytes": 269159,
+      "sha256": "56b610da61cdcfc7c3cd7ce7d54dd152bc04dfd097f25006b83332f83925dd2f"
+    },
+    "dist/deploy_web/assets/lookbooks/08_Soft_Summer_Cheat_Sheet.pdf": {
+      "bytes": 266340,
+      "sha256": "be1a425bcd21ab9f0ff5fee8cac7a28bdf4eea65d65ba60e366d4484546d5095"
+    },
+    "dist/deploy_web/assets/lookbooks/09_True_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 269223,
+      "sha256": "e9af246101d7839c12eb8247fe87adb4723abeffb4cfe55e67f1f85a3e8694d5"
+    },
+    "dist/deploy_web/assets/lookbooks/10_Warm_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 266712,
+      "sha256": "76af553f169e327f369e2bce2be526a77a4e0a9e8a992211274a6165bcdb0c4b"
+    },
+    "dist/deploy_web/assets/lookbooks/11_Soft_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 265143,
+      "sha256": "3963579b7f4ec47b9d3821bd22b72daa62265d8c1ac90feac308c8cb2bbbf99a"
+    },
+    "dist/deploy_web/assets/lookbooks/12_Deep_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 265218,
+      "sha256": "7d5ac65e0fd61db3a48676ddd7a0437f7882249ab77ea4ad22becf4ce333e6ec"
+    },
+    "dist/deploy_web/assets/lookbooks/13_True_Winter_Cheat_Sheet.pdf": {
+      "bytes": 268493,
+      "sha256": "08dd6ddf62e015071a829431f97d4a772fa6f5a860e366176d522c282fa12a00"
+    },
+    "dist/deploy_web/assets/lookbooks/14_Cool_Winter_Cheat_Sheet.pdf": {
+      "bytes": 270557,
+      "sha256": "cd72af42e3deca659c4846cbaed2faf56fad6e8686980fd899ecba27ebf61adb"
+    },
+    "dist/deploy_web/assets/lookbooks/15_Bright_Winter_Cheat_Sheet.pdf": {
+      "bytes": 269287,
+      "sha256": "03e7609d747557484abbc73c3ec615f5c0142bf832c2b76fc95d16d19f518a1d"
+    },
+    "dist/deploy_web/assets/lookbooks/16_Deep_Winter_Cheat_Sheet.pdf": {
+      "bytes": 264351,
+      "sha256": "5b1381fa320f6f87d3b80c0aca63d2ca8ecb85ee0778dff90fab637e5d86cfda"
+    },
+    "dist/deploy_web/draping-studio/index.html": {
+      "bytes": 221391,
+      "sha256": "c9e0a8e34a2f101a0ee3a205a48c6a8b11b635e6e5b5203123a3591e8f300fd5"
+    },
+    "dist/deploy_web/fonts/DMSans-Variable.woff2": {
+      "bytes": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    "dist/deploy_web/fonts/fonts.css": {
+      "bytes": 702,
+      "sha256": "605f81a32e45c461bb4221df82234e8ac29e14a77373a8c254ee191c217b1a27"
+    },
+    "dist/deploy_web/fonts/LICENSE.txt": {
+      "bytes": 2643,
+      "sha256": "e40331f76404dd811a689d8924902b6f6024af8668a396c2034f0b13564dd1c5"
+    },
+    "dist/deploy_web/fonts/PlayfairDisplay-Italic-Variable.woff2": {
+      "bytes": 38804,
+      "sha256": "54af24bd0f911f0fd7399d5445ea2023ff501d6a69f2d728f1213072f977ab14"
+    },
+    "dist/deploy_web/fonts/PlayfairDisplay-Variable.woff2": {
+      "bytes": 38404,
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+    },
+    "dist/deploy_web/free-taster/index.html": {
+      "bytes": 68110,
+      "sha256": "3fa7cd49eac6d2a88c98dce3dddeb431649f1f7e6310595ce082dc3f39c3e8bb"
+    },
+    "dist/deploy_web/gift-studio/index.html": {
+      "bytes": 22552,
+      "sha256": "e1e86d0bfadff771fbbda914211d7ca0762b52ee8e4e35f6e01dee0c42d58dc5"
+    },
+    "dist/deploy_web/help/index.html": {
+      "bytes": 6369,
+      "sha256": "8ecf51f76b0c73a95d25ba742e21dbdb2aa8626035eab0ea80f20e6b8b8311ec"
+    },
+    "dist/deploy_web/index.html": {
+      "bytes": 3388,
+      "sha256": "8500cec59654f4986eba33cdcc593e24ac52656eb69c4811071afeb28977f5e0"
+    },
+    "dist/deploy_web/js/closet_worker.js": {
+      "bytes": 1111,
+      "sha256": "8362499eddf99694104499751473b0a0b3103db47bcf6001a4cd8575e1c8b30f"
+    },
+    "dist/deploy_web/js/color_science.js": {
+      "bytes": 11800,
+      "sha256": "19c3eda30cf8fec42c5c8f197228ebd1fd62d37fd3f1218d1658403f0f16fb4c"
+    },
+    "dist/deploy_web/js/studio_v2_tools.js": {
+      "bytes": 13327,
+      "sha256": "69dbb148012d35a61a9890b345df8e4d1724b66cd7df668cfcbbdfd558cd1079"
+    },
+    "dist/deploy_web/licence/index.html": {
+      "bytes": 4153,
+      "sha256": "339ab29ebaaf85f24a778e2a1cf34e1fdd3751f3e69dadbd1014bc18645ba919"
+    },
+    "dist/deploy_web/privacy/index.html": {
+      "bytes": 4957,
+      "sha256": "baf87bd9523a4e3478cd6f88c0f1c1b6ca94097814b1f2eb292e6349346fa6fc"
+    },
+    "dist/deploy_web/proof/index.html": {
+      "bytes": 4401,
+      "sha256": "73f8dae3e631e528152dcec0c92b80b2f664c74cc8d172ed726d00734adaa71f"
+    },
+    "dist/deploy_web/sales/index.html": {
+      "bytes": 15759,
+      "sha256": "74372eff425478a98ba5dff877088c1d5fe21aceed570a678d96c6414371eb8d"
+    },
+    "dist/deploy_web/sw.js": {
+      "bytes": 2323,
+      "sha256": "441021fa5e0ff339262d809d207b1b8859ae9816c7171e05529bdae8eeb30755"
+    },
+    "dist/deploy_web/terms/index.html": {
+      "bytes": 4873,
+      "sha256": "2d4b28edbef1aa38a3056873427f0f5cc426fa95ba67cdbbab5e2cfcf3ad6ec8"
+    },
+    "dist/deploy_web/whats-new/index.html": {
+      "bytes": 4506,
+      "sha256": "e47778aee0c428d19af5c2f33597398441daaaaab79d6ceb8ee058c17569b5eb"
+    },
+    "dist/google_drive_bundle/01_5Min_Color_Diagnostic_Guide.pdf": {
+      "bytes": 454166,
+      "sha256": "a38531bd4eeba494afb1a993b8f574690bfc4d384ea0af3c35e7105618696bed"
+    },
+    "dist/google_drive_bundle/02_AI_Personal_Stylist_Prompt_Vault.pdf": {
+      "bytes": 252053,
+      "sha256": "6a798a19159934363a0dac271bae83aacfa3a7bbb89a453f401a8432f370ffbc"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/01_True_Spring_Full_Card.png": {
+      "bytes": 256440,
+      "sha256": "398bbf88f6aa24b2aa050342e4b8a0f1fdad9363722dd6b7bc9eb3113fb8f8b4"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/01_True_Spring_Pocket_Card.png": {
+      "bytes": 137011,
+      "sha256": "ab44927fdda08f663873a8b48046dd6b20087d99d6444dd91c34083568fde70c"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/02_Warm_Spring_Full_Card.png": {
+      "bytes": 259505,
+      "sha256": "95dc351bc8dc5435fc87e82774d3067191b6d272152279ef713210f5bed89120"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/02_Warm_Spring_Pocket_Card.png": {
+      "bytes": 145947,
+      "sha256": "8d0609b4b0f5846480539286ef382507edb7206dbfab65058d0e570696d57fb8"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/03_Light_Spring_Full_Card.png": {
+      "bytes": 254221,
+      "sha256": "f2e5d82bab960a109cd3595f52b5ae6f79d1c11901ff3531601640f67a9a3e4a"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/03_Light_Spring_Pocket_Card.png": {
+      "bytes": 137660,
+      "sha256": "1416f29c8309ec89c9354d1a5f88248e142179517e665ef6597a2bdd8fa6e675"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/04_Bright_Spring_Full_Card.png": {
+      "bytes": 248542,
+      "sha256": "fda1946f3daad472cc9e43cc99247b65fd7b36e0ea42f89db473c71ee235ebf5"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/04_Bright_Spring_Pocket_Card.png": {
+      "bytes": 134189,
+      "sha256": "302cd3f38f329646e754ed7e728a21522f039c7029925b39c17b9e7686bdb792"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/05_True_Summer_Full_Card.png": {
+      "bytes": 276897,
+      "sha256": "be6ff0e0e5511b8a5fe4e82f889792a5889b388268e0e1d9c906bce02d2d938c"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/05_True_Summer_Pocket_Card.png": {
+      "bytes": 140573,
+      "sha256": "aac55be908022ac2510553ce1a441299ebcad563c023e05324e73ed67e03b1be"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/06_Cool_Summer_Full_Card.png": {
+      "bytes": 272118,
+      "sha256": "2a7b3e4f4ec8b5975841e65298bee2616d523ef263cd0e46e8e1bc9f6e18b59d"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/06_Cool_Summer_Pocket_Card.png": {
+      "bytes": 143604,
+      "sha256": "0a085a1d48728f19d10e50214eca747a0784be098fa84005244ab234a8fbcfa4"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/07_Light_Summer_Full_Card.png": {
+      "bytes": 252702,
+      "sha256": "bf2e4ecc864b9740250d910a468b65149d5ff4d256b2c214e4b6f2bc597389f0"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/07_Light_Summer_Pocket_Card.png": {
+      "bytes": 135356,
+      "sha256": "64ba14d5ef5da661e23ba6eef7e9f6705467ea109c9e1ec4194efcc0edfdb893"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/08_Soft_Summer_Full_Card.png": {
+      "bytes": 265420,
+      "sha256": "3f0145505c4299fcfb86fc10bb9241397870c43f58165cdcc5d7bb373007e3da"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/08_Soft_Summer_Pocket_Card.png": {
+      "bytes": 141786,
+      "sha256": "73662e70947433cb8845cee7dc719eec5c4d5d854ad9e076716d4ff1caadd13f"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/09_True_Autumn_Full_Card.png": {
+      "bytes": 266366,
+      "sha256": "53daf57db1e5bc24785e850f9eb77f4943a1756060f2d1aad50a8ec7995ab3ce"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/09_True_Autumn_Pocket_Card.png": {
+      "bytes": 134910,
+      "sha256": "31c8d9536acb386d5cf68b090c510761254a0100953c36c135d912047e90b46a"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/10_Warm_Autumn_Full_Card.png": {
+      "bytes": 277324,
+      "sha256": "ec8f7c61e8c95e5210ba6b04fb3bab1922d83c08d338bc93f35ad795bcf2e490"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/10_Warm_Autumn_Pocket_Card.png": {
+      "bytes": 145751,
+      "sha256": "5ff605c553dafb9f23c855eeef118a425b3e069343c1e0cbe80c9b1b8cc14995"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/11_Soft_Autumn_Full_Card.png": {
+      "bytes": 264213,
+      "sha256": "3611be5b1b67a13ac6a9737fcc8ec6bc1dfbbe67b66cb92cc32a78b648bf93ac"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/11_Soft_Autumn_Pocket_Card.png": {
+      "bytes": 138777,
+      "sha256": "db4f8de3b448bd071726a51d0f0be8899796764466fa96efea50d1c3b5de8017"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/12_Deep_Autumn_Full_Card.png": {
+      "bytes": 271165,
+      "sha256": "42949e122d8e5e1f4bb2aca5121fee35f94464718b23d9991f73b397806941c4"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/12_Deep_Autumn_Pocket_Card.png": {
+      "bytes": 144839,
+      "sha256": "322a0c7eae32f4cc2b8b72821a571b877eb02d0a6ca0ec3eec59bef5d5daf4e3"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/13_True_Winter_Full_Card.png": {
+      "bytes": 256278,
+      "sha256": "c8a03c721c63a647a9bb0bf4b99ecf50aa7d699e8b7abf5bf4062add2e794a64"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/13_True_Winter_Pocket_Card.png": {
+      "bytes": 134495,
+      "sha256": "f5e43bc98c228b06eda9ef96de5de29c1a3d05a86dbbdd514842bc2045672698"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/14_Cool_Winter_Full_Card.png": {
+      "bytes": 267349,
+      "sha256": "c07937a736874d891471bb4533b7e4a3bb4e10021cef0a8290a8eb191c0b196c"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/14_Cool_Winter_Pocket_Card.png": {
+      "bytes": 142077,
+      "sha256": "69a59046b71c1cd5b389e36b3ca72f4c551359411c4c0e9fdf53427c53f52041"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/15_Bright_Winter_Full_Card.png": {
+      "bytes": 253775,
+      "sha256": "5f7b0a5855aeeddbeb78bba084f4068ad4e50669bdace7b817bbdde004fb442c"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/15_Bright_Winter_Pocket_Card.png": {
+      "bytes": 137023,
+      "sha256": "6deb029179b194916c5df07de7de79e8126071e8a63fa93ec7724bffc07cd63e"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/16_Deep_Winter_Full_Card.png": {
+      "bytes": 272679,
+      "sha256": "8455fa465d767dd85318716363156871aabbba77766a91ca53f40c050bac87c2"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/16_Deep_Winter_Pocket_Card.png": {
+      "bytes": 145532,
+      "sha256": "6a67e8818e52456426979838050aecc04054cfa78af6f184aed2d282e7ac6e99"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/01_True_Spring_Cheat_Sheet.pdf": {
+      "bytes": 269473,
+      "sha256": "8ceb6b13f3f4c20ab42f55fc765f80cf947984b2fb1bf2b494e12ba25566e5e7"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/02_Warm_Spring_Cheat_Sheet.pdf": {
+      "bytes": 270735,
+      "sha256": "21d64aa143e9b11b36b08ddce3ef246f16374c0376839616af88b724c4ba5c3f"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/03_Light_Spring_Cheat_Sheet.pdf": {
+      "bytes": 268014,
+      "sha256": "d977b5730bcdcffba2b3181bfae0ff4a46bc74c3478d9da2634240a890654680"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/04_Bright_Spring_Cheat_Sheet.pdf": {
+      "bytes": 268720,
+      "sha256": "f1d38613ea398315471374f04e6fbd4faacb414f1d5e5b6b48fd1aa5e2223cc4"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/05_True_Summer_Cheat_Sheet.pdf": {
+      "bytes": 272342,
+      "sha256": "40b2a117f1b861f14a8cc3c94784d7bc828c0145fd6d8fc490d66fcfecafbb76"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/06_Cool_Summer_Cheat_Sheet.pdf": {
+      "bytes": 266320,
+      "sha256": "de197a159cd4b9945d2be99a2095e7fffcd7b9621c7d479903912e0ced830e09"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/07_Light_Summer_Cheat_Sheet.pdf": {
+      "bytes": 269159,
+      "sha256": "56b610da61cdcfc7c3cd7ce7d54dd152bc04dfd097f25006b83332f83925dd2f"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/08_Soft_Summer_Cheat_Sheet.pdf": {
+      "bytes": 266340,
+      "sha256": "be1a425bcd21ab9f0ff5fee8cac7a28bdf4eea65d65ba60e366d4484546d5095"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/09_True_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 269223,
+      "sha256": "e9af246101d7839c12eb8247fe87adb4723abeffb4cfe55e67f1f85a3e8694d5"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/10_Warm_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 266712,
+      "sha256": "76af553f169e327f369e2bce2be526a77a4e0a9e8a992211274a6165bcdb0c4b"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/11_Soft_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 265143,
+      "sha256": "3963579b7f4ec47b9d3821bd22b72daa62265d8c1ac90feac308c8cb2bbbf99a"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/12_Deep_Autumn_Cheat_Sheet.pdf": {
+      "bytes": 265218,
+      "sha256": "7d5ac65e0fd61db3a48676ddd7a0437f7882249ab77ea4ad22becf4ce333e6ec"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/13_True_Winter_Cheat_Sheet.pdf": {
+      "bytes": 268493,
+      "sha256": "08dd6ddf62e015071a829431f97d4a772fa6f5a860e366176d522c282fa12a00"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/14_Cool_Winter_Cheat_Sheet.pdf": {
+      "bytes": 270557,
+      "sha256": "cd72af42e3deca659c4846cbaed2faf56fad6e8686980fd899ecba27ebf61adb"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/15_Bright_Winter_Cheat_Sheet.pdf": {
+      "bytes": 269287,
+      "sha256": "03e7609d747557484abbc73c3ec615f5c0142bf832c2b76fc95d16d19f518a1d"
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/16_Deep_Winter_Cheat_Sheet.pdf": {
+      "bytes": 264351,
+      "sha256": "5b1381fa320f6f87d3b80c0aca63d2ca8ecb85ee0778dff90fab637e5d86cfda"
+    },
+    "dist/google_drive_bundle/05_Gift_Messages_And_Guide.pdf": {
+      "bytes": 135474,
+      "sha256": "a3efe4ea15ab5361b3f2df7f8141e041be8c2345c02efe11136aee3454842d03"
+    },
+    "dist/google_drive_bundle/05_Holiday_Gifting_Messages.pdf": {
+      "bytes": 16228,
+      "sha256": "03dfd1f5264d5fd77e1c90acab913019b178f4bb6797f022759cd1707d361b47"
+    },
+    "dist/google_drive_bundle/06_Printable_Calibration_Card.pdf": {
+      "bytes": 116206,
+      "sha256": "23c6123cbd9b17e729c952d1ae4b68c1538bf93d879c85c02f74554b09eb4dfe"
+    },
+    "dist/google_drive_bundle/07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx": {
+      "bytes": 27166,
+      "sha256": "24061c28269662f38151bebcb81fe15100013175035d75b0d26bd0427e8b9eef"
+    },
+    "dist/INTERNAL_CREATOR_ONLY/04_AI_Prompt_Vault_Notion_Import.md": {
+      "bytes": 27772,
+      "sha256": "5de264151bf875e6330a1127e4c01b944f69fc6c5f20119c0fb18aa053bf986b"
+    },
+    "dist/INTERNAL_CREATOR_ONLY/build_2027_wardrobe_tracker.gs": {
+      "bytes": 17571,
+      "sha256": "85a8e978ab546489a2c3e7a97e661897e45876cfe82e216b48f40ae94f5b0c55"
+    },
+    "dist/INTERNAL_CREATOR_ONLY/launch-qa.md": {
+      "bytes": 1921,
+      "sha256": "8bf01b8a6d64e1d7829be6a50b1ac87cb45d5f731ebabd1aa88b1bfc8540d699"
+    },
+    "dist/INTERNAL_CREATOR_ONLY/storefront-copy.md": {
+      "bytes": 3136,
+      "sha256": "7c5f4280a063d885eafaa06f9b7be7d9957d972313d7a92f74f73f5479530568"
+    },
+    "dist/INTERNAL_CREATOR_ONLY/TRACKER_SETUP_AND_QA.md": {
+      "bytes": 4052,
+      "sha256": "c8bc4c150a7f2f388f6e0b32540f24cbc20cb97f2f2877e83f2d761b16bf3a0f"
+    },
+    "dist/OPTIONAL_OFFLINE_BACKUP.zip": {
+      "bytes": 10061828,
+      "sha256": "abde97a0fb6dd2563eaf7e8866ab2deccf9979d714fd76443363853ccfb8c5a8"
+    }
+  },
+  "pdfs": {
+    "dist/CUSTOMER_CHECKOUT_FILE/START_HERE_2027_Glow_Up_Kit.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 2531
+    },
+    "dist/CUSTOMER_CHECKOUT_FILE/START_HERE_Mobile_9x16.pdf": {
+      "pages": 3,
+      "width_pt": 306.0,
+      "height_pt": 544.08,
+      "text_chars": 2543
+    },
+    "dist/deploy_web/assets/lookbooks/01_True_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4641
+    },
+    "dist/deploy_web/assets/lookbooks/02_Warm_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4664
+    },
+    "dist/deploy_web/assets/lookbooks/03_Light_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4590
+    },
+    "dist/deploy_web/assets/lookbooks/04_Bright_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4571
+    },
+    "dist/deploy_web/assets/lookbooks/05_True_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4652
+    },
+    "dist/deploy_web/assets/lookbooks/06_Cool_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4636
+    },
+    "dist/deploy_web/assets/lookbooks/07_Light_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4572
+    },
+    "dist/deploy_web/assets/lookbooks/08_Soft_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4528
+    },
+    "dist/deploy_web/assets/lookbooks/09_True_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4498
+    },
+    "dist/deploy_web/assets/lookbooks/10_Warm_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4639
+    },
+    "dist/deploy_web/assets/lookbooks/11_Soft_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4473
+    },
+    "dist/deploy_web/assets/lookbooks/12_Deep_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4766
+    },
+    "dist/deploy_web/assets/lookbooks/13_True_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4750
+    },
+    "dist/deploy_web/assets/lookbooks/14_Cool_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4735
+    },
+    "dist/deploy_web/assets/lookbooks/15_Bright_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4730
+    },
+    "dist/deploy_web/assets/lookbooks/16_Deep_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4817
+    },
+    "dist/google_drive_bundle/01_5Min_Color_Diagnostic_Guide.pdf": {
+      "pages": 7,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 14192
+    },
+    "dist/google_drive_bundle/02_AI_Personal_Stylist_Prompt_Vault.pdf": {
+      "pages": 6,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 26905
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/01_True_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4641
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/02_Warm_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4664
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/03_Light_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4590
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/04_Bright_Spring_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4571
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/05_True_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4652
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/06_Cool_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4636
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/07_Light_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4572
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/08_Soft_Summer_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4528
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/09_True_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4498
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/10_Warm_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4639
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/11_Soft_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4473
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/12_Deep_Autumn_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4766
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/13_True_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4750
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/14_Cool_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4735
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/15_Bright_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4730
+    },
+    "dist/google_drive_bundle/04_1Page_Season_Style_Lookbooks/16_Deep_Winter_Cheat_Sheet.pdf": {
+      "pages": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 4817
+    },
+    "dist/google_drive_bundle/05_Gift_Messages_And_Guide.pdf": {
+      "pages": 1,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 1708
+    },
+    "dist/google_drive_bundle/05_Holiday_Gifting_Messages.pdf": {
+      "pages": 1,
+      "width_pt": 612.0,
+      "height_pt": 792.0,
+      "text_chars": 1171
+    },
+    "dist/google_drive_bundle/06_Printable_Calibration_Card.pdf": {
+      "pages": 1,
+      "width_pt": 594.96,
+      "height_pt": 841.92,
+      "text_chars": 1120
+    }
+  },
+  "pngs": {
+    "dist/deploy_web/app/icons/icon-192.png": {
+      "width": 192,
+      "height": 192,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/app/icons/icon-512.png": {
+      "width": 512,
+      "height": 512,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/01_True_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/01_True_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/02_Warm_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/02_Warm_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/03_Light_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/03_Light_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/04_Bright_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/04_Bright_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/05_True_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/05_True_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/06_Cool_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/06_Cool_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/07_Light_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/07_Light_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/08_Soft_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/08_Soft_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/09_True_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/09_True_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/10_Warm_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/10_Warm_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/11_Soft_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/11_Soft_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/12_Deep_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/12_Deep_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/13_True_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/13_True_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/14_Cool_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/14_Cool_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/15_Bright_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/15_Bright_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/16_Deep_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/deploy_web/assets/cards/16_Deep_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/01_True_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/01_True_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/02_Warm_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/02_Warm_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/03_Light_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/03_Light_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/04_Bright_Spring_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/04_Bright_Spring_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/05_True_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/05_True_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/06_Cool_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/06_Cool_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/07_Light_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/07_Light_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/08_Soft_Summer_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/08_Soft_Summer_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/09_True_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/09_True_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/10_Warm_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/10_Warm_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/11_Soft_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/11_Soft_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/12_Deep_Autumn_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/12_Deep_Autumn_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/13_True_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/13_True_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/14_Cool_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/14_Cool_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/15_Bright_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/15_Bright_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/16_Deep_Winter_Full_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    },
+    "dist/google_drive_bundle/03_Pocket_Swatch_Cards_Save_To_Phone/16_Deep_Winter_Pocket_Card.png": {
+      "width": 1080,
+      "height": 1920,
+      "mode": "RGB"
+    }
+  },
+  "seasons_schema_keys": [
+    "accent_colors",
+    "avoid_colors",
+    "best_metals",
+    "chroma",
+    "core_colors",
+    "crosswalk_12",
+    "extended_core_colors",
+    "family",
+    "hair_directions",
+    "inclusive_skin_note",
+    "makeup_guide",
+    "power_neutrals",
+    "schema_version",
+    "season_id",
+    "season_name",
+    "tagline",
+    "undertone",
+    "value"
+  ],
+  "screenshots": [],
+  "season_count": 16,
+  "screenshots_note": "Playwright screenshot capture skipped: No module named 'playwright'"
+}

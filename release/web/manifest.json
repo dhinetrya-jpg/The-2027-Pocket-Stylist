@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "file_count": 72,
+  "total_bytes": 11103907,
+  "files": [
+    {
+      "path": "app/icons/icon-192.png",
+      "size": 3191,
+      "sha256": "b562dd426515065f725c9a143de3ba6b12c8da871c89df9aedd536799ca67843"
+    },
+    {
+      "path": "app/icons/icon-512.png",
+      "size": 9075,
+      "sha256": "d13ea4fdf15495d2c2aedfb36dc8b2d9630bcdb49c4b01756b8cf8053f650890"
+    },
+    {
+      "path": "app/index.html",
+      "size": 81896,
+      "sha256": "e8fd2ff696ba73520b36d2d3e71d6785d922baa58fdb2b2e68952093d6fd7424"
+    },
+    {
+      "path": "app/manifest.webmanifest",
+      "size": 700,
+      "sha256": "8445cd95d76f4a87bb23b8109fb44d693c25dcde011733cf86b4310da9215519"
+    },
+    {
+      "path": "assets/cards/01_True_Spring_Full_Card.png",
+      "size": 244955,
+      "sha256": "277d7e8a1cba15bfbe09bf74b0453b691a10ebe15e3ac942d363732da291b3b7"
+    },
+    {
+      "path": "assets/cards/01_True_Spring_Pocket_Card.png",
+      "size": 131174,
+      "sha256": "5d49afb01523dfb6b891d1e2ce36118e26280e84d996f928f8cb5444d30918f9"
+    },
+    {
+      "path": "assets/cards/02_Warm_Spring_Full_Card.png",
+      "size": 256224,
+      "sha256": "0e792f9b1de3df3c2ff5855a9fe3517cd47b6f894f8c0249853befeb6555e613"
+    },
+    {
+      "path": "assets/cards/02_Warm_Spring_Pocket_Card.png",
+      "size": 145947,
+      "sha256": "8d0609b4b0f5846480539286ef382507edb7206dbfab65058d0e570696d57fb8"
+    },
+    {
+      "path": "assets/cards/03_Light_Spring_Full_Card.png",
+      "size": 249659,
+      "sha256": "77b94578ec3cc2661ddfab9606d96f4d8d97615e7d33d220f6a08c6e3210c13f"
+    },
+    {
+      "path": "assets/cards/03_Light_Spring_Pocket_Card.png",
+      "size": 134670,
+      "sha256": "da9db3bd062f37e60a88f46fb51f43bd027b0f2e1df7a2502bbbb85a2e8833ea"
+    },
+    {
+      "path": "assets/cards/04_Bright_Spring_Full_Card.png",
+      "size": 242059,
+      "sha256": "1a370377b20f37db0a20122aa5616c441bf6141c8aaae01f9c682b6cd19d67db"
+    },
+    {
+      "path": "assets/cards/04_Bright_Spring_Pocket_Card.png",
+      "size": 129633,
+      "sha256": "a29fdc21fba5212508b8d8944853db3f635cbd4cfe68be6d549a9cf5b48354e1"
+    },
+    {
+      "path": "assets/cards/05_True_Summer_Full_Card.png",
+      "size": 266564,
+      "sha256": "76949175f9f60dff11e507c129dd661906b5aa19362b37a7c5f93abc8f1c681a"
+    },
+    {
+      "path": "assets/cards/05_True_Summer_Pocket_Card.png",
+      "size": 135359,
+      "sha256": "de8ce40c8aef701021499d1e4da46c051541ea46ab4b6bf419c07ff6d458691f"
+    },
+    {
+      "path": "assets/cards/06_Cool_Summer_Full_Card.png",
+      "size": 274497,
+      "sha256": "4677041daf7ffa9fa2aa47b8b26534960b32a5f382b0a7218507807501c79458"
+    },
+    {
+      "path": "assets/cards/06_Cool_Summer_Pocket_Card.png",
+      "size": 145292,
+      "sha256": "e06fdcad083b02981c563ac2e49b3d1c00c16462141024c35d811121176af8b9"
+    },
+    {
+      "path": "assets/cards/07_Light_Summer_Full_Card.png",
+      "size": 251550,
+      "sha256": "63a9ca3c321fcd7d1730c84b9429ad87781740e5242b69f69d888dad4a4a17a6"
+    },
+    {
+      "path": "assets/cards/07_Light_Summer_Pocket_Card.png",
+      "size": 132040,
+      "sha256": "6b44ed61ce38abef1ade60b2382396b299d05e2c1dbaea69f920ff4e73bc9362"
+    },
+    {
+      "path": "assets/cards/08_Soft_Summer_Full_Card.png",
+      "size": 268120,
+      "sha256": "1e897ad76def6b24e0963d52a794be431b3fb02d0d7da5bfef01e7ef3212561e"
+    },
+    {
+      "path": "assets/cards/08_Soft_Summer_Pocket_Card.png",
+      "size": 139643,
+      "sha256": "7f6e06969a8df7c1a12c60dc38055e2df9809fb7521b290df1e58234a8d80325"
+    },
+    {
+      "path": "assets/cards/09_True_Autumn_Full_Card.png",
+      "size": 266616,
+      "sha256": "6d264e8782cfdaefadcebd294d43ca6271ed73e827e278d53fafeaf5a4b9b796"
+    },
+    {
+      "path": "assets/cards/09_True_Autumn_Pocket_Card.png",
+      "size": 130025,
+      "sha256": "842346e2658b1dc221816ad6476d9a5621b0b4af087471caefe19503855a4ea5"
+    },
+    {
+      "path": "assets/cards/10_Warm_Autumn_Full_Card.png",
+      "size": 278590,
+      "sha256": "88d23717430fd0026dd819ad2447b57d03ade277412e15fe5976d4a3b4a0f9ec"
+    },
+    {
+      "path": "assets/cards/10_Warm_Autumn_Pocket_Card.png",
+      "size": 145627,
+      "sha256": "25463c374b2b5e744dc19ca01019bf664f4b74aba53c8690f65cf6db8ff14472"
+    },
+    {
+      "path": "assets/cards/11_Soft_Autumn_Full_Card.png",
+      "size": 272506,
+      "sha256": "5f4830ca04d61e92f25cba084b05d2ddabb4e5752c38c4fcd7e7d4e2d2a72686"
+    },
+    {
+      "path": "assets/cards/11_Soft_Autumn_Pocket_Card.png",
+      "size": 134856,
+      "sha256": "9bb93dfee99e9344e3ed7905239020ae019ebb16e2a94742abdac41a829a554f"
+    },
+    {
+      "path": "assets/cards/12_Deep_Autumn_Full_Card.png",
+      "size": 274588,
+      "sha256": "73ad45fb7e582e00f973d7faf3d857b41620f0efbf2d8fede28ff182e44d9e1e"
+    },
+    {
+      "path": "assets/cards/12_Deep_Autumn_Pocket_Card.png",
+      "size": 142886,
+      "sha256": "bb63ddbf8d590df97571587c34eea6fb9d1753d6961c0cac48427615c701e9ed"
+    },
+    {
+      "path": "assets/cards/13_True_Winter_Full_Card.png",
+      "size": 250439,
+      "sha256": "07624bcad76d84efa8f0cf2d2c3f88917c9ca5c63536d739eea5e0cf2c71bd7a"
+    },
+    {
+      "path": "assets/cards/13_True_Winter_Pocket_Card.png",
+      "size": 129330,
+      "sha256": "3c08ce3b74ee862d48a6b15da796f112e71aa2232dcabc101ca87e3e129b0bb4"
+    },
+    {
+      "path": "assets/cards/14_Cool_Winter_Full_Card.png",
+      "size": 262253,
+      "sha256": "fee8537540f1273bd331c81b78610f545c9dfc3711f7f326be013e78374ea91a"
+    },
+    {
+      "path": "assets/cards/14_Cool_Winter_Pocket_Card.png",
+      "size": 140931,
+      "sha256": "ffff9872d66ed1b48aafaadc6beed5316628d5c0f5e26469685bc8e91189b4eb"
+    },
+    {
+      "path": "assets/cards/15_Bright_Winter_Full_Card.png",
+      "size": 246136,
+      "sha256": "cf1cc3eb150e9c47ddf6f96f18fc54227e7b7d1ab2d832241b96cdf652c0f87b"
+    },
+    {
+      "path": "assets/cards/15_Bright_Winter_Pocket_Card.png",
+      "size": 131393,
+      "sha256": "60ba7023f3c943328d05187c5502539770d8e29c8d1f5298fbacec6691e6047a"
+    },
+    {
+      "path": "assets/cards/16_Deep_Winter_Full_Card.png",
+      "size": 268403,
+      "sha256": "38c25480f1638eaa97bf65f9d55511b60edfa39e80395dbe3a0ff032079c1a79"
+    },
+    {
+      "path": "assets/cards/16_Deep_Winter_Pocket_Card.png",
+      "size": 138660,
+      "sha256": "ebcc9dcd40cc345e461ce527da1733c70b6150003fe5868f0f5e8e3fd25aa8bf"
+    },
+    {
+      "path": "assets/lookbooks/01_True_Spring_Cheat_Sheet.pdf",
+      "size": 254742,
+      "sha256": "0b3fe82be741b35107bb9d8d8fc6b6b9ce67a50a1138f7e8088d77d9051ba697"
+    },
+    {
+      "path": "assets/lookbooks/02_Warm_Spring_Cheat_Sheet.pdf",
+      "size": 269459,
+      "sha256": "73bf08d95ff2d0a857c3b1ef5e4c70251db20eef783b6388e33fb1bed5e54036"
+    },
+    {
+      "path": "assets/lookbooks/03_Light_Spring_Cheat_Sheet.pdf",
+      "size": 255009,
+      "sha256": "037519f4dd4b34e75fad1939388e4bb6ca9bc0ce59a91cd7f6b287adc3dda9d0"
+    },
+    {
+      "path": "assets/lookbooks/04_Bright_Spring_Cheat_Sheet.pdf",
+      "size": 255795,
+      "sha256": "92a99f464033f99b183f7c04bb9ee066234841ab38bac02f9345c5a77fa8c97e"
+    },
+    {
+      "path": "assets/lookbooks/05_True_Summer_Cheat_Sheet.pdf",
+      "size": 255254,
+      "sha256": "22c4bef604ae45803fcf7b1e83ef7f934b9fc1811aced02898a4310a4918e597"
+    },
+    {
+      "path": "assets/lookbooks/06_Cool_Summer_Cheat_Sheet.pdf",
+      "size": 267403,
+      "sha256": "c68de4b7420beff8467c782e73fa61f54c3179e8517a394a190a122bca146a13"
+    },
+    {
+      "path": "assets/lookbooks/07_Light_Summer_Cheat_Sheet.pdf",
+      "size": 258400,
+      "sha256": "878408c2adc99584bf08e045d89ef3082ea771b61e6fa0259d5e316037530e73"
+    },
+    {
+      "path": "assets/lookbooks/08_Soft_Summer_Cheat_Sheet.pdf",
+      "size": 254912,
+      "sha256": "aa34c9ed73a179360be87ba08e6568c06e14ee4d5569c4c14cc8570cb7aa1f72"
+    },
+    {
+      "path": "assets/lookbooks/09_True_Autumn_Cheat_Sheet.pdf",
+      "size": 252516,
+      "sha256": "662d611983062038382fff1b5d0db01c741bcdd4c03bc245137adcf235acf60c"
+    },
+    {
+      "path": "assets/lookbooks/10_Warm_Autumn_Cheat_Sheet.pdf",
+      "size": 265188,
+      "sha256": "b6bc1332cecac1c78b5a4f69e047b7cece326f88aac7e6424d46f761354bce5b"
+    },
+    {
+      "path": "assets/lookbooks/11_Soft_Autumn_Cheat_Sheet.pdf",
+      "size": 253053,
+      "sha256": "30ee2cc75c74fd1884c91ab9c4d8a48e6e49e6028ff89e8a0559b81d61d34d62"
+    },
+    {
+      "path": "assets/lookbooks/12_Deep_Autumn_Cheat_Sheet.pdf",
+      "size": 254887,
+      "sha256": "87c43bb520055fbbda7843c1aeb9279dca5c2eb8b9bc2a94477111ebc490baf5"
+    },
+    {
+      "path": "assets/lookbooks/13_True_Winter_Cheat_Sheet.pdf",
+      "size": 253908,
+      "sha256": "b8dde5f8e05301c75fad79356ea49b0cb774bd06ec2917789419d6825846ff94"
+    },
+    {
+      "path": "assets/lookbooks/14_Cool_Winter_Cheat_Sheet.pdf",
+      "size": 269538,
+      "sha256": "e8f73f27ca5094d074bd4d7d90b5d82ce84fb9b6eb3da9d715d41a5bbed16583"
+    },
+    {
+      "path": "assets/lookbooks/15_Bright_Winter_Cheat_Sheet.pdf",
+      "size": 256818,
+      "sha256": "02321ddd8dbe807b31eca2c3815b4e9667377d2a6d34c97ad171e62b5a9d2999"
+    },
+    {
+      "path": "assets/lookbooks/16_Deep_Winter_Cheat_Sheet.pdf",
+      "size": 253394,
+      "sha256": "b2fcc268d9ded2c3f27993356afefc8c1e7e7bda4f6b42f452047dd7db90c026"
+    },
+    {
+      "path": "draping-studio/index.html",
+      "size": 224805,
+      "sha256": "c891f955c51377ba7d4cfebfee8c22696a5bdf1b8e6eeff0005ae0ba24c3a604"
+    },
+    {
+      "path": "fonts/DMSans-Variable.woff2",
+      "size": 36932,
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "fonts/fonts.css",
+      "size": 702,
+      "sha256": "605f81a32e45c461bb4221df82234e8ac29e14a77373a8c254ee191c217b1a27"
+    },
+    {
+      "path": "fonts/LICENSE.txt",
+      "size": 2643,
+      "sha256": "e40331f76404dd811a689d8924902b6f6024af8668a396c2034f0b13564dd1c5"
+    },
+    {
+      "path": "fonts/PlayfairDisplay-Italic-Variable.woff2",
+      "size": 38804,
+      "sha256": "54af24bd0f911f0fd7399d5445ea2023ff501d6a69f2d728f1213072f977ab14"
+    },
+    {
+      "path": "fonts/PlayfairDisplay-Variable.woff2",
+      "size": 38404,
+      "sha256": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2"
+    },
+    {
+      "path": "free-taster/index.html",
+      "size": 69472,
+      "sha256": "214ce6455cf9ba396be90565824541cd54baa12bd3a4e2b7f7e06d58d020dffb"
+    },
+    {
+      "path": "gift-studio/index.html",
+      "size": 22841,
+      "sha256": "7cf58d2713e8db4ae785e121ebe09945337c04a3c957d656638aa40e07e5865b"
+    },
+    {
+      "path": "help/index.html",
+      "size": 7427,
+      "sha256": "e6eb8e5f73519ee2d307a486458d0764ad92e2d6e2d89a4768f7736f2664f22b"
+    },
+    {
+      "path": "index.html",
+      "size": 3462,
+      "sha256": "055808787d973ac5f1fbba734c1b824e7ba8e32ddfaa321f882baa6ea0661135"
+    },
+    {
+      "path": "js/closet_worker.js",
+      "size": 1111,
+      "sha256": "8362499eddf99694104499751473b0a0b3103db47bcf6001a4cd8575e1c8b30f"
+    },
+    {
+      "path": "js/color_science.js",
+      "size": 11800,
+      "sha256": "19c3eda30cf8fec42c5c8f197228ebd1fd62d37fd3f1218d1658403f0f16fb4c"
+    },
+    {
+      "path": "js/studio_v2_tools.js",
+      "size": 13327,
+      "sha256": "69dbb148012d35a61a9890b345df8e4d1724b66cd7df668cfcbbdfd558cd1079"
+    },
+    {
+      "path": "licence/index.html",
+      "size": 4743,
+      "sha256": "2e8239cea75538a901257e52e84e0f4152152f3d4a3895ffabcdfb1ca9aaa340"
+    },
+    {
+      "path": "privacy/index.html",
+      "size": 5700,
+      "sha256": "b1269602899a7b471f0a7a698b8968e15c96e4f0ac3271aba57182c455a2193b"
+    },
+    {
+      "path": "proof/index.html",
+      "size": 5725,
+      "sha256": "8d53e2b2b5cb2d77ff50e808be31b1d8eb22ce70a3edcc14c7d6b3839f8e8ee1"
+    },
+    {
+      "path": "sales/index.html",
+      "size": 16746,
+      "sha256": "385b5769573bfd36f4defeed758f3247b580c690f71c74c18358f0ab81d0b341"
+    },
+    {
+      "path": "sw.js",
+      "size": 2536,
+      "sha256": "4565addfeb755a9851632bc78c97359f56317d6e97c2218c071fa51b055f4376"
+    },
+    {
+      "path": "terms/index.html",
+      "size": 5407,
+      "sha256": "8e5739377b2ef1a5ccbef2dffbcc08b9eb743bbb3c8c30cc6ea0bdd7cca889c2"
+    },
+    {
+      "path": "whats-new/index.html",
+      "size": 5557,
+      "sha256": "4b375de99390170eabb3cf561235e2732495a92a246cd7d0c1e910d4224be064"
+    }
+  ]
+}

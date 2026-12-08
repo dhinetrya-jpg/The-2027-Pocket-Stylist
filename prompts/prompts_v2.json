@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "prompts": [
+    {
+      "id": "prompt_01",
+      "number": 1,
+      "title": "1. Four-Hex 16-Season Shortlist & Tie-Breaker Check",
+      "when_to_use": "When you have sampled your four local hex codes (cheek, hair, iris, lip) in the Studio Hex Sampler and want a structured starting shortlist.",
+      "inputs": "Four sampled hex codes (cheek skin, hair, eye iris, lip), lighting label, cast-fix status, and the 16-season reference.",
+      "template": "Treat this as subjective self-guided styling—never a clinical or consultant service. Rules: share hex codes not the face; any skin depth can suit any season; do not default brown or deep skin to Deep Autumn or Deep Winter; olive can pair with warm or cool palettes.\n\nSampled hexes: skin (cheek) {{SKIN_HEX}}, hair {{HAIR_HEX}}, eye (iris) {{EYE_HEX}}, lip {{LIP_HEX}}.\nLighting label: {{LIGHTING_LABEL}} ({{CAST_FIX_NOTE}}).\n\nUse the hexes only to gauge relative lightness and contrast alongside my real drape observations—never infer undertone from pixels alone. Give my top two candidate seasons from the 16-season list with a confidence label (Clear / Leaning / Close call), plus one daylight fabric tie-breaker and one lip-family tie-breaker."
+    },
+    {
+      "id": "prompt_02",
+      "number": 2,
+      "title": "2. Buy or Skip? Online Cart Checker",
+      "when_to_use": "Before paying for clothes, eyewear, or makeup online.",
+      "inputs": "Item colour/fabric description (or hex from Colour Match), your season block, and budget.",
+      "template": "Treat this as subjective styling. Any skin depth can suit any season. Item: [COLOUR HEX/NAME, FABRIC & SILHOUETTE]. My palette: [PASTE MY 40-COLOUR SEASON BLOCK]. Context: [PRICE, OCCASION, OWNED PAIRINGS]. Return Palette Fit (In Palette / Close / Style with Caution), Placement (near face vs. bottom/bag/shoe), 3 Closet Pairings, and a BUY / SKIP / BUFFER recommendation."
+    },
+    {
+      "id": "prompt_03",
+      "number": 3,
+      "title": "3. 24-Piece Capsule Wardrobe Architect",
+      "when_to_use": "Planning a cohesive seasonal capsule around your real work and weekend week.",
+      "inputs": "Climate, weekly schedule, budget, owned staples, and your season block.",
+      "template": "Build a practical 24-piece capsule around [CLIMATE & WEEKLY SCHEDULE] using [PASTE MY SEASON BLOCK] and keeping my owned staples [LIST ITEMS]. Group into Tops, Bottoms, Layers, Occasionwear, Footwear, and Bags—using Power Neutrals for coats/trousers/bags and Core or Accent colours near the collar."
+    },
+    {
+      "id": "prompt_04",
+      "number": 4,
+      "title": "4. Style-With-Caution & Cultural Garment Buffer",
+      "when_to_use": "Wearing a beloved, uniform, bridal, or culturally meaningful garment outside your core palette.",
+      "inputs": "Garment colour/type, occasion, and your season block.",
+      "template": "I am wearing [GARMENT & COLOUR] for [OCCASION] while honouring my [PASTE MY SEASON BLOCK] harmony. Suggest 3 concrete ways to frame or buffer my neckline using my Power Neutrals, best metal finishes, scarves/layers, and lip family."
+    },
+    {
+      "id": "prompt_05",
+      "number": 5,
+      "title": "5. 7-Day Carry-On Travel Packing Matrix",
+      "when_to_use": "Packing light with maximum outfit combinations and zero orphan items.",
+      "inputs": "Destination weather, trip length, activities, and your season block.",
+      "template": "Create a 10-item carry-on packing list for [DESTINATION, DAYS & ACTIVITIES] anchored in 2 Power Neutrals, 2 Core Shades, and 1 Accent Shade from [PASTE MY SEASON BLOCK]. List 10 complete daytime/evening outfits from those 10 pieces."
+    },
+    {
+      "id": "prompt_06",
+      "number": 6,
+      "title": "6. Makeup Shade Family In-Store Tester Guide",
+      "when_to_use": "Testing lip, blush, and eye shade families in natural daylight without guessing.",
+      "inputs": "Preferred finish (sheer/satin/velvet), occasion, and your season block.",
+      "template": "Using [PASTE MY SEASON BLOCK], translate my lip, blush, and eyeshadow shade families into practical daylight swatching cues on the back of my hand. Focus strictly on shade families and undertone—do not invent brand or SKU names."
+    },
+    {
+      "id": "prompt_07",
+      "number": 7,
+      "title": "7. Salon Colourist Tone & Dimension Brief",
+      "when_to_use": "Preparing clear, photo-free tone notes to discuss with your hairstylist.",
+      "inputs": "Natural hair depth, maintenance preference, and your season block.",
+      "template": "Write a concise visual brief to show my hairstylist based on [NATURAL DEPTH & MAINTENANCE LEVEL] and [PASTE MY SEASON BLOCK]. Describe flattering tonal reflections, face-framing placement, and tones to test with caution—using zero chemical or formula instructions."
+    },
+    {
+      "id": "prompt_08",
+      "number": 8,
+      "title": "8. Wedding, Festive & Special-Occasion Outfit Builder",
+      "when_to_use": "Planning guest, bridal, festive, or formal outfits with metal, gem, and lip harmony.",
+      "inputs": "Event dress code, cultural traditions, weather, and your season block.",
+      "template": "Design 3 head-to-toe occasion outfits for [EVENT & CULTURAL/DRESS CODE] using [PASTE MY SEASON BLOCK]. Specify garment shade, accent colour, metal finish, gemstone family, shoe/bag neutral, and lip harmony."
+    },
+    {
+      "id": "prompt_09",
+      "number": 9,
+      "title": "9. Closet Audit Action Plan (After F8 Scan)",
+      "when_to_use": "Turning your Closet Audit results and Wardrobe Gaps into tidy rail combinations.",
+      "inputs": "List of Close/Outside items + Wardrobe Gap shades from Closet Audit, and your season block.",
+      "template": "Here are my Closet Audit items marked Close/Outside [LIST ITEMS] and my missing Core Shades [LIST GAPS] for [PASTE MY SEASON BLOCK]. Show me how to pair the Close/Outside pieces with buffers I already own, and pick the top 2 gap colours that unlock the most outfits."
+    },
+    {
+      "id": "prompt_10",
+      "number": 10,
+      "title": "10. Pattern, Print & Stripe Harmony Check",
+      "when_to_use": "Deciding whether a floral, stripe, check, or paisley print suits your palette.",
+      "inputs": "Background colour, accent colours, print scale/contrast, and your season block.",
+      "template": "Evaluate this print [BACKGROUND SHADE, ACCENT SHADES, CONTRAST LEVEL] against [PASTE MY SEASON BLOCK]. Explain whether the dominant ground colour and contrast level harmonise near my face and how to pair it with a solid layer."
+    },
+    {
+      "id": "prompt_11",
+      "number": 11,
+      "title": "11. Eyewear, Jewellery & Neckwear Selector",
+      "when_to_use": "Choosing frames, earrings, gemstones, and scarves that sit right on or near your face.",
+      "inputs": "Accessory type, daily style, and your season block.",
+      "template": "Recommend 4 versatile options for [GLASSES / SUNGLASSES / JEWELLERY / SCARF] using [PASTE MY SEASON BLOCK], covering acetate/tortoise tones, metal finishes, and stone/fabric families."
+    },
+    {
+      "id": "prompt_12",
+      "number": 12,
+      "title": "12. Quarterly Budget & Cost-Per-Wear Priority Planner",
+      "when_to_use": "Planning calm, intentional purchases with low cost-per-wear.",
+      "inputs": "Quarterly budget, top 3 wardrobe gaps, expected wears per month, and your season block.",
+      "template": "Prioritise my wardrobe gaps [LIST GAPS] within a budget of [BUDGET] using [PASTE MY SEASON BLOCK]. Calculate target Cost-Per-Wear from [EXPECTED MONTHLY WEARS] and assign each item to a Power Neutral, Core Colour, or Accent Colour."
+    }
+  ]
+}

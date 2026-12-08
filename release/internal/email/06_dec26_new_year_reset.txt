@@ -1,0 +1,13 @@
+[TYPE: MARKETING — SEND ONLY TO EXPLICIT OPT-IN SUBSCRIBERS]
+Subject: Calm closet reset for the new year (use what you already own)
+
+Hi {{first_name}},
+
+Before browsing winter sales, spend 15 minutes auditing five pieces you already own:
+1. Pull your saved Pocket Swatch Card up on your phone.
+2. Open your Google Sheets or Excel (.xlsx) Wardrobe Tracker and log 5 pieces in the Closet Audit tab.
+3. Use the 48-Hour Impulse Shield tab before buying anything on clearance—most unplanned cart items look much clearer after a two-day pause!
+
+Need the free 60-second taster link to share with a friend? https://glowup-studio-2027.dhinetrya.workers.dev/free-taster/?utm_source=email&utm_campaign=ny_reset
+
+Unsubscribe anytime: {{unsubscribe_url}}

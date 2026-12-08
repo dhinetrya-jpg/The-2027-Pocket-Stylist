@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gift Voucher Studio · Capsule Glow Studio (2027 edition)</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { --bg:#FAF7F2; --ink:#1E1E1E; --espresso:#4A423B; --gold:#C8A97E; --sand:#EAE2D6; --white:#FFFFFF; }
+* { box-sizing:border-box; }
+:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:14px; line-height:1.45; padding-bottom:48px; }
+.topbar { background:var(--white); border-bottom:1px solid var(--sand); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.brand { font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; }
+.wrap { max-width:1020px; margin:0 auto; padding:16px; }
+.hero { text-align:center; margin-bottom:18px; }
+.hero .kicker { font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--espresso); font-weight:600; }
+.hero h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(24px,4.5vw,34px); font-weight:600; margin:4px 0 6px; }
+.gift-flow-note { background:var(--white); border:1px solid var(--gold); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:var(--espresso); }
+.layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+.panel { background:var(--white); border:1px solid var(--sand); border-radius:14px; padding:18px; }
+.field { margin-bottom:13px; }
+.field label { display:block; font-size:13px; font-weight:600; color:var(--espresso); margin-bottom:5px; }
+.field input, .field textarea { width:100%; padding:11px 12px; min-height:44px; border:1px solid var(--ink); border-radius:8px; font-family:inherit; font-size:14px; background:var(--bg); color:var(--ink); }
+.pill-row { display:flex; flex-wrap:wrap; gap:8px; }
+.pill { border:1px solid var(--gold); background:var(--bg); color:var(--ink); font-family:inherit; font-size:13px; font-weight:600; padding:10px 14px; min-height:44px; border-radius:999px; cursor:pointer; }
+.pill.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.btn { flex:1; min-width:180px; min-height:46px; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); font-family:inherit; font-size:14px; font-weight:600; padding:11px 14px; border-radius:999px; cursor:pointer; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+.btn-gold { background:var(--gold); color:var(--ink); }
+.preview-wrap { display:flex; justify-content:center; }
+.voucher-sheet { width:100%; max-width:420px; min-height:530px; height:auto; position:relative; padding:18px; }
+.voucher-sheet.size-5x7 { min-height:570px; }
+.voucher-card { width:100%; min-height:494px; height:auto; border:1.5px solid var(--v-gold,#C8A97E); padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+.v-kicker { font-size:12px; text-transform:uppercase; letter-spacing:0.14em; font-weight:700; color:var(--v-gold,#C8A97E); margin:0; }
+.v-title { font-family:'Playfair Display',Georgia,serif; font-size:22px; line-height:1.12; font-weight:600; margin:4px 0; }
+.v-tag { font-family:Georgia,serif; font-style:italic; font-size:13.5px; margin:0; }
+.v-recip { border-top:1px solid var(--v-gold,#C8A97E); border-bottom:1px solid var(--v-gold,#C8A97E); padding:10px 0; font-size:13px; }
+.v-recip p { margin:3px 0; overflow-wrap:anywhere; }
+.v-inside { font-size:12.5px; }
+.v-inside ul { margin:4px 0 0; padding-left:18px; }
+.v-ribbon { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; padding:4px 0; }
+.v-ribbon span { display:block; height:20px; border-radius:4px; border:1px solid rgba(200,169,126,0.65); }
+.v-access { border:1px solid var(--v-gold,#C8A97E); padding:9px 11px; font-size:12px; overflow-wrap:anywhere; }
+.v-license { font-size:12px; opacity:0.92; margin:0; line-height:1.35; }
+.accordion { margin-top:22px; background:var(--white); border:1px solid var(--sand); border-radius:14px; padding:14px 18px; }
+.accordion summary { font-family:'Playfair Display',Georgia,serif; font-size:18px; font-weight:600; cursor:pointer; min-height:44px; display:flex; align-items:center; }
+.wa-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.wa-card { background:var(--bg); border:1px solid var(--sand); border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+.wa-card h3 { margin:0; font-size:15px; font-family:'Playfair Display',Georgia,serif; }
+.wa-card p { margin:0; font-size:13px; color:var(--espresso); overflow-wrap:anywhere; }
+.copy-btn { align-self:flex-start; border:1px solid var(--ink); background:var(--white); color:var(--ink); font-size:13px; font-weight:600; padding:10px 14px; min-height:44px; border-radius:999px; cursor:pointer; }
+.save-modal-backdrop { position:fixed; inset:0; background:rgba(30,30,30,0.78); display:none; align-items:center; justify-content:center; padding:16px; z-index:100; }
+.save-modal-backdrop.open { display:flex; }
+.save-modal { background:#FAF7F2; border:1.5px solid #C8A97E; border-radius:14px; max-width:420px; width:100%; padding:16px; text-align:center; }
+.save-modal img { width:100%; max-height:58vh; object-fit:contain; border-radius:8px; margin-bottom:10px; }
+footer.site-foot { max-width:1020px; margin:18px auto 0; padding:12px 16px; font-size:12px; color:var(--espresso); text-align:center; border-top:1px solid var(--sand); }
+@media (max-width:780px) { .layout, .wa-grid { grid-template-columns:1fr; } }
+@page { size:5in 7in; margin:0; }
+@media print {
+  body { padding:0; background:white; }
+  .topbar, .hero, .gift-flow-note, .controls-col, .accordion, .save-modal-backdrop, footer.site-foot { display:none !important; }
+  .wrap, .layout, .preview-wrap { margin:0; padding:0; display:block; }
+  .voucher-sheet { width:5in !important; height:7in !important; min-height:7in !important; max-width:none !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .voucher-card { height:100% !important; min-height:0 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Gift Voucher Studio · 2027 edition</div>
+  <button type="button" class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" disabled aria-disabled="true">Opening soon</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Personalised Greeting Card Maker</div>
+    <h1>Create a Custom Gift Voucher in 30 Seconds</h1>
+  </section>
+  <div class="gift-flow-note">
+    <strong>How gifting works:</strong> The giver buys a separate gift copy for each recipient; this voucher studio makes the personalised greeting card image or 5&times;7&quot; print to send alongside their gift Start Here PDF.
+  </div>
+  <div class="layout">
+    <div class="panel controls-col">
+      <div class="field">
+        <label>1. Voucher Theme</label>
+        <div class="pill-row" id="themePills">
+          <button type="button" class="pill active" data-theme="festive">Emerald Festive</button>
+          <button type="button" class="pill" data-theme="cream">Editorial Cream</button>
+          <button type="button" class="pill" data-theme="newyear">Espresso New Year</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>2. Card Format</label>
+        <div class="pill-row" id="sizePills">
+          <button type="button" class="pill active" data-size="1080x1350">WhatsApp / Story (4:5)</button>
+          <button type="button" class="pill" data-size="5x7">Printable 5&times;7&quot; Card</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="toInput">To (Recipient Name)</label>
+        <input id="toInput" type="text" placeholder="e.g., Clara" maxlength="45">
+      </div>
+      <div class="field">
+        <label for="fromInput">From (Your Name)</label>
+        <input id="fromInput" type="text" placeholder="e.g., Elena" maxlength="45">
+      </div>
+      <div class="field">
+        <label for="noteInput">Personal Note (<span id="charCount">0</span>/140 chars)</label>
+        <textarea id="noteInput" rows="2" maxlength="140" placeholder="Wishing you effortless outfits and colours you love wearing!"></textarea>
+      </div>
+      <div class="field">
+        <label for="linkInput">Recipient Start Here / Kit URL (optional)</label>
+        <input id="linkInput" type="url" maxlength="120" placeholder="https://...">
+        <div id="urlError" style="color:#9E1B32;font-size:12px;margin-top:4px;display:none;">Enter a valid https:// URL without spaces or credentials.</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="downloadPngBtn">Download Greeting Image (PNG)</button>
+        <button type="button" class="btn" id="printPdfBtn">Print / Save 5&times;7&quot; Card (PDF)</button>
+      </div>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="voucher-sheet" id="voucherSheet">
+        <article class="voucher-card">
+          <div>
+            <p class="v-kicker" id="pvKicker">Holiday gift</p>
+            <h2 class="v-title">A Style Gift For You: Personal Color &amp; Capsule Styling Kit (2027 edition)</h2>
+            <p class="v-tag" id="pvTag">A fresh ritual for colours and outfits you love.</p>
+          </div>
+          <div class="v-recip">
+            <p><strong>To:</strong> <span id="pvTo">[Recipient Name]</span></p>
+            <p><strong>From:</strong> <span id="pvFrom">[Your Name]</span></p>
+            <p id="pvNote" style="margin-top:6px;font-style:italic;">A thoughtful style gift curated just for you.</p>
+          </div>
+          <div class="v-inside">
+            <strong>What’s inside</strong>
+            <ul>
+              <li>16-season colour discovery (40 shades/season &amp; 32 pocket cards)</li>
+              <li>2-page seasonal lookbooks + 12 AI stylist prompts</li>
+              <li>Capsule wardrobe &amp; cost-per-wear tracker (Sheets + Excel)</li>
+            </ul>
+          </div>
+          <div class="v-ribbon" aria-hidden="true">
+            <span style="background:#FF6F61"></span><span style="background:#FFD13B"></span><span style="background:#2EC4B6"></span><span style="background:#CE94A8"></span><span style="background:#96BCE0"></span><span style="background:#9C4A2D"></span><span style="background:#EBB82E"></span><span style="background:#0047AB"></span>
+          </div>
+          <div class="v-access">
+            <strong>Open your gift kit:</strong> <span id="pvLink">Included with your gift Start Here PDF</span>
+          </div>
+          <p class="v-license">The giver buys a separate gift copy for each recipient; this voucher makes the greeting. Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <details class="accordion" open>
+    <summary>Ready-to-Send Gift Messages (1-Click Copy)</summary>
+    <div class="wa-grid" id="waGrid"></div>
+  </details>
+</main>
+<footer class="site-foot">
+  <p>The giver buys a separate gift copy for each recipient; the voucher makes the greeting. · Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.</p>
+</footer>
+
+<div class="save-modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-label="Save Gift Voucher">
+  <div class="save-modal">
+    <img id="saveModalImg" alt="Your Personalized Gift Voucher">
+    <p>Tap &amp; hold the image to Save to Photos if your mobile browser blocks direct downloads.</p>
+    <button type="button" class="btn" id="closeSaveModalBtn">Close</button>
+  </div>
+</div>
+<canvas id="voucherCanvas" hidden></canvas>
+
+<script>
+const THEMES = {
+  festive: { bg: '#16372D', ink: '#FAF7F2', gold: '#C8A97E', kicker: 'Holiday gift', tag: 'A fresh ritual for colours and outfits you love.' },
+  cream:   { bg: '#FAF7F2', ink: '#1E1E1E', gold: '#8B6843', kicker: 'A gift for you', tag: 'A calm, practical way to wear what suits you.' },
+  newyear: { bg: '#30251F', ink: '#FAF7F2', gold: '#C8A97E', kicker: 'New year gift', tag: 'Shop with clarity and enjoy every outfit.' }
+};
+const WA_MESSAGES = [{"title": "Sister", "body": "[Name], a thoughtful style gift for you! The giver buys a separate gift copy for each recipient, and this voucher makes the greeting—open your gift kit: [GIFT KIT LINK]"}, {"title": "Best Friend", "body": "[Name], next time we are choosing outfits, we will have seasonal palettes and capsule formulas ready! Your greeting card is attached—open your gift kit: [GIFT KIT LINK]"}, {"title": "Mom or Aunt", "body": "[Name], I chose this digital styling kit for you—it has pocket colour cards, jewellery metal guides, and lookbooks. Open your gift kit: [GIFT KIT LINK]"}, {"title": "Holiday or Colleague", "body": "Happy holidays, [Name]! Here is your own gift copy of the Personal Color & Capsule Styling Kit with pocket swatches and outfit ideas. Open your gift kit: [GIFT KIT LINK]"}];
+let currentTheme = 'festive', currentSize = '1080x1350', lastTrigger = null;
+
+const sheet = document.getElementById('voucherSheet');
+const toInput = document.getElementById('toInput');
+const fromInput = document.getElementById('fromInput');
+const noteInput = document.getElementById('noteInput');
+const linkInput = document.getElementById('linkInput');
+const charCount = document.getElementById('charCount');
+const urlError = document.getElementById('urlError');
+const printBtn = document.getElementById('printPdfBtn');
+const dlBtn = document.getElementById('downloadPngBtn');
+
+function isValidHttpsUrl(raw) {
+  if (!raw) return true;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
+    if (/\s/.test(raw)) return false;
+    return Boolean(u.hostname && u.hostname.includes('.'));
+  } catch (_) { return false; }
+}
+
+function withRefParam(raw) {
+  if (!raw || !isValidHttpsUrl(raw)) return raw;
+  try {
+    const u = new URL(raw);
+    if (!u.searchParams.has('ref')) u.searchParams.set('ref', 'gift_voucher');
+    return u.toString();
+  } catch (_) { return raw; }
+}
+
+function updatePreview() {
+  const t = THEMES[currentTheme];
+  sheet.style.background = t.bg;
+  sheet.style.color = t.ink;
+  sheet.style.setProperty('--v-gold', t.gold);
+  sheet.classList.toggle('size-5x7', currentSize === '5x7');
+
+  const rawUrl = linkInput.value.trim();
+  const okUrl = isValidHttpsUrl(rawUrl);
+  urlError.style.display = okUrl ? 'none' : 'block';
+  printBtn.disabled = !okUrl;
+  dlBtn.disabled = !okUrl;
+
+  document.getElementById('pvKicker').textContent = t.kicker;
+  document.getElementById('pvTag').textContent = t.tag;
+  document.getElementById('pvTo').textContent = toInput.value.trim() || '[Recipient Name]';
+  document.getElementById('pvFrom').textContent = fromInput.value.trim() || '[Your Name]';
+  document.getElementById('pvNote').textContent = noteInput.value.trim() || 'A thoughtful style gift curated just for you.';
+  document.getElementById('pvLink').textContent = (okUrl && rawUrl) ? withRefParam(rawUrl) : 'Included with your gift Start Here PDF';
+  charCount.textContent = noteInput.value.length;
+  renderMessages(okUrl ? withRefParam(rawUrl) : '');
+}
+
+document.querySelectorAll('#themePills .pill').forEach(p => p.addEventListener('click', () => {
+  document.querySelectorAll('#themePills .pill').forEach(x => x.classList.remove('active'));
+  p.classList.add('active'); currentTheme = p.dataset.theme; updatePreview();
+}));
+document.querySelectorAll('#sizePills .pill').forEach(p => p.addEventListener('click', () => {
+  document.querySelectorAll('#sizePills .pill').forEach(x => x.classList.remove('active'));
+  p.classList.add('active'); currentSize = p.dataset.size; updatePreview();
+}));
+[toInput, fromInput, noteInput, linkInput].forEach(el => el.addEventListener('input', updatePreview));
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '', currY = y;
+  for (let n = 0; n < words.length; n++) {
+    const word = words[n];
+    if (ctx.measureText(word).width > maxWidth) {
+      if (line.trim()) { ctx.fillText(line.trim(), x, currY); currY += lineHeight; line = ''; }
+      let chunk = '';
+      for (let c = 0; c < word.length; c++) {
+        if (ctx.measureText(chunk + word[c]).width > maxWidth && chunk.length > 0) {
+          ctx.fillText(chunk, x, currY); currY += lineHeight; chunk = word[c];
+        } else { chunk += word[c]; }
+      }
+      line = chunk + ' '; continue;
+    }
+    const testLine = line + word + ' ';
+    if (ctx.measureText(testLine).width > maxWidth && line.trim()) {
+      ctx.fillText(line.trim(), x, currY); line = word + ' '; currY += lineHeight;
+    } else { line = testLine; }
+  }
+  if (line.trim()) { ctx.fillText(line.trim(), x, currY); currY += lineHeight; }
+  return currY;
+}
+
+dlBtn.addEventListener('click', ev => {
+  if (!isValidHttpsUrl(linkInput.value.trim())) return;
+  const t = THEMES[currentTheme], scale = 2, baseW = 1080, baseH = currentSize === '5x7' ? 1512 : 1350;
+  const canvas = document.getElementById('voucherCanvas');
+  canvas.width = baseW * scale; canvas.height = baseH * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.fillStyle = t.bg; ctx.fillRect(0, 0, baseW, baseH);
+  ctx.strokeStyle = t.gold; ctx.lineWidth = 3; ctx.strokeRect(44, 44, baseW - 88, baseH - 88);
+
+  const left = 92, maxW = baseW - 184;
+  let y = 104;
+  ctx.fillStyle = t.gold; ctx.font = '700 22px "DM Sans", sans-serif';
+  ctx.fillText(t.kicker.toUpperCase(), left, y); y += 50;
+  ctx.fillStyle = t.ink; ctx.font = '600 46px "Playfair Display", Georgia, serif';
+  y = wrapText(ctx, 'A Style Gift For You: ' + "Personal Color & Capsule Styling Kit (2027 edition)", left, y, maxW, 54);
+  y += 12;
+  ctx.strokeStyle = t.gold; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(baseW - left, y); ctx.stroke(); y += 34;
+
+  const toName = toInput.value.trim() || '[Recipient Name]';
+  const fromName = fromInput.value.trim() || '[Your Name]';
+  const noteTxt = noteInput.value.trim() || 'A thoughtful style gift curated just for you.';
+  ctx.font = '600 26px "DM Sans", sans-serif';
+  y = wrapText(ctx, 'To: ' + toName, left, y, maxW, 34);
+  y = wrapText(ctx, 'From: ' + fromName, left, y, maxW, 34);
+  ctx.font = 'italic 23px "DM Sans", sans-serif';
+  y = wrapText(ctx, noteTxt, left, y + 4, maxW, 30); y += 20;
+
+  const accessTop = baseH - 275;
+  y = accessTop;
+  ctx.strokeStyle = t.gold; ctx.lineWidth = 2; ctx.strokeRect(left, y, maxW, 130);
+  ctx.font = '700 20px "DM Sans", sans-serif'; ctx.fillStyle = t.gold;
+  ctx.fillText('OPEN YOUR GIFT KIT:', left + 20, y + 32);
+  ctx.fillStyle = t.ink; ctx.font = '400 19px "DM Sans", sans-serif';
+  const linkTxt = linkInput.value.trim() ? withRefParam(linkInput.value.trim()) : 'Included with your gift Start Here PDF';
+  wrapText(ctx, linkTxt, left + 20, y + 62, maxW - 40, 24);
+
+  ctx.font = '400 17px "DM Sans", sans-serif'; ctx.fillStyle = t.ink;
+  wrapText(ctx, 'The giver buys a separate gift copy for each recipient; this voucher makes the greeting.', left, baseH - 108, maxW, 23);
+
+  const dataUrl = canvas.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.download = `Gift_Voucher_${currentTheme}.png`;
+  a.href = dataUrl; a.click();
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+    lastTrigger = ev.currentTarget;
+    document.getElementById('saveModalImg').src = dataUrl;
+    document.getElementById('saveModal').classList.add('open');
+    document.getElementById('closeSaveModalBtn').focus();
+  }
+});
+
+printBtn.addEventListener('click', () => {
+  if (!isValidHttpsUrl(linkInput.value.trim())) return;
+  currentSize = '5x7';
+  document.querySelectorAll('#sizePills .pill').forEach(x => x.classList.toggle('active', x.dataset.size === '5x7'));
+  updatePreview(); window.print();
+});
+
+function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderMessages(cleanUrl) {
+  const grid = document.getElementById('waGrid');
+  const nameVal = toInput.value.trim() || '[Name]';
+  const linkVal = cleanUrl || '[GIFT KIT LINK]';
+  grid.innerHTML = WA_MESSAGES.map((m, idx) => {
+    const filled = escapeHtml(m.body.replaceAll('[Name]', nameVal).replaceAll('[GIFT KIT LINK]', linkVal));
+    return `<div class="wa-card"><div><h3>${escapeHtml(m.title)}</h3><p>${filled}</p></div><button type="button" class="copy-btn" data-idx="${idx}">Copy Message</button></div>`;
+  }).join('');
+  grid.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', () => {
+    const m = WA_MESSAGES[+btn.dataset.idx];
+    const filled = m.body.replaceAll('[Name]', nameVal).replaceAll('[GIFT KIT LINK]', linkVal);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(filled);
+    btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy Message'; }, 1600);
+  }));
+}
+
+function closeGiftModal() {
+  document.getElementById('saveModal').classList.remove('open');
+  if (lastTrigger) lastTrigger.focus();
+}
+document.getElementById('closeSaveModalBtn').addEventListener('click', closeGiftModal);
+document.getElementById('saveModal').addEventListener('click', e => { if (e.target.id === 'saveModal') closeGiftModal(); });
+document.addEventListener('keydown', e => {
+  const modal = document.getElementById('saveModal');
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeGiftModal(); }
+  else if (e.key === 'Tab') { e.preventDefault(); document.getElementById('closeSaveModalBtn').focus(); }
+});
+updatePreview();
+if (window.location.search && window.location.search.length > 1) {
+  const rawQs = window.location.search.slice(1);
+  document.querySelectorAll('a[data-buy-slot][href]').forEach(a => {
+    const base = a.getAttribute('href');
+    if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+  });
+}
+</script>
+</body>
+</html>

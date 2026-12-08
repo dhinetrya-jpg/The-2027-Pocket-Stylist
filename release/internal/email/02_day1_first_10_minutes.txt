@@ -1,0 +1,13 @@
+[TYPE: TRANSACTIONAL ONBOARDING — DAY 1 ACTIVATION]
+Subject: Your first 10 minutes with the Personal Color & Capsule Styling Kit (2027 edition)
+
+Hi {{first_name}},
+
+If you haven't tried your drapes yet, here is the calm 3-step way to get your starting shortlist in 10 minutes:
+
+1. Stand 2–3 feet facing an open daytime window with indoor bulbs switched off, turn off True Tone / Night Shift, and tap-and-hold on your cheek to lock exposure.
+2. Open https://glowup-studio-2027.dhinetrya.workers.dev/draping-studio/ (your photo stays on your device and is never uploaded). Compare Warm Gold vs. Cool Silver in Tab 1, check Tab 2 Inclusive Calibration, and pick your top two seasons in Tab 3.
+3. Save your 12-swatch Pocket Card PNG to your phone Favourites so it is ready next time you shop.
+
+Stuck on anything? Check https://glowup-studio-2027.dhinetrya.workers.dev/help/ or reply to dhinetrya@gmail.com (We reply within 1 business day.).
+7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does not work as described, email within 7 days for a fix or full refund.

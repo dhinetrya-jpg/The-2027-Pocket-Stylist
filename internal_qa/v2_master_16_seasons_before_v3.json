@@ -1,0 +1,3522 @@
+[
+  {
+    "season_id": "true-spring",
+    "season_name": "True Spring",
+    "tagline": "Fresh warm clarity",
+    "undertone": "Warm",
+    "value": "Light-Medium",
+    "chroma": "Clear/Luminous",
+    "core_colors": [
+      {
+        "name": "Fresh Coral",
+        "hex": "#FF6F61"
+      },
+      {
+        "name": "Clear Aqua",
+        "hex": "#2EC4B6"
+      },
+      {
+        "name": "Bright Buttercup",
+        "hex": "#FFD13B"
+      },
+      {
+        "name": "Spring Leaf",
+        "hex": "#6ECB63"
+      },
+      {
+        "name": "Warm Periwinkle",
+        "hex": "#7B8CDE"
+      },
+      {
+        "name": "Peach Blossom",
+        "hex": "#FFAB91"
+      },
+      {
+        "name": "Lagoon Teal",
+        "hex": "#17A2B8"
+      },
+      {
+        "name": "Crisp Watermelon",
+        "hex": "#FF597B"
+      },
+      {
+        "name": "Daffodil Yellow",
+        "hex": "#FFE047"
+      },
+      {
+        "name": "Mint Meadow",
+        "hex": "#4CD99B"
+      },
+      {
+        "name": "Clear Flamingo",
+        "hex": "#FF85A1"
+      },
+      {
+        "name": "Sky Turquoise",
+        "hex": "#48CAE4"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Ivory",
+        "hex": "#FBF0D6"
+      },
+      {
+        "name": "Honey",
+        "hex": "#E3B975"
+      },
+      {
+        "name": "Canvas",
+        "hex": "#D7BA8D"
+      },
+      {
+        "name": "Wheat",
+        "hex": "#EAD2A4"
+      },
+      {
+        "name": "Caramel",
+        "hex": "#B17843"
+      },
+      {
+        "name": "Golden Navy",
+        "hex": "#344E57"
+      },
+      {
+        "name": "Toasted Almond",
+        "hex": "#FF837F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Dove",
+        "hex": "#55A6A3",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Lilac",
+        "hex": "#DDD5F8"
+      },
+      {
+        "name": "Blue Fuchsia",
+        "hex": "#BD237D"
+      },
+      {
+        "name": "Ash Gray",
+        "hex": "#85868D"
+      },
+      {
+        "name": "Blue Black",
+        "hex": "#151C31"
+      }
+    ],
+    "best_metals": [
+      "Polished Yellow Gold",
+      "Light Brushed Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden peach",
+      "lip": {
+        "everyday": "Peach coral",
+        "bold": "Tomato red"
+      },
+      "blush": "Fresh apricot",
+      "eyeshadow": "Golden tan"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Golden honey",
+        "Light copper"
+      ],
+      "avoid": "Icy ash"
+    },
+    "inclusive_skin_note": "Compare Fresh Coral and Clear Aqua against deeper spiced pumpkin at equal lighting and crop. On fair skin compare cheek and lip brightness near Fresh Coral. On medium and olive skin compare jaw clarity near Clear Aqua, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial glow near Bright Buttercup at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Spring (12-Season Core)",
+    "schema_version": 2,
+    "family": "Spring",
+    "extended_core_colors": [
+      {
+        "name": "Sunlit Nectar",
+        "hex": "#FF6E74",
+        "review_status": "pending"
+      },
+      {
+        "name": "Meadow Clover",
+        "hex": "#00B1AE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Papaya Fizz",
+        "hex": "#6DCA7E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Clear Periwinkle",
+        "hex": "#FF917F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Guava Petal",
+        "hex": "#1FB3C2",
+        "review_status": "pending"
+      },
+      {
+        "name": "Island Lagoon",
+        "hex": "#FF7F8A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Golden Freesia",
+        "hex": "#00CE7A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Fresh Verbena",
+        "hex": "#EF778A",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Coral Hibiscus",
+        "hex": "#00B3CF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Turquoise Reef",
+        "hex": "#FF585D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Honeybell Tangelo",
+        "hex": "#00C8AB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spring Grass",
+        "hex": "#3DC75A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pink Begonia",
+        "hex": "#EE806E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Cornflower",
+        "hex": "#4DA8B4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pineapple Glow",
+        "hex": "#E47277",
+        "review_status": "pending"
+      },
+      {
+        "name": "Clear Chartreuse",
+        "hex": "#53C78B",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "warm-spring",
+    "season_name": "Warm Spring",
+    "tagline": "Sunlit golden energy",
+    "undertone": "Warm",
+    "value": "Medium-Deep",
+    "chroma": "Rich/Sun-Baked",
+    "core_colors": [
+      {
+        "name": "Spiced Pumpkin",
+        "hex": "#CF4B17"
+      },
+      {
+        "name": "Deep Marigold",
+        "hex": "#CC8408"
+      },
+      {
+        "name": "Warm Olive-Lime",
+        "hex": "#5C8F1A"
+      },
+      {
+        "name": "Deep Warm Turquoise",
+        "hex": "#0E7D6F"
+      },
+      {
+        "name": "Burnt Terracotta-Coral",
+        "hex": "#C23B1E"
+      },
+      {
+        "name": "Golden Amber",
+        "hex": "#CC7900"
+      },
+      {
+        "name": "Toasted Apricot",
+        "hex": "#C96220"
+      },
+      {
+        "name": "Mossy Chartreuse",
+        "hex": "#70961C"
+      },
+      {
+        "name": "Copper Persimmon",
+        "hex": "#B94414"
+      },
+      {
+        "name": "Sunlit Ochre",
+        "hex": "#BB7A02"
+      },
+      {
+        "name": "Warm Jade-Teal",
+        "hex": "#146F5D"
+      },
+      {
+        "name": "Roasted Papaya",
+        "hex": "#D75930"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Vanilla",
+        "hex": "#F9EBCB"
+      },
+      {
+        "name": "Biscuit",
+        "hex": "#E5C69A"
+      },
+      {
+        "name": "Camel",
+        "hex": "#C99356"
+      },
+      {
+        "name": "Butterscotch",
+        "hex": "#B88142"
+      },
+      {
+        "name": "Toast",
+        "hex": "#A36D43"
+      },
+      {
+        "name": "Warm Ink",
+        "hex": "#385456"
+      },
+      {
+        "name": "Oatmeal Cream",
+        "hex": "#CC4D2F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Brushed Bronze",
+        "hex": "#AC7D0A",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Powder Blue",
+        "hex": "#C5D8ED"
+      },
+      {
+        "name": "Plum Smoke",
+        "hex": "#795D79"
+      },
+      {
+        "name": "Paper White",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Blue Gray",
+        "hex": "#6D788A"
+      }
+    ],
+    "best_metals": [
+      "Brushed Yellow Gold",
+      "Satin Champagne Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden yellow",
+      "lip": {
+        "everyday": "Golden peach",
+        "bold": "Warm poppy"
+      },
+      "blush": "Peach orange",
+      "eyeshadow": "Honey bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Butterscotch brown",
+        "Golden copper"
+      ],
+      "avoid": "Cool violet black"
+    },
+    "inclusive_skin_note": "Compare Spiced Pumpkin and Deep Marigold against lighter clear coral at equal lighting and crop. On fair skin compare warmth and cheek harmony near Spiced Pumpkin. On medium and olive skin compare jaw continuity near Deep Marigold, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Warm Olive-Lime at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Spring / Warm Spring",
+    "schema_version": 2,
+    "family": "Spring",
+    "extended_core_colors": [
+      {
+        "name": "Tangerine Zest",
+        "hex": "#E15A15",
+        "review_status": "pending"
+      },
+      {
+        "name": "Marigold Honey",
+        "hex": "#B46E00",
+        "review_status": "pending"
+      },
+      {
+        "name": "Papaya Terracotta",
+        "hex": "#4D9B00",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunlit Fern",
+        "hex": "#EF5626",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cinnamon Coral",
+        "hex": "#CA6D00",
+        "review_status": "pending"
+      },
+      {
+        "name": "Golden Bamboo",
+        "hex": "#DA6500",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Verdigris",
+        "hex": "#60AB14",
+        "review_status": "pending"
+      },
+      {
+        "name": "Nectarine Flame",
+        "hex": "#E4492D",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Persimmon Glow",
+        "hex": "#BD8500",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spiced Saffron",
+        "hex": "#00795C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Tropical Lime",
+        "hex": "#D66936",
+        "review_status": "pending"
+      },
+      {
+        "name": "Lagoon Jade",
+        "hex": "#C95204",
+        "review_status": "pending"
+      },
+      {
+        "name": "Amber Poppy",
+        "hex": "#E08600",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunbaked Melon",
+        "hex": "#5D9836",
+        "review_status": "pending"
+      },
+      {
+        "name": "Golden Citrine",
+        "hex": "#F66725",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Peacock",
+        "hex": "#AA7412",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "light-spring",
+    "season_name": "Light Spring",
+    "tagline": "Airy peach warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Light",
+    "chroma": "Medium-Light",
+    "core_colors": [
+      {
+        "name": "Pastel Peach",
+        "hex": "#FBC8B2"
+      },
+      {
+        "name": "Apricot Sorbet",
+        "hex": "#F9B8A0"
+      },
+      {
+        "name": "Cream Jonquil",
+        "hex": "#F9E686"
+      },
+      {
+        "name": "Spring Mint",
+        "hex": "#B2E4B8"
+      },
+      {
+        "name": "Shell Pink",
+        "hex": "#FBD0C4"
+      },
+      {
+        "name": "Pale Aqua",
+        "hex": "#A4E4DD"
+      },
+      {
+        "name": "Soft Coral-Peach",
+        "hex": "#F8A294"
+      },
+      {
+        "name": "Light Pistachio",
+        "hex": "#D2E49B"
+      },
+      {
+        "name": "Lemon Chiffon",
+        "hex": "#FCF0B2"
+      },
+      {
+        "name": "Breeze Turquoise",
+        "hex": "#9ADAE2"
+      },
+      {
+        "name": "Light Salmon-Pink",
+        "hex": "#F9BCB0"
+      },
+      {
+        "name": "Pale Melon",
+        "hex": "#FCE0BE"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream",
+        "hex": "#FBF3DD"
+      },
+      {
+        "name": "Oat",
+        "hex": "#EBD8B5"
+      },
+      {
+        "name": "Pale Camel",
+        "hex": "#D6B68D"
+      },
+      {
+        "name": "Almond",
+        "hex": "#E3CAB2"
+      },
+      {
+        "name": "Light Cocoa",
+        "hex": "#B18A70"
+      },
+      {
+        "name": "Soft Ink",
+        "hex": "#56727C"
+      },
+      {
+        "name": "Whipped Flax",
+        "hex": "#EBD8CD",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Pebble",
+        "hex": "#E1CBC5",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Aubergine",
+        "hex": "#482C50"
+      },
+      {
+        "name": "Heavy Rust",
+        "hex": "#943E27"
+      },
+      {
+        "name": "Pitch Black",
+        "hex": "#000000"
+      },
+      {
+        "name": "Dark Olive",
+        "hex": "#48482D"
+      }
+    ],
+    "best_metals": [
+      "Pale Champagne Gold",
+      "Polished Light Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Warm peach",
+      "lip": {
+        "everyday": "Melon pink",
+        "bold": "Clear light coral"
+      },
+      "blush": "Peach pink",
+      "eyeshadow": "Light golden beige"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Light honey brown",
+        "Peach gold highlights"
+      ],
+      "avoid": "Blue black"
+    },
+    "inclusive_skin_note": "Compare peach mist against cool powder pink at equal lighting and crop. On fair skin compare cheek and lip definition near Peach. On medium and olive skin compare jaw continuity near Sorbet, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Jonquil at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Light Spring",
+    "schema_version": 2,
+    "family": "Spring",
+    "extended_core_colors": [
+      {
+        "name": "Apricot Mist",
+        "hex": "#FFE4D1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Buttercup Silk",
+        "hex": "#FFD8C1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Seafoam Glass",
+        "hex": "#E3DFA4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Petal Guava",
+        "hex": "#CCF2C4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Primrose Cream",
+        "hex": "#FFDFD3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Aqua Veil",
+        "hex": "#C2FBF1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Melon Blossom",
+        "hex": "#FFCBC7",
+        "review_status": "pending"
+      },
+      {
+        "name": "Tender Sprout",
+        "hex": "#E9F0C2",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Coral Chiffon",
+        "hex": "#FDEEC9",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sweet Pea Pink",
+        "hex": "#B2F3F5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Clear Mimosa",
+        "hex": "#E9C1BB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pastel Lagoon",
+        "hex": "#FCEAD5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Peach Ranunculus",
+        "hex": "#ECCDBE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dewdrop Mint",
+        "hex": "#FFD6B2",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunlit Camellia",
+        "hex": "#ECE99A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Light Periwinkle",
+        "hex": "#A4D59B",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "bright-spring",
+    "season_name": "Bright Spring",
+    "tagline": "Clear playful warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Medium",
+    "chroma": "Bright/Clear",
+    "core_colors": [
+      {
+        "name": "Clear Coral",
+        "hex": "#FF6458"
+      },
+      {
+        "name": "Tangerine",
+        "hex": "#FF8C39"
+      },
+      {
+        "name": "Daffodil",
+        "hex": "#FADD37"
+      },
+      {
+        "name": "Apple",
+        "hex": "#87C541"
+      },
+      {
+        "name": "Lagoon",
+        "hex": "#00B6AC"
+      },
+      {
+        "name": "Flamingo",
+        "hex": "#FF6E83"
+      },
+      {
+        "name": "Clear Turquoise",
+        "hex": "#0ABDD0"
+      },
+      {
+        "name": "Scarlet",
+        "hex": "#F33E37"
+      },
+      {
+        "name": "Zest",
+        "hex": "#ECA522"
+      },
+      {
+        "name": "Bright Kiwi",
+        "hex": "#A9D338"
+      },
+      {
+        "name": "Watermelon",
+        "hex": "#F95063"
+      },
+      {
+        "name": "Vivid Jade",
+        "hex": "#12AD76"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream White",
+        "hex": "#FFF5DF"
+      },
+      {
+        "name": "Golden Sand",
+        "hex": "#DCB986"
+      },
+      {
+        "name": "Light Tan",
+        "hex": "#C79C71"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#4A3831"
+      },
+      {
+        "name": "Clear Navy",
+        "hex": "#233F60"
+      },
+      {
+        "name": "Warm Stone",
+        "hex": "#A49583"
+      },
+      {
+        "name": "Warm Ivory Silk",
+        "hex": "#FF8082",
+        "review_status": "pending"
+      },
+      {
+        "name": "Crisp Espresso",
+        "hex": "#DA6B36",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dusty Rose",
+        "hex": "#AF7E87"
+      },
+      {
+        "name": "Muted Sage",
+        "hex": "#899783"
+      },
+      {
+        "name": "Earth Brown",
+        "hex": "#795742"
+      },
+      {
+        "name": "Fog Gray",
+        "hex": "#A0A2AA"
+      }
+    ],
+    "best_metals": [
+      "Polished Champagne Gold",
+      "High-Shine Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral golden",
+      "lip": {
+        "everyday": "Clear coral pink",
+        "bold": "Bright warm scarlet"
+      },
+      "blush": "Clear coral",
+      "eyeshadow": "Bright champagne"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Clear golden brown",
+        "Vivid copper accents"
+      ],
+      "avoid": "Flat ash brown"
+    },
+    "inclusive_skin_note": "Compare coral clarity against icy magenta at equal lighting and crop. On fair skin compare cheek and lip definition near Clear Coral. On medium and olive skin compare jaw continuity near Tangerine, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Daffodil at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Bright Spring",
+    "schema_version": 2,
+    "family": "Spring",
+    "extended_core_colors": [
+      {
+        "name": "Electric Papaya",
+        "hex": "#FF4B4F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunburst Lime",
+        "hex": "#F05802",
+        "review_status": "pending"
+      },
+      {
+        "name": "Clear Cerise",
+        "hex": "#5ACC31",
+        "review_status": "pending"
+      },
+      {
+        "name": "Tropical Cyan",
+        "hex": "#00AEAE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Vivid Tangerine",
+        "hex": "#FF6770",
+        "review_status": "pending"
+      },
+      {
+        "name": "Luminous Kelly",
+        "hex": "#00B1BC",
+        "review_status": "pending"
+      },
+      {
+        "name": "Bright Begonia",
+        "hex": "#FF4D37",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunny Cobalt",
+        "hex": "#ADFC51",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Poppy Punch",
+        "hex": "#FF5676",
+        "review_status": "pending"
+      },
+      {
+        "name": "Laser Guava",
+        "hex": "#39DE84",
+        "review_status": "pending"
+      },
+      {
+        "name": "Vivid Chartreuse",
+        "hex": "#E75B50",
+        "review_status": "pending"
+      },
+      {
+        "name": "Reef Aquamarine",
+        "hex": "#FF6A1C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dragonfruit Pink",
+        "hex": "#48BC1E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Golden Canary",
+        "hex": "#00BEBE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Emerald Fizz",
+        "hex": "#E76572",
+        "review_status": "pending"
+      },
+      {
+        "name": "Clear Hyacinth",
+        "hex": "#00B0C9",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "true-summer",
+    "season_name": "True Summer",
+    "tagline": "Soft cool refinement",
+    "undertone": "Cool",
+    "value": "Light-Medium",
+    "chroma": "Soft/Powdery",
+    "core_colors": [
+      {
+        "name": "Dusty Rose",
+        "hex": "#CE94A8"
+      },
+      {
+        "name": "Misty Sky Blue",
+        "hex": "#96BCE0"
+      },
+      {
+        "name": "Pale Lilac-Gray",
+        "hex": "#BDB4D1"
+      },
+      {
+        "name": "Soft Seafoam",
+        "hex": "#96CEC7"
+      },
+      {
+        "name": "Powder Periwinkle",
+        "hex": "#A2B0DD"
+      },
+      {
+        "name": "Watercolor Pink",
+        "hex": "#DDACC0"
+      },
+      {
+        "name": "Misty Sage-Aqua",
+        "hex": "#9AC0B8"
+      },
+      {
+        "name": "Soft Heather",
+        "hex": "#C1A4C1"
+      },
+      {
+        "name": "Cloud Blue",
+        "hex": "#A7BDDC"
+      },
+      {
+        "name": "Blush Mauve",
+        "hex": "#C59DAB"
+      },
+      {
+        "name": "Faded Wisteria",
+        "hex": "#B4AAD3"
+      },
+      {
+        "name": "Pale Glacier Mint",
+        "hex": "#B1DBD4"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cool Pearl",
+        "hex": "#EDEAF1"
+      },
+      {
+        "name": "Dove",
+        "hex": "#BAC0CF"
+      },
+      {
+        "name": "Soft Navy",
+        "hex": "#3C4D67"
+      },
+      {
+        "name": "Rose Taupe",
+        "hex": "#94818C"
+      },
+      {
+        "name": "Blue Charcoal",
+        "hex": "#485364"
+      },
+      {
+        "name": "Mushroom",
+        "hex": "#A99DA6"
+      },
+      {
+        "name": "Oyster Shell",
+        "hex": "#CBABB3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Smoky Slate",
+        "hex": "#A1BBD1",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Marigold",
+        "hex": "#EDA816"
+      },
+      {
+        "name": "Tomato",
+        "hex": "#E4492E"
+      },
+      {
+        "name": "Orange Copper",
+        "hex": "#B46237"
+      },
+      {
+        "name": "Warm Khaki",
+        "hex": "#A09665"
+      }
+    ],
+    "best_metals": [
+      "Satin Silver",
+      "Brushed White Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool rose",
+      "lip": {
+        "everyday": "Muted rose",
+        "bold": "Cool raspberry"
+      },
+      "blush": "Dusty rose",
+      "eyeshadow": "Cool mauve taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool mushroom brown",
+        "Soft ash highlights"
+      ],
+      "avoid": "Orange copper"
+    },
+    "inclusive_skin_note": "Compare powdery Dusty Rose and Misty Sky Blue against deeper berry-plum at equal lighting and crop. On fair skin compare soft cheek and lip harmony near Dusty Rose. On medium and olive skin compare jaw smoothness near Misty Sky Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial balance and clarity near Pale Lilac-Gray at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Summer (12-Season Core)",
+    "schema_version": 2,
+    "family": "Summer",
+    "extended_core_colors": [
+      {
+        "name": "Rosewater Mist",
+        "hex": "#BC869F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Hydrangea Blue",
+        "hex": "#94ABCA",
+        "review_status": "pending"
+      },
+      {
+        "name": "Silver Eucalyptus",
+        "hex": "#9788A4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Powder Mauve",
+        "hex": "#8CB4B2",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Delphinium",
+        "hex": "#90B2EB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Soft Boysenberry",
+        "hex": "#B38FA2",
+        "review_status": "pending"
+      },
+      {
+        "name": "Seafoam Slate",
+        "hex": "#A6BDB8",
+        "review_status": "pending"
+      },
+      {
+        "name": "Wisteria Haze",
+        "hex": "#B589AB",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Crushed Raspberry",
+        "hex": "#9EAEC0",
+        "review_status": "pending"
+      },
+      {
+        "name": "Periwinkle Mist",
+        "hex": "#B498A3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Jade Veil",
+        "hex": "#918BB5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Heather Rose",
+        "hex": "#84BCB5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Fjord Blue",
+        "hex": "#E3A0B7",
+        "review_status": "pending"
+      },
+      {
+        "name": "Orchid Smoke",
+        "hex": "#9BCCF9",
+        "review_status": "pending"
+      },
+      {
+        "name": "Bluebell Dust",
+        "hex": "#8F8BA5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Soft Mulberry",
+        "hex": "#A8CAC8",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "cool-summer",
+    "season_name": "Cool Summer",
+    "tagline": "Cool balanced softness",
+    "undertone": "Cool",
+    "value": "Medium",
+    "chroma": "Crisp/Cool",
+    "core_colors": [
+      {
+        "name": "Cool Rose-Berry",
+        "hex": "#B8457D"
+      },
+      {
+        "name": "Cornflower Sapphire",
+        "hex": "#3570C2"
+      },
+      {
+        "name": "Crisp Sea-Teal",
+        "hex": "#1F8594"
+      },
+      {
+        "name": "Vivid Wisteria",
+        "hex": "#686FC7"
+      },
+      {
+        "name": "Slate Periwinkle",
+        "hex": "#4A7CB7"
+      },
+      {
+        "name": "Raspberry Rose",
+        "hex": "#C24271"
+      },
+      {
+        "name": "Atlantic Blue",
+        "hex": "#2165A8"
+      },
+      {
+        "name": "Cool Verdigris",
+        "hex": "#248C8A"
+      },
+      {
+        "name": "Orchid Mauve-Rose",
+        "hex": "#AD5094"
+      },
+      {
+        "name": "Cool Cerise",
+        "hex": "#CE4D8E"
+      },
+      {
+        "name": "Iris Blue-Violet",
+        "hex": "#5866B5"
+      },
+      {
+        "name": "Steel Azure",
+        "hex": "#397AA6"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Blue White",
+        "hex": "#EFF1F7"
+      },
+      {
+        "name": "Silver Mist",
+        "hex": "#B4BBCB"
+      },
+      {
+        "name": "Cool Slate",
+        "hex": "#5F6680"
+      },
+      {
+        "name": "Blue Navy",
+        "hex": "#39476A"
+      },
+      {
+        "name": "Lilac Taupe",
+        "hex": "#998C9F"
+      },
+      {
+        "name": "Soft Graphite",
+        "hex": "#52536A"
+      },
+      {
+        "name": "Cool Alabaster",
+        "hex": "#A16579",
+        "review_status": "pending"
+      },
+      {
+        "name": "Storm Pewter",
+        "hex": "#677899",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Golden Camel",
+        "hex": "#BF945E"
+      },
+      {
+        "name": "Warm Coral",
+        "hex": "#F5836A"
+      },
+      {
+        "name": "Olive Brown",
+        "hex": "#736239"
+      },
+      {
+        "name": "Strong Apricot",
+        "hex": "#F3A16D"
+      }
+    ],
+    "best_metals": [
+      "Brushed Silver",
+      "Satin Platinum"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool pink",
+      "lip": {
+        "everyday": "Blue rose",
+        "bold": "Cool berry"
+      },
+      "blush": "Blue pink rose",
+      "eyeshadow": "Slate lavender"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Soft ash brown",
+        "Cool beige highlights"
+      ],
+      "avoid": "Golden caramel"
+    },
+    "inclusive_skin_note": "Compare Cool Plum-Berry and Deep Sapphire-Denim against powdery light rose at equal lighting and crop. On fair skin compare crisp cheek and lip definition near Cool Plum-Berry. On medium and olive skin compare jaw clarity near Deep Sapphire-Denim, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial depth near Crisp Cool Spruce at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Summer / Cool Summer",
+    "schema_version": 2,
+    "family": "Summer",
+    "extended_core_colors": [
+      {
+        "name": "Berry Damask",
+        "hex": "#B05A8C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Nordic Cornflower",
+        "hex": "#0074C3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spruce Marine",
+        "hex": "#007F9B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Cyclamen",
+        "hex": "#6775AB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Iris Slate",
+        "hex": "#0F7FC5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pomegranate Rose",
+        "hex": "#AC5577",
+        "review_status": "pending"
+      },
+      {
+        "name": "Twilight Denim",
+        "hex": "#5A77B8",
+        "review_status": "pending"
+      },
+      {
+        "name": "Blue Spruce",
+        "hex": "#00858B",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Wild Boysenberry",
+        "hex": "#A56688",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sapphire Mist",
+        "hex": "#C34495",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Amethyst",
+        "hex": "#496ED0",
+        "review_status": "pending"
+      },
+      {
+        "name": "Deep Seafoam",
+        "hex": "#0D759F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Magenta Thistle",
+        "hex": "#BD5E85",
+        "review_status": "pending"
+      },
+      {
+        "name": "Baltic Blue",
+        "hex": "#0080E5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Plum Carnation",
+        "hex": "#488190",
+        "review_status": "pending"
+      },
+      {
+        "name": "Glacier Teal",
+        "hex": "#7678C1",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "light-summer",
+    "season_name": "Light Summer",
+    "tagline": "Cool airy delicacy",
+    "undertone": "Cool-Neutral",
+    "value": "Light",
+    "chroma": "Soft-Light/Airy",
+    "core_colors": [
+      {
+        "name": "Chiffon Rose",
+        "hex": "#FDE2F0"
+      },
+      {
+        "name": "Whisper Lilac",
+        "hex": "#EEE8FD"
+      },
+      {
+        "name": "Baby Sky",
+        "hex": "#DEF1FF"
+      },
+      {
+        "name": "Frosted Seafoam",
+        "hex": "#DEFAF6"
+      },
+      {
+        "name": "Ballet Pink",
+        "hex": "#FBE6E9"
+      },
+      {
+        "name": "Cool Mist Mint",
+        "hex": "#D7F1E3"
+      },
+      {
+        "name": "Sheer Orchid",
+        "hex": "#E2D6F0"
+      },
+      {
+        "name": "Ice Periwinkle",
+        "hex": "#E2EAFF"
+      },
+      {
+        "name": "Hydrangea Mist",
+        "hex": "#D5D7F2"
+      },
+      {
+        "name": "Pastel Peony",
+        "hex": "#F6D0E1"
+      },
+      {
+        "name": "Porcelain Pink",
+        "hex": "#ECDFEC"
+      },
+      {
+        "name": "Cloud Aqua",
+        "hex": "#D9EFF3"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Porcelain",
+        "hex": "#F4F2F8"
+      },
+      {
+        "name": "Pearl",
+        "hex": "#E0DEEB"
+      },
+      {
+        "name": "Cool Sand",
+        "hex": "#C3B3BE"
+      },
+      {
+        "name": "Light Slate",
+        "hex": "#9CA6BC"
+      },
+      {
+        "name": "Soft Taupe",
+        "hex": "#AFA0AB"
+      },
+      {
+        "name": "Airy Navy",
+        "hex": "#667C9A"
+      },
+      {
+        "name": "Cloud Ivory",
+        "hex": "#E7DEE2",
+        "review_status": "pending"
+      },
+      {
+        "name": "Misty Dove",
+        "hex": "#B2B0B5",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dark Rust",
+        "hex": "#913822"
+      },
+      {
+        "name": "Black Olive",
+        "hex": "#464832"
+      },
+      {
+        "name": "Opaque Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Orange Ochre",
+        "hex": "#B97A28"
+      }
+    ],
+    "best_metals": [
+      "Light Satin Silver",
+      "Polished White Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral cool pink",
+      "lip": {
+        "everyday": "Petal pink",
+        "bold": "Light raspberry"
+      },
+      "blush": "Sheer cool pink",
+      "eyeshadow": "Pearl lilac"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool beige brown",
+        "Ash beige highlights"
+      ],
+      "avoid": "Deep orange red"
+    },
+    "inclusive_skin_note": "Compare light blue-pink against peach mist at equal lighting and crop. On fair skin compare cheek and lip definition near Petal. On medium and olive skin compare jaw continuity near Lavender, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Powder Blue at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Light Summer",
+    "schema_version": 2,
+    "family": "Summer",
+    "extended_core_colors": [
+      {
+        "name": "Tulle Rose",
+        "hex": "#DFCDD3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Baby Hydrangea",
+        "hex": "#D7D0E1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Crystal Seafoam",
+        "hex": "#D4E1E8",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sweet Lavender",
+        "hex": "#D6E9E4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Carnation",
+        "hex": "#DEC3C4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Morning Sky",
+        "hex": "#C7D7CE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Misty Ice Mint",
+        "hex": "#F7E4FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pale Wisteria",
+        "hex": "#EBF3FF",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Ballet Peony",
+        "hex": "#CDD0E0",
+        "review_status": "pending"
+      },
+      {
+        "name": "Powder Periwinkle-Ice",
+        "hex": "#E3C2CD",
+        "review_status": "pending"
+      },
+      {
+        "name": "Soft Melon-Rose",
+        "hex": "#D0C9D1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Glacier Robin",
+        "hex": "#C5E1E3",
+        "review_status": "pending"
+      },
+      {
+        "name": "Lilac Whisper",
+        "hex": "#C0BCC9",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Blossom",
+        "hex": "#C8E3F1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Silverbrook Blue",
+        "hex": "#C4E2DB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pastel Berry",
+        "hex": "#CABBBB",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "soft-summer",
+    "season_name": "Soft Summer",
+    "tagline": "Muted cool harmony",
+    "undertone": "Cool-Neutral",
+    "value": "Medium",
+    "chroma": "Soft/Smoky",
+    "core_colors": [
+      {
+        "name": "Smoked Mauve",
+        "hex": "#705262"
+      },
+      {
+        "name": "Heather Taupe",
+        "hex": "#755C66"
+      },
+      {
+        "name": "Pewter Lavender",
+        "hex": "#5C586B"
+      },
+      {
+        "name": "Stormy Slate",
+        "hex": "#495B68"
+      },
+      {
+        "name": "Greyed Spruce",
+        "hex": "#3E5C5F"
+      },
+      {
+        "name": "Dusty Plum-Grey",
+        "hex": "#504056"
+      },
+      {
+        "name": "Vintage Rose-Ash",
+        "hex": "#774B5D"
+      },
+      {
+        "name": "Lichen Sage",
+        "hex": "#566960"
+      },
+      {
+        "name": "Flannel Lavender",
+        "hex": "#62616C"
+      },
+      {
+        "name": "Faded Denim-Slate",
+        "hex": "#344E65"
+      },
+      {
+        "name": "Ash Lilac",
+        "hex": "#6C5F6E"
+      },
+      {
+        "name": "Cocoa Mauve",
+        "hex": "#836471"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Soft White",
+        "hex": "#EAE5EA"
+      },
+      {
+        "name": "Stone",
+        "hex": "#B8B0B6"
+      },
+      {
+        "name": "Cool Cocoa",
+        "hex": "#786872"
+      },
+      {
+        "name": "Faded Navy",
+        "hex": "#46566C"
+      },
+      {
+        "name": "Rose Mushroom",
+        "hex": "#9C8790"
+      },
+      {
+        "name": "Slate",
+        "hex": "#656A78"
+      },
+      {
+        "name": "Flint Mist",
+        "hex": "#6E666B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Charcoal Plum",
+        "hex": "#5B5457",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Orange Peel",
+        "hex": "#EE7D29"
+      },
+      {
+        "name": "Neon Lime",
+        "hex": "#C6FA29"
+      },
+      {
+        "name": "Bright Scarlet",
+        "hex": "#E72534"
+      },
+      {
+        "name": "Golden Brass",
+        "hex": "#B18C43"
+      }
+    ],
+    "best_metals": [
+      "Oxidized Silver",
+      "Muted Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral cool or cool olive",
+      "lip": {
+        "everyday": "Dusty rose",
+        "bold": "Muted plum berry"
+      },
+      "blush": "Soft mauve",
+      "eyeshadow": "Smoky taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Mushroom brown",
+        "Muted ash brunette"
+      ],
+      "avoid": "Bright copper"
+    },
+    "inclusive_skin_note": "Compare smoky mauve against toasted peach at equal lighting and crop. On fair skin compare cheek and lip definition near Mauve. On medium and olive skin compare jaw continuity near Dried Rose, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Lavender Gray at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Soft Summer",
+    "schema_version": 2,
+    "family": "Summer",
+    "extended_core_colors": [
+      {
+        "name": "Velvet Mauve",
+        "hex": "#877280",
+        "review_status": "pending"
+      },
+      {
+        "name": "Eucalyptus Mist",
+        "hex": "#66585F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dusty Thistle",
+        "hex": "#726D79",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dusk Periwinkle",
+        "hex": "#5E6770",
+        "review_status": "pending"
+      },
+      {
+        "name": "Faded Boysenberry",
+        "hex": "#495A5D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sea-Fog Green",
+        "hex": "#7F7584",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pigeon Blue",
+        "hex": "#8C6E76",
+        "review_status": "pending"
+      },
+      {
+        "name": "Heather Fig",
+        "hex": "#54605C",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Antique Mallow",
+        "hex": "#56545F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Stormy Teal",
+        "hex": "#677383",
+        "review_status": "pending"
+      },
+      {
+        "name": "Velvet Greige-Rose",
+        "hex": "#7B6C80",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dusk Lavender",
+        "hex": "#927183",
+        "review_status": "pending"
+      },
+      {
+        "name": "Muted Mulberry",
+        "hex": "#624E5A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sagebrook",
+        "hex": "#847479",
+        "review_status": "pending"
+      },
+      {
+        "name": "Shadow Iris",
+        "hex": "#696579",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cool Rosewood",
+        "hex": "#4A535B",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "true-autumn",
+    "season_name": "True Autumn",
+    "tagline": "Rich earthy warmth",
+    "undertone": "Warm",
+    "value": "Medium-Deep",
+    "chroma": "Muted/Earthy",
+    "core_colors": [
+      {
+        "name": "Classic Rust",
+        "hex": "#9C4A2D"
+      },
+      {
+        "name": "Forest Moss",
+        "hex": "#4F6B38"
+      },
+      {
+        "name": "Rich Mahogany",
+        "hex": "#873F30"
+      },
+      {
+        "name": "Warm Olive-Green",
+        "hex": "#6E7333"
+      },
+      {
+        "name": "Mallard Peacock",
+        "hex": "#276E68"
+      },
+      {
+        "name": "Umber Brick",
+        "hex": "#9D4437"
+      },
+      {
+        "name": "Autumn Cedar",
+        "hex": "#875333"
+      },
+      {
+        "name": "Woodland Fern",
+        "hex": "#55734D"
+      },
+      {
+        "name": "Burnt Sienna",
+        "hex": "#A65736"
+      },
+      {
+        "name": "Bronze Olive",
+        "hex": "#787033"
+      },
+      {
+        "name": "Deep Jade-Teal",
+        "hex": "#276464"
+      },
+      {
+        "name": "Chestnut Red",
+        "hex": "#823A1D"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream",
+        "hex": "#F3E4C7"
+      },
+      {
+        "name": "Khaki",
+        "hex": "#A79A69"
+      },
+      {
+        "name": "Caramel",
+        "hex": "#A97642"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#704631"
+      },
+      {
+        "name": "Warm Charcoal",
+        "hex": "#514C41"
+      },
+      {
+        "name": "Tan",
+        "hex": "#C3A47A"
+      },
+      {
+        "name": "Raw Rawhide",
+        "hex": "#824D3A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Espresso Bark",
+        "hex": "#435522",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Aqua",
+        "hex": "#C7F1F7"
+      },
+      {
+        "name": "Magenta",
+        "hex": "#C71F8A"
+      },
+      {
+        "name": "Blue White",
+        "hex": "#F5FAFF"
+      },
+      {
+        "name": "Electric Violet",
+        "hex": "#713EF0"
+      }
+    ],
+    "best_metals": [
+      "Antique Brass",
+      "Hammered Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden or warm olive",
+      "lip": {
+        "everyday": "Muted terracotta",
+        "bold": "Brick red"
+      },
+      "blush": "Burnt peach",
+      "eyeshadow": "Warm olive bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Chestnut brown",
+        "Muted copper"
+      ],
+      "avoid": "Icy platinum"
+    },
+    "inclusive_skin_note": "Compare grounded Deep Rust and Dark Forest Moss against brighter golden turmeric at equal lighting and crop. On fair skin compare earthy richness near Deep Rust. On medium and olive skin compare jaw continuity near Dark Forest Moss, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial depth and lip definition near Roasted Mahogany at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Autumn (12-Season Core)",
+    "schema_version": 2,
+    "family": "Autumn",
+    "extended_core_colors": [
+      {
+        "name": "Cinnamon Bark",
+        "hex": "#6C3720",
+        "review_status": "pending"
+      },
+      {
+        "name": "Olive Grove",
+        "hex": "#526136",
+        "review_status": "pending"
+      },
+      {
+        "name": "Terracotta Tile",
+        "hex": "#753427",
+        "review_status": "pending"
+      },
+      {
+        "name": "Mallard Green",
+        "hex": "#68632A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spiced Persimmon",
+        "hex": "#006359",
+        "review_status": "pending"
+      },
+      {
+        "name": "Harvest Ochre",
+        "hex": "#83302D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Redwood Clay",
+        "hex": "#63391B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Mossy Spruce",
+        "hex": "#415F2B",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Paprika Ember",
+        "hex": "#784220",
+        "review_status": "pending"
+      },
+      {
+        "name": "Forest Juniper",
+        "hex": "#6D693E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Burnished Gold",
+        "hex": "#006E72",
+        "review_status": "pending"
+      },
+      {
+        "name": "Peacock Bayou",
+        "hex": "#742B14",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pomegranate Clay",
+        "hex": "#72340F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Tawny Pumpkin",
+        "hex": "#5F7045",
+        "review_status": "pending"
+      },
+      {
+        "name": "Deep Lichen",
+        "hex": "#792119",
+        "review_status": "pending"
+      },
+      {
+        "name": "Copper Leaf",
+        "hex": "#575414",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "warm-autumn",
+    "season_name": "Warm Autumn",
+    "tagline": "Toasted golden richness",
+    "undertone": "Warm",
+    "value": "Medium-Light",
+    "chroma": "Golden/Toasted",
+    "core_colors": [
+      {
+        "name": "Golden Turmeric",
+        "hex": "#EBB82E"
+      },
+      {
+        "name": "Toasted Apricot-Clay",
+        "hex": "#DE944E"
+      },
+      {
+        "name": "Harvest Chartreuse",
+        "hex": "#B5BA3E"
+      },
+      {
+        "name": "Sunlit Honey-Gold",
+        "hex": "#FECD4F"
+      },
+      {
+        "name": "Spiced Peach-Clay",
+        "hex": "#EC9F63"
+      },
+      {
+        "name": "Saffron Wheat",
+        "hex": "#EFCF50"
+      },
+      {
+        "name": "Golden Ochre",
+        "hex": "#DBA832"
+      },
+      {
+        "name": "Golden Meadow-Sage",
+        "hex": "#A0AE3D"
+      },
+      {
+        "name": "Cinnamon Buff",
+        "hex": "#C98945"
+      },
+      {
+        "name": "Pear Gold",
+        "hex": "#CCC74A"
+      },
+      {
+        "name": "Muted Lagoon-Gold",
+        "hex": "#58AD9B"
+      },
+      {
+        "name": "Warm Honey-Melon",
+        "hex": "#E8A454"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Custard",
+        "hex": "#F4E2B7"
+      },
+      {
+        "name": "Saddle",
+        "hex": "#A76C3E"
+      },
+      {
+        "name": "Suede",
+        "hex": "#B38A58"
+      },
+      {
+        "name": "Golden Fawn",
+        "hex": "#C5A473"
+      },
+      {
+        "name": "Cacao",
+        "hex": "#623C29"
+      },
+      {
+        "name": "Tobacco",
+        "hex": "#79583A"
+      },
+      {
+        "name": "Beeswax Linen",
+        "hex": "#A08357",
+        "review_status": "pending"
+      },
+      {
+        "name": "Roasted Pecan",
+        "hex": "#CF8E60",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Pink",
+        "hex": "#F4D8EF"
+      },
+      {
+        "name": "Blue Raspberry",
+        "hex": "#AD2466"
+      },
+      {
+        "name": "Cobalt Blue",
+        "hex": "#244BCA"
+      },
+      {
+        "name": "Cool Mint",
+        "hex": "#AEE8E3"
+      }
+    ],
+    "best_metals": [
+      "Antique Yellow Gold",
+      "Brushed Copper"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden yellow or warm olive",
+      "lip": {
+        "everyday": "Toasted apricot",
+        "bold": "Burnished red"
+      },
+      "blush": "Warm cinnamon peach",
+      "eyeshadow": "Spiced bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Golden chestnut",
+        "Burnished copper"
+      ],
+      "avoid": "Cool blue ash"
+    },
+    "inclusive_skin_note": "Compare Radiant Turmeric-Gold and Vivid Persimmon against darker woodland rust at equal lighting and crop. On fair skin compare sunlit warmth near Vivid Persimmon. On medium and olive skin compare golden glow along the jaw near Radiant Turmeric-Gold, testing olive independently of warm or cool direction. On warm brown and deep skin compare skin radiance and eye brightness near Sunlit Chartreuse-Moss at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Autumn / Warm Autumn",
+    "schema_version": 2,
+    "family": "Autumn",
+    "extended_core_colors": [
+      {
+        "name": "Turmeric Spice",
+        "hex": "#AC7F3A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Honeyed Pumpkin",
+        "hex": "#C6925E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Golden Olive",
+        "hex": "#ACA939",
+        "review_status": "pending"
+      },
+      {
+        "name": "Toasted Papaya",
+        "hex": "#BE9351",
+        "review_status": "pending"
+      },
+      {
+        "name": "Saffron Amber",
+        "hex": "#D5892A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Artichoke",
+        "hex": "#A38441",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cinnamon Ginger",
+        "hex": "#BD8532",
+        "review_status": "pending"
+      },
+      {
+        "name": "Harvest Teal",
+        "hex": "#9B9C36",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Curry Gold",
+        "hex": "#DBA26A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Persimmon Clay",
+        "hex": "#A6A652",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sunlit Moss",
+        "hex": "#D1984C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spiced Nectar",
+        "hex": "#96722A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Ambergris Gold",
+        "hex": "#B98352",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Bayou",
+        "hex": "#AAA000",
+        "review_status": "pending"
+      },
+      {
+        "name": "Toasted Kumquat",
+        "hex": "#E0B754",
+        "review_status": "pending"
+      },
+      {
+        "name": "Burnished Mandarin",
+        "hex": "#B57A36",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "soft-autumn",
+    "season_name": "Soft Autumn",
+    "tagline": "Gentle earthy warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Medium",
+    "chroma": "Soft/Muted",
+    "core_colors": [
+      {
+        "name": "Clay Rose",
+        "hex": "#B67E71"
+      },
+      {
+        "name": "Muted Apricot",
+        "hex": "#CE997D"
+      },
+      {
+        "name": "Dried Thyme",
+        "hex": "#848D6D"
+      },
+      {
+        "name": "Soft Olive",
+        "hex": "#939164"
+      },
+      {
+        "name": "Desert Sage",
+        "hex": "#9BA68A"
+      },
+      {
+        "name": "Faded Teal",
+        "hex": "#71928B"
+      },
+      {
+        "name": "Toasted Peach",
+        "hex": "#DC9E8A"
+      },
+      {
+        "name": "Muted Mustard",
+        "hex": "#B39B59"
+      },
+      {
+        "name": "Soft Brick",
+        "hex": "#A96D60"
+      },
+      {
+        "name": "Coastal Pine",
+        "hex": "#698275"
+      },
+      {
+        "name": "Dusty Papaya",
+        "hex": "#C38A71"
+      },
+      {
+        "name": "Pale Moss",
+        "hex": "#A5A27C"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Linen",
+        "hex": "#EFE4D2"
+      },
+      {
+        "name": "Driftwood",
+        "hex": "#AA9482"
+      },
+      {
+        "name": "Soft Camel",
+        "hex": "#B39672"
+      },
+      {
+        "name": "Putty",
+        "hex": "#C5B59E"
+      },
+      {
+        "name": "Warm Cocoa",
+        "hex": "#816858"
+      },
+      {
+        "name": "Deep Khaki",
+        "hex": "#69644D"
+      },
+      {
+        "name": "Flaxen Sand",
+        "hex": "#87716B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Smoked Walnut",
+        "hex": "#9C7F72",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Fuchsia",
+        "hex": "#D8268F"
+      },
+      {
+        "name": "Icy Lilac",
+        "hex": "#E7D9FA"
+      },
+      {
+        "name": "Blue Black",
+        "hex": "#14172A"
+      },
+      {
+        "name": "Bright Orange",
+        "hex": "#FF731D"
+      }
+    ],
+    "best_metals": [
+      "Satin Antique Brass",
+      "Soft Brushed Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral warm or warm olive",
+      "lip": {
+        "everyday": "Muted beige rose",
+        "bold": "Soft cinnamon"
+      },
+      "blush": "Toasted peach",
+      "eyeshadow": "Khaki taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Muted chestnut",
+        "Soft caramel lowlights"
+      ],
+      "avoid": "Icy platinum"
+    },
+    "inclusive_skin_note": "Compare toasted peach against smoky mauve at equal lighting and crop. On fair skin compare cheek and lip definition near Clay Rose. On medium and olive skin compare jaw continuity near Muted Apricot, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Dried Thyme at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Soft Autumn",
+    "schema_version": 2,
+    "family": "Autumn",
+    "extended_core_colors": [
+      {
+        "name": "Canyon Rose",
+        "hex": "#A37B70",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sagebrush",
+        "hex": "#AD8674",
+        "review_status": "pending"
+      },
+      {
+        "name": "Oatmeal Peach",
+        "hex": "#979A7B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Lichen Olive",
+        "hex": "#9D977C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Faded Terracotta",
+        "hex": "#8A8E79",
+        "review_status": "pending"
+      },
+      {
+        "name": "Eucalyptus Clay",
+        "hex": "#7D8F89",
+        "review_status": "pending"
+      },
+      {
+        "name": "Warm Heather-Sand",
+        "hex": "#A57964",
+        "review_status": "pending"
+      },
+      {
+        "name": "Muted Eucalyptus",
+        "hex": "#AA9D6D",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Terracotta Blush",
+        "hex": "#9F716C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Bay Leaf",
+        "hex": "#728076",
+        "review_status": "pending"
+      },
+      {
+        "name": "Honeyed Fig",
+        "hex": "#957064",
+        "review_status": "pending"
+      },
+      {
+        "name": "Misty Bayou",
+        "hex": "#8E8B6D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Tawny Rose",
+        "hex": "#BD9081",
+        "review_status": "pending"
+      },
+      {
+        "name": "Chamomile Gold",
+        "hex": "#B98D70",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dusk Cedar",
+        "hex": "#9BA479",
+        "review_status": "pending"
+      },
+      {
+        "name": "Soft Clove",
+        "hex": "#ADA58A",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "deep-autumn",
+    "season_name": "Deep Autumn",
+    "tagline": "Grounded burnished depth",
+    "undertone": "Warm-Neutral",
+    "value": "Deep",
+    "chroma": "Deep/Burnished",
+    "core_colors": [
+      {
+        "name": "Espresso Oxblood",
+        "hex": "#5E1D10"
+      },
+      {
+        "name": "Darkest Mustard-Bronze",
+        "hex": "#664C0C"
+      },
+      {
+        "name": "Blackened Olive",
+        "hex": "#3E4211"
+      },
+      {
+        "name": "Black Forest Pine",
+        "hex": "#1F3B1E"
+      },
+      {
+        "name": "Abyssal Petrol",
+        "hex": "#153D34"
+      },
+      {
+        "name": "Roasted Clove",
+        "hex": "#542611"
+      },
+      {
+        "name": "Burnished Umber",
+        "hex": "#693814"
+      },
+      {
+        "name": "Midnight Pomegranate",
+        "hex": "#5C1717"
+      },
+      {
+        "name": "Dark Tamarind",
+        "hex": "#61400E"
+      },
+      {
+        "name": "Deepest Bark-Moss",
+        "hex": "#2E3C0F"
+      },
+      {
+        "name": "Nocturnal Lagoon",
+        "hex": "#144A40"
+      },
+      {
+        "name": "Dark Paprika-Root",
+        "hex": "#6F2D1F"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Parchment",
+        "hex": "#EADBBD"
+      },
+      {
+        "name": "Dark Camel",
+        "hex": "#A47C51"
+      },
+      {
+        "name": "Chestnut",
+        "hex": "#754C35"
+      },
+      {
+        "name": "Dark Espresso",
+        "hex": "#392922"
+      },
+      {
+        "name": "Deep Umber",
+        "hex": "#52382A"
+      },
+      {
+        "name": "Warm Ink",
+        "hex": "#263A3A"
+      },
+      {
+        "name": "Toasted Sesame",
+        "hex": "#5D2B1F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Bitter Chocolate",
+        "hex": "#433300",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Ice Lavender",
+        "hex": "#E3D9FB"
+      },
+      {
+        "name": "Glacial Mint",
+        "hex": "#C0F1E7"
+      },
+      {
+        "name": "Blue Pink",
+        "hex": "#EF8FBC"
+      },
+      {
+        "name": "Lemon Ice",
+        "hex": "#F8F7AC"
+      }
+    ],
+    "best_metals": [
+      "Antique Brass",
+      "Deep Brushed Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Warm neutral or warm olive",
+      "lip": {
+        "everyday": "Warm cocoa rose",
+        "bold": "Deep brick wine"
+      },
+      "blush": "Spiced terracotta",
+      "eyeshadow": "Espresso bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Dark chestnut",
+        "Deep auburn lowlights"
+      ],
+      "avoid": "Icy blue-black highlights"
+    },
+    "inclusive_skin_note": "Compare dark pine against blue emerald at equal lighting and crop. On fair skin compare cheek and lip definition near Burnt Terracotta. On medium and olive skin compare jaw continuity near Dark Mustard, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Woodland Olive at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Deep Autumn",
+    "schema_version": 2,
+    "family": "Autumn",
+    "extended_core_colors": [
+      {
+        "name": "Roasted Mahogany-Bark",
+        "hex": "#4C1400",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dark Cardamom",
+        "hex": "#513800",
+        "review_status": "pending"
+      },
+      {
+        "name": "Blackened Pine",
+        "hex": "#293000",
+        "review_status": "pending"
+      },
+      {
+        "name": "Spiced Raisin",
+        "hex": "#122F03",
+        "review_status": "pending"
+      },
+      {
+        "name": "Deep Turmeric-Root",
+        "hex": "#003223",
+        "review_status": "pending"
+      },
+      {
+        "name": "Nocturnal Bayou",
+        "hex": "#562600",
+        "review_status": "pending"
+      },
+      {
+        "name": "Burnished Brick",
+        "hex": "#4C2900",
+        "review_status": "pending"
+      },
+      {
+        "name": "Forest Shadow",
+        "hex": "#5A0500",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Chili Espresso",
+        "hex": "#553300",
+        "review_status": "pending"
+      },
+      {
+        "name": "Bronze Mustard",
+        "hex": "#344302",
+        "review_status": "pending"
+      },
+      {
+        "name": "Abyssal Olive",
+        "hex": "#00251A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Mulled Clove",
+        "hex": "#470500",
+        "review_status": "pending"
+      },
+      {
+        "name": "Deep Persimmon-Bark",
+        "hex": "#3D1500",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dark Peacock-Moss",
+        "hex": "#544100",
+        "review_status": "pending"
+      },
+      {
+        "name": "Pomegranate Umber",
+        "hex": "#3D3A00",
+        "review_status": "pending"
+      },
+      {
+        "name": "Roasted Tamarind",
+        "hex": "#254218",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "true-winter",
+    "season_name": "True Winter",
+    "tagline": "Crisp cool intensity",
+    "undertone": "Cool",
+    "value": "High-Contrast",
+    "chroma": "Pure/Electric",
+    "core_colors": [
+      {
+        "name": "Pure Blue-Red",
+        "hex": "#D90429"
+      },
+      {
+        "name": "Primary Electric Cobalt",
+        "hex": "#0047AB"
+      },
+      {
+        "name": "Crisp Pine-Emerald",
+        "hex": "#00875A"
+      },
+      {
+        "name": "Pure Icy Cyan",
+        "hex": "#9BF6FF"
+      },
+      {
+        "name": "Vivid Pure Magenta",
+        "hex": "#E0007A"
+      },
+      {
+        "name": "Stark Icy Pink",
+        "hex": "#FFD6EC"
+      },
+      {
+        "name": "Laser Royal Blue",
+        "hex": "#0055D4"
+      },
+      {
+        "name": "True Jewel Emerald",
+        "hex": "#009E6B"
+      },
+      {
+        "name": "Electric Fuchsia",
+        "hex": "#F20089"
+      },
+      {
+        "name": "Glacier Ice Blue",
+        "hex": "#BDE8FF"
+      },
+      {
+        "name": "Crimson Ruby",
+        "hex": "#C90035"
+      },
+      {
+        "name": "Pure Turquoise-Jade",
+        "hex": "#00A88F"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Optic White",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#000000"
+      },
+      {
+        "name": "Blue Charcoal",
+        "hex": "#313949"
+      },
+      {
+        "name": "Cool Navy",
+        "hex": "#172848"
+      },
+      {
+        "name": "Pewter",
+        "hex": "#7F899C"
+      },
+      {
+        "name": "Ice Gray",
+        "hex": "#DDE6F0"
+      },
+      {
+        "name": "Pure Chalk",
+        "hex": "#C40020",
+        "review_status": "pending"
+      },
+      {
+        "name": "Raven Charcoal",
+        "hex": "#368C6E",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Toasted Camel",
+        "hex": "#BB905C"
+      },
+      {
+        "name": "Orange Clay",
+        "hex": "#B55D37"
+      },
+      {
+        "name": "Muted Olive",
+        "hex": "#818354"
+      },
+      {
+        "name": "Golden Cream",
+        "hex": "#F4E1AC"
+      }
+    ],
+    "best_metals": [
+      "Polished Silver",
+      "Mirror Platinum"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool pink or cool olive",
+      "lip": {
+        "everyday": "Cool berry rose",
+        "bold": "Blue red"
+      },
+      "blush": "Cool raspberry",
+      "eyeshadow": "Graphite violet"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool dark brown",
+        "Blue black"
+      ],
+      "avoid": "Golden copper"
+    },
+    "inclusive_skin_note": "Compare stark Pure Blue-Red and Primary Electric Cobalt against frosted slate-indigo at equal lighting and crop. On fair skin compare crisp contrast near Pure Blue-Red. On medium and olive skin compare jaw clarity near Primary Electric Cobalt, testing olive independently of warm or cool direction. On warm brown and deep skin compare eye brightness and facial polish near Crisp Pine-Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Winter (12-Season Core)",
+    "schema_version": 2,
+    "family": "Winter",
+    "extended_core_colors": [
+      {
+        "name": "Crimson Jewel",
+        "hex": "#DE003B",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sapphire Bolt",
+        "hex": "#009672",
+        "review_status": "pending"
+      },
+      {
+        "name": "True Pine Jewel",
+        "hex": "#72E8FC",
+        "review_status": "pending"
+      },
+      {
+        "name": "Glacier Cyan",
+        "hex": "#BD0042",
+        "review_status": "pending"
+      },
+      {
+        "name": "Royal Fuchsia",
+        "hex": "#369365",
+        "review_status": "pending"
+      },
+      {
+        "name": "Frost Camellia",
+        "hex": "#A5003C",
+        "review_status": "pending"
+      },
+      {
+        "name": "Ultramarine Crisp",
+        "hex": "#D50947",
+        "review_status": "pending"
+      },
+      {
+        "name": "Jadeite Jewel",
+        "hex": "#00937D",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Ruby Laser",
+        "hex": "#C33A48",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cobalt Ice",
+        "hex": "#009955",
+        "review_status": "pending"
+      },
+      {
+        "name": "Vivid Peacock-Blue",
+        "hex": "#E60060",
+        "review_status": "pending"
+      },
+      {
+        "name": "Magenta Star",
+        "hex": "#34A47F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Arctic Mint",
+        "hex": "#FC0076",
+        "review_status": "pending"
+      },
+      {
+        "name": "Imperial Cobalt",
+        "hex": "#EA004D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cerise Jewel",
+        "hex": "#4E9B82",
+        "review_status": "pending"
+      },
+      {
+        "name": "Diamond Sky",
+        "hex": "#B20030",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "cool-winter",
+    "season_name": "Cool Winter",
+    "tagline": "Cool jewel brilliance",
+    "undertone": "Cool",
+    "value": "Medium-Deep",
+    "chroma": "Frosted/Violet-Jewel",
+    "core_colors": [
+      {
+        "name": "Royal Amethyst",
+        "hex": "#6624B8"
+      },
+      {
+        "name": "Ultramarine Jewel",
+        "hex": "#3B34AB"
+      },
+      {
+        "name": "Cool Magenta-Plum",
+        "hex": "#991F78"
+      },
+      {
+        "name": "Imperial Purple",
+        "hex": "#5228A1"
+      },
+      {
+        "name": "Deep Cerise-Ruby",
+        "hex": "#A11C5E"
+      },
+      {
+        "name": "Cobalt Violet",
+        "hex": "#4D42BB"
+      },
+      {
+        "name": "Jewel Mulberry",
+        "hex": "#871E66"
+      },
+      {
+        "name": "Arctic Peacock",
+        "hex": "#225882"
+      },
+      {
+        "name": "Icy Violet",
+        "hex": "#D8CFF7"
+      },
+      {
+        "name": "Glacial Rose",
+        "hex": "#ECCCE3"
+      },
+      {
+        "name": "Polar Ice Blue",
+        "hex": "#C8D8F5"
+      },
+      {
+        "name": "Frost Lilac",
+        "hex": "#DAC5EA"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Snow White",
+        "hex": "#F9FCFF"
+      },
+      {
+        "name": "Ink Black",
+        "hex": "#111521"
+      },
+      {
+        "name": "Slate Charcoal",
+        "hex": "#363C50"
+      },
+      {
+        "name": "Indigo Navy",
+        "hex": "#20294E"
+      },
+      {
+        "name": "Steel",
+        "hex": "#8592AC"
+      },
+      {
+        "name": "Polar Gray",
+        "hex": "#D7E1F1"
+      },
+      {
+        "name": "Glacier White",
+        "hex": "#67008F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Onyx Slate",
+        "hex": "#4B2188",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Gold Ochre",
+        "hex": "#C29935"
+      },
+      {
+        "name": "Spiced Orange",
+        "hex": "#C36437"
+      },
+      {
+        "name": "Warm Taupe",
+        "hex": "#AA8B72"
+      },
+      {
+        "name": "Mustard Olive",
+        "hex": "#8D7A34"
+      }
+    ],
+    "best_metals": [
+      "Polished White Gold",
+      "High-Shine Silver"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral pink or cool olive",
+      "lip": {
+        "everyday": "Blue berry pink",
+        "bold": "Cool magenta wine"
+      },
+      "blush": "Cold rose",
+      "eyeshadow": "Blue slate"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool espresso",
+        "Inky violet brown"
+      ],
+      "avoid": "Orange-gold highlights"
+    },
+    "inclusive_skin_note": "Compare Frosted Cranberry and Cool Slate-Indigo against electric neon cobalt at equal lighting and crop. On fair skin compare refined cool poise near Frosted Cranberry. On medium and olive skin compare jaw continuity near Cool Slate-Indigo, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Smoky Twilight Blue at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Winter / Cool Winter",
+    "schema_version": 2,
+    "family": "Winter",
+    "extended_core_colors": [
+      {
+        "name": "Imperial Iris",
+        "hex": "#6300AA",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cranberry Velvet",
+        "hex": "#3D12AA",
+        "review_status": "pending"
+      },
+      {
+        "name": "Sapphire Frost",
+        "hex": "#830071",
+        "review_status": "pending"
+      },
+      {
+        "name": "Plum Damask",
+        "hex": "#4F33CB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Arctic Cerise",
+        "hex": "#890053",
+        "review_status": "pending"
+      },
+      {
+        "name": "Midnight Cornflower",
+        "hex": "#633BB4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Glacial Thistle",
+        "hex": "#7B005A",
+        "review_status": "pending"
+      },
+      {
+        "name": "Deep Peacock-Ice",
+        "hex": "#00437A",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Byzantine Violet",
+        "hex": "#E1CBFE",
+        "review_status": "pending"
+      },
+      {
+        "name": "Berry Velvet",
+        "hex": "#DDBCDB",
+        "review_status": "pending"
+      },
+      {
+        "name": "Nordic Sapphire",
+        "hex": "#EEC9F7",
+        "review_status": "pending"
+      },
+      {
+        "name": "Icy Hyacinth",
+        "hex": "#7B01B4",
+        "review_status": "pending"
+      },
+      {
+        "name": "Mulberry Jewel",
+        "hex": "#1328BA",
+        "review_status": "pending"
+      },
+      {
+        "name": "Polar Periwinkle",
+        "hex": "#930086",
+        "review_status": "pending"
+      },
+      {
+        "name": "Royal Boysenberry",
+        "hex": "#4E0095",
+        "review_status": "pending"
+      },
+      {
+        "name": "Frost Magenta",
+        "hex": "#8A0045",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "bright-winter",
+    "season_name": "Bright Winter",
+    "tagline": "Electric cool clarity",
+    "undertone": "Cool-Neutral",
+    "value": "Medium-Light",
+    "chroma": "Electric/Vivid",
+    "core_colors": [
+      {
+        "name": "Neon Rose-Pink",
+        "hex": "#FF2496"
+      },
+      {
+        "name": "Electric Cyan-Blue",
+        "hex": "#14A8FF"
+      },
+      {
+        "name": "Vivid Mint-Emerald",
+        "hex": "#12E098"
+      },
+      {
+        "name": "Electric Violet",
+        "hex": "#9438FF"
+      },
+      {
+        "name": "Laser Cherry",
+        "hex": "#FF1F5A"
+      },
+      {
+        "name": "Icy Electric Aqua",
+        "hex": "#75F8FF"
+      },
+      {
+        "name": "Neon Turquoise",
+        "hex": "#0AD4E0"
+      },
+      {
+        "name": "Candy Flamingo-Pink",
+        "hex": "#FF66B5"
+      },
+      {
+        "name": "Electric Azure",
+        "hex": "#3377FF"
+      },
+      {
+        "name": "Vivid Orchid-Neon",
+        "hex": "#D640FF"
+      },
+      {
+        "name": "Laser Lemon-Ice",
+        "hex": "#EAFF70"
+      },
+      {
+        "name": "Glacial Mint-Ice",
+        "hex": "#B5FFEA"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Bright White",
+        "hex": "#FCFEFF"
+      },
+      {
+        "name": "Black Ink",
+        "hex": "#101521"
+      },
+      {
+        "name": "Blue Graphite",
+        "hex": "#343D53"
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1A2C55"
+      },
+      {
+        "name": "Silver Blue",
+        "hex": "#91A4BF"
+      },
+      {
+        "name": "Icy Silver",
+        "hex": "#E3EDF9"
+      },
+      {
+        "name": "Diamond White",
+        "hex": "#F74DA8",
+        "review_status": "pending"
+      },
+      {
+        "name": "Carbon Navy",
+        "hex": "#63E5FF",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dusty Peach",
+        "hex": "#C89783"
+      },
+      {
+        "name": "Olive Drab",
+        "hex": "#7A7C4E"
+      },
+      {
+        "name": "Beige Brown",
+        "hex": "#A78F75"
+      },
+      {
+        "name": "Soft Mauve",
+        "hex": "#A58497"
+      }
+    ],
+    "best_metals": [
+      "Mirror Silver",
+      "Polished Rhodium"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral or neutral olive",
+      "lip": {
+        "everyday": "Clear cool pink",
+        "bold": "Electric blue cherry"
+      },
+      "blush": "Bright pink",
+      "eyeshadow": "Icy silver graphite"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Glossy cool brunette",
+        "Clear blue black"
+      ],
+      "avoid": "Muted golden brown"
+    },
+    "inclusive_skin_note": "Compare bright blue cherry against clear coral at equal lighting and crop. On fair skin compare cheek and lip definition near Hot Pink. On medium and olive skin compare jaw continuity near Electric Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Clear Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Bright Winter",
+    "schema_version": 2,
+    "family": "Winter",
+    "extended_core_colors": [
+      {
+        "name": "Laser Fuchsia",
+        "hex": "#FF67D5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cyan Spark",
+        "hex": "#00F9FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Vivid Shamrock",
+        "hex": "#56FFD7",
+        "review_status": "pending"
+      },
+      {
+        "name": "Neon Iris",
+        "hex": "#DB66FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cherry Pop",
+        "hex": "#FF4F94",
+        "review_status": "pending"
+      },
+      {
+        "name": "Arctic Aqua",
+        "hex": "#3FEAF7",
+        "review_status": "pending"
+      },
+      {
+        "name": "Electric Periwinkle",
+        "hex": "#00E2E5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Crystal Mint",
+        "hex": "#FF73F2",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Shocking Cerise",
+        "hex": "#31C5FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Cobalt Neon",
+        "hex": "#EE5AE9",
+        "review_status": "pending"
+      },
+      {
+        "name": "Emerald Laser",
+        "hex": "#97FFF1",
+        "review_status": "pending"
+      },
+      {
+        "name": "Ultraviolet Glow",
+        "hex": "#FF4EC0",
+        "review_status": "pending"
+      },
+      {
+        "name": "Watermelon Ice",
+        "hex": "#87F0FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Turquoise Bolt",
+        "hex": "#91FFD5",
+        "review_status": "pending"
+      },
+      {
+        "name": "Orchid Spark",
+        "hex": "#C063FF",
+        "review_status": "pending"
+      },
+      {
+        "name": "Glacier Lemon",
+        "hex": "#FF317B",
+        "review_status": "pending"
+      }
+    ]
+  },
+  {
+    "season_id": "deep-winter",
+    "season_name": "Deep Winter",
+    "tagline": "Inky cool richness",
+    "undertone": "Cool-Neutral",
+    "value": "Deep",
+    "chroma": "Inky/Nocturnal",
+    "core_colors": [
+      {
+        "name": "Black Cherry-Wine",
+        "hex": "#450A24"
+      },
+      {
+        "name": "Obsidian Sapphire",
+        "hex": "#0D1740"
+      },
+      {
+        "name": "Abyssal Emerald",
+        "hex": "#052E24"
+      },
+      {
+        "name": "Nocturnal Aubergine",
+        "hex": "#250C33"
+      },
+      {
+        "name": "Inky Cranberry",
+        "hex": "#581833"
+      },
+      {
+        "name": "Midnight Teal",
+        "hex": "#072833"
+      },
+      {
+        "name": "Darkest Fuchsia-Plum",
+        "hex": "#3F0C33"
+      },
+      {
+        "name": "Blackberry Ink",
+        "hex": "#2E0F2E"
+      },
+      {
+        "name": "Obsidian Pine",
+        "hex": "#123430"
+      },
+      {
+        "name": "Deepest Damsel",
+        "hex": "#481E36"
+      },
+      {
+        "name": "Night Indigo",
+        "hex": "#1E143D"
+      },
+      {
+        "name": "Deep Royal Navy",
+        "hex": "#18275A"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Ice White",
+        "hex": "#F2F6FC"
+      },
+      {
+        "name": "Black Onyx",
+        "hex": "#10101B"
+      },
+      {
+        "name": "Storm Charcoal",
+        "hex": "#353745"
+      },
+      {
+        "name": "Dark Navy",
+        "hex": "#1D2843"
+      },
+      {
+        "name": "Dark Cool Cocoa",
+        "hex": "#493644"
+      },
+      {
+        "name": "Steel Taupe",
+        "hex": "#827986"
+      },
+      {
+        "name": "Alabaster Ice",
+        "hex": "#2D0B17",
+        "review_status": "pending"
+      },
+      {
+        "name": "Obsidian Ink",
+        "hex": "#0B132D",
+        "review_status": "pending"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Golden Camel",
+        "hex": "#C69C62"
+      },
+      {
+        "name": "Dusty Ochre",
+        "hex": "#B8A052"
+      },
+      {
+        "name": "Warm Peach",
+        "hex": "#F5B292"
+      },
+      {
+        "name": "Rust Orange",
+        "hex": "#B86131"
+      }
+    ],
+    "best_metals": [
+      "Polished White Gold",
+      "Dark Gunmetal"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral or cool olive",
+      "lip": {
+        "everyday": "Cool plum rose",
+        "bold": "Black cherry wine"
+      },
+      "blush": "Deep muted berry",
+      "eyeshadow": "Smoky plum charcoal"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool dark chocolate",
+        "Blackberry highlights"
+      ],
+      "avoid": "Bright golden copper"
+    },
+    "inclusive_skin_note": "Compare deep blue emerald against dark olive pine at equal lighting and crop. On fair skin compare cheek and lip definition near Black Cherry. On medium and olive skin compare jaw continuity near Midnight Sapphire, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Deep Blue Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Deep Winter",
+    "schema_version": 2,
+    "family": "Winter",
+    "extended_core_colors": [
+      {
+        "name": "Nocturnal Berry",
+        "hex": "#34021D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Abyssal Indigo",
+        "hex": "#0D0C41",
+        "review_status": "pending"
+      },
+      {
+        "name": "Dark Viridian",
+        "hex": "#001F16",
+        "review_status": "pending"
+      },
+      {
+        "name": "Plum Eclipse",
+        "hex": "#300136",
+        "review_status": "pending"
+      },
+      {
+        "name": "Crimson Night",
+        "hex": "#380014",
+        "review_status": "pending"
+      },
+      {
+        "name": "Midnight Petrol",
+        "hex": "#061C22",
+        "review_status": "pending"
+      },
+      {
+        "name": "Blackcurrant Wine",
+        "hex": "#290B1F",
+        "review_status": "pending"
+      },
+      {
+        "name": "Shadow Sapphire",
+        "hex": "#210E24",
+        "review_status": "pending"
+      }
+    ],
+    "accent_colors": [
+      {
+        "name": "Damson Ink",
+        "hex": "#002321",
+        "review_status": "pending"
+      },
+      {
+        "name": "Royal Night-Blue",
+        "hex": "#2E0023",
+        "review_status": "pending"
+      },
+      {
+        "name": "Darkest Jade",
+        "hex": "#1E073D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Imperial Fig",
+        "hex": "#001751",
+        "review_status": "pending"
+      },
+      {
+        "name": "Garnet Shadow",
+        "hex": "#4F001E",
+        "review_status": "pending"
+      },
+      {
+        "name": "Arctic Abyss",
+        "hex": "#15102D",
+        "review_status": "pending"
+      },
+      {
+        "name": "Mulberry Night",
+        "hex": "#162C23",
+        "review_status": "pending"
+      },
+      {
+        "name": "Frost Blackberry",
+        "hex": "#301648",
+        "review_status": "pending"
+      }
+    ]
+  }
+]

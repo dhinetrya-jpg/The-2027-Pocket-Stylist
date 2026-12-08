@@ -1,0 +1,12 @@
+# T19 Platform Ad & Content Policy Compliance Matrix
+
+> **ALLOW-LISTED INTERNAL COMPLIANCE DOC:** Examples in the "Prohibited Pattern" column below are documented strictly so creators and media buyers know what **never** to write.
+
+| Platform / Regulator | Rule & Official Scope | Prohibited Pattern (NEVER USE) | Compliant Pattern (USE THIS) |
+|---|---|---|---|
+| **TikTok Shop** | Digital downloads, PDFs, links, and electronic templates are **prohibited** on TikTok Shop across US/UK/EU. | Listing the kit as a physical-shipping SKU or fake-tracking parcel on TikTok Shop. | Drive traffic via organic bio link (`/free-taster/` or `/sales/`) or TikTok Website Conversion ads (18+ targeting) to external checkout. |
+| **TikTok Ads** | Bans misleading before/after product-effect comparisons and body/appearance shaming. | Split-screen dark/filtered face vs. retouched bright face claiming instant appearance transformation. | Show real-time UI walkthrough of comparing fabric colour bands at locked window exposure + saving a pocket swatch card. |
+| **Meta Ads (Instagram & Facebook)** | Personal Attributes Policy: ads must not assert or imply a viewer's race, age, body image, or negative self-perception.Targeting must be **18+**. | Addressing the viewer as having a flaw or implying their current wardrobe looks bad on them. | Focus on the tool & wardrobe workflow: *"Explore 16 seasonal palettes on your phone—one payment, no subscription."* |
+| **UK (ASA / CAP Code)** | Requires upfront `Ad` label on affiliate/creator posts; bans exaggerated visual filters and unsubstantiated monetary claims. | Using beauty filters on drape demos or claiming specific wardrobe money-saved amounts. | Unfiltered daylight window demo; `#ad` as first word; describe strictly as a *"self-guided styling kit"*. |
+| **Italy / EU (AGCM & Omnibus Directive)** | Requires clear `#adv` / `#pubblicità` creator disclosure, genuine prior-30-day anchor pricing on discounts, and unticked digital-supply consent checkbox. | Fake countdown timers, invented crossed-out anchor prices, or pre-ticked EU cancellation waivers. | Honest flat `US$19` (`€18` display) pricing + unticked UK/EU immediate-supply checkbox at checkout. |
+| **Australia (ACL / ACCC)** | Prohibits any statement suggesting "No Refunds" overrides statutory consumer guarantees. | Blanket *"All sales final, no refunds under any circumstances"* text. | *"7-Day Fix-or-Refund Promise (in addition to your statutory consumer guarantees under Australian Consumer Law)."* |

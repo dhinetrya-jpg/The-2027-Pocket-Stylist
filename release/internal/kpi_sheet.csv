@@ -1,0 +1,27 @@
+"CAPSULE GLOW STUDIO · KPI, UNIT ECONOMICS & DECISION-GATE TRACKER (v3)"
+Parameter,Value,Notes
+Base Price (USD),19.0,Core kit one-time price
+Platform Fee % (Gumroad),0.1,Editable platform % fee (10%)
+Platform Fixed Fee ($),0.5,Editable per-transaction fee ($0.50)
+Net Revenue per $19 Sale ($),B3-(B3*B4)-B5,Net before ad spend ($16.60)
+Max Allowed Paid CPP ($),16.0,Hard stop threshold (> $16 pauses ad set)
+Cleared Cash Balance ($),500.0,Cash-flow guardrail: cap daily ad spend to cleared payouts
+Max Safe Daily Ad Spend ($),B8/7,1/7th of cleared cash (accounts for payout holds/minimums)
+,,
+Channel,Market,Visits,Checkouts,Sales,Click-to-Checkout %,Checkout-to-Sale %,Gross ($),Net After Fees ($),Ad Spend ($),CPP ($),Refunds,Chargebacks,Opened Studio,Saved Card,Support Tickets,Gate Status
+Organic Reels,US/UK,1200,60,24,D12/C12,E12/D12,E12*$B$3,E12*$B$6,0.0,"IF(E12>0,J12/E12,0)",1,0,19,16,1,"IF(AND(K12<=$B$7,(L12/MAX(1,E12))<0.05,(M12/MAX(1,E12))<0.005),""PASS - CONTINUE"",""STOP - REVIEW"")"
+Free Taster Share,Global,800,48,18,D13/C13,E13/D13,E13*$B$3,E13*$B$6,0.0,"IF(E13>0,J13/E13,0)",0,0,15,13,1,"IF(AND(K13<=$B$7,(L13/MAX(1,E13))<0.05,(M13/MAX(1,E13))<0.005),""PASS - CONTINUE"",""STOP - REVIEW"")"
+Paid Meta Test,US/UK/AU,950,38,20,D14/C14,E14/D14,E14*$B$3,E14*$B$6,290.0,"IF(E14>0,J14/E14,0)",1,0,14,12,1,"IF(AND(K14<=$B$7,(L14/MAX(1,E14))<0.05,(M14/MAX(1,E14))<0.005),""PASS - CONTINUE"",""STOP - REVIEW"")"
+
+Gate ID,Quality Gate,Pass Requirement,Verification Command / Checklist,Gate Type,Current Status
+A1/A5,Palette Name-vs-Hue Validator,0 mismatches across all 640 swatches,python tools/audit_names.py,Automated Build Gate,PASS
+A3/A5,Regenerated Power Neutrals Chroma,All 32 new neutrals C* <= 20; min DE00 >= 6.0,python tests/test_palette_names.py,Automated Build Gate,PASS
+A4,Cross-Asset Swatch Parity,"Identical (name, hex) across JSON, Studio & Lookbooks",python tests/test_palette_names.py,Automated Build Gate,PASS
+G0-G6,"Gumroad Checkout, Allowed Hosts, Off-Mode & Delivery Parity",Disabled 'Opening soon' until Gumroad URLs set; 0 self-links; 7/7 PDF links,python package_release.py,Automated + Human G7,OPENING SOON FALLBACK ACTIVE
+B2,Zero Draft / Internal Text Leak,0 'DRAFT'/'Internal Status'/'lawyer review' in ship/,python package_release.py,Automated Build Gate,PASS
+B3,Zero Doubled Crosswalk Titles,Crosswalk shown only when distinct from season name,python tests/test_palette_names.py,Automated Build Gate,PASS
+B4,Branded Support Mailbox (--strict),Non-free-mail domain passes --strict,python package_release.py --strict,Human #3 Required,PENDING BRANDED EMAIL
+B6-B9,"Closet <10 Prompt, Offline Taster, 44px Targets, Clean ship/",All 4 UX & packaging gates green,python build_all.py,Automated Build Gate,PASS
+C1/C2,Weekly Live Link & SHA-256 Deploy Parity,0 FAIL in verify_live_links.py; exit 0 in deploy_parity.py,python tools/verify_live_links.py && python tools/deploy_parity.py,Human #2 Weekly,NOT LIVE-TESTED
+D1/D2,Colour-Analyst Review & 20-Face Blind Validation,0 pending colours; >=80% family agreement,python tools/apply_review.py --require-review && python tools/score_validation.py,Human #4 Required,PENDING HUMAN REVIEW
+D3,"Legal, Tax & Trademark Sign-Off","Counsel, CPA & trademark registers cleared",internal/legal_review_pack.md & accountant_pack.md,Human #5 Required,PENDING PROFESSIONAL REVIEW

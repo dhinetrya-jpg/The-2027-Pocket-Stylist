@@ -1,0 +1,11 @@
+[TYPE: MARKETING — SEND ONLY TO EXPLICIT OPT-IN SUBSCRIBERS]
+Subject: Your updated Capsule Tracker refresh is ready
+
+Hi {{first_name}},
+
+We have refreshed the Capsule & Cost-Per-Wear Tracker templates for the upcoming year so you can start a clean 12-month spend log while keeping your existing Closet Audit insights.
+
+- Open your kit hub or Help Centre for the refreshed Sheets /copy and Excel (.xlsx) download links: https://glowup-studio-2027.dhinetrya.workers.dev/help/
+- Thank you for being part of Capsule Glow Studio!
+
+Unsubscribe anytime: {{unsubscribe_url}}

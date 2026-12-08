@@ -1,0 +1,23 @@
+{
+  "match_in_de2000": 6.0,
+  "match_close_de2000": 12.0,
+  "caution_de2000": 8.0,
+  "cast_low_max_chroma": 8.0,
+  "cast_medium_max_chroma": 16.0,
+  "cast_patch_px": 9,
+  "cast_gain_min": 0.75,
+  "cast_gain_max": 1.33,
+  "cast_skip_below_chroma": 3.0,
+  "cast_stable_spread_de2000": 4.0,
+  "reference_min_l": 35.0,
+  "reference_max_l": 97.0,
+  "reference_max_chroma": 25.0,
+  "sampler_match_patch_px": 7,
+  "kmeans_k": 3,
+  "kmeans_seed": 20270512,
+  "closet_max_items": 30,
+  "closet_downscale_px": 256,
+  "closet_center_fraction": 0.4,
+  "closet_near_white_l": 95.0,
+  "saved_results_max": 20
+}

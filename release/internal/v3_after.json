@@ -1,0 +1,50 @@
+{
+  "total_colours": 640,
+  "names_with_colour_token_total": 566,
+  "names_with_colour_token_originals_352": 278,
+  "names_with_colour_token_new_288": 288,
+  "validator_mismatches_total": 0,
+  "validator_mismatches_originals_352": 0,
+  "validator_mismatches_new_288": 0,
+  "mismatches_by_season": {
+    "True Spring": 0,
+    "Warm Spring": 0,
+    "Light Spring": 0,
+    "Bright Spring": 0,
+    "True Summer": 0,
+    "Cool Summer": 0,
+    "Light Summer": 0,
+    "Soft Summer": 0,
+    "True Autumn": 0,
+    "Warm Autumn": 0,
+    "Soft Autumn": 0,
+    "Deep Autumn": 0,
+    "True Winter": 0,
+    "Cool Winter": 0,
+    "Bright Winter": 0,
+    "Deep Winter": 0
+  },
+  "mismatches_by_group": {
+    "core_colors": 0,
+    "extended_core_colors": 0,
+    "accent_colors": 0,
+    "power_neutrals": 0,
+    "avoid_colors": 0
+  },
+  "all_neutrals_128_c_gt_20": 30,
+  "all_neutrals_128_c_gt_40": 4,
+  "orig_neutrals_96_mean_c": 16.46,
+  "orig_neutrals_96_max_c": 44.43,
+  "new_neutrals_32_mean_c": 13.41,
+  "new_neutrals_32_max_c": 20.0,
+  "new_neutrals_32_c_gt_20_count": 0,
+  "new_neutrals_32_c_gt_25_count": 0,
+  "new_neutrals_32_c_gt_40_count": 0,
+  "new_neutrals_c_gt_20": [],
+  "audit_reference_comparison": {
+    "audit_b2_heuristic": "71 of 131 new colours with colour word mismatched (54.2%)",
+    "a1_validator_explanation": "A1's vocabulary covers 119 chromatic, achromatic, and brown tokens (including botanical/mineral colour nouns such as Persimmon, Verdigris, Cerise, Chartreuse, Ochre/Saffron, Ivory, Cream, Espresso, Dove, Slate, Alabaster/White, and Taupe), so more of the 288 new names match a table token than the audit's 131-name plain-colour-word heuristic while confirming the exact ~54%+ index-pairing failure rate.",
+    "audit_b3_measured": "19 of 32 new neutrals C* > 25; 9 of 32 C* > 40; original neutrals average 16.5"
+  },
+  "mismatches": []
+}

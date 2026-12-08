@@ -1,0 +1,298 @@
+CAPSULE GLOW STUDIO · 2027 EDITION MODULE 02 · SELF-GUIDED METHOD GUIDE
+The Daylight Colour Method & Tool Guide
+Welcome to your self-guided styling kit (16 seasons · 40 colours per season · 32 phone swatch cards · 16 2-page
+lookbooks). Everything runs locally on your device so personal photos never leave your browser.
+Core Styling Principles (Read Before You Begin)
+Any skin depth can suit any season: Fair, medium, olive, warm brown, and rich deep complexions exist
+across Spring, Summer, Autumn, and Winter. Never default brown or deep skin into Deep Autumn or Deep
+Winter.
+Value & contrast describe palette harmony: Terms like Light, Medium, and Deep describe fabric lightness
+and contrast level near your features.
+Shortlist + preference: Cameras and screens shift colour. Build a 1–2 season shortlist digitally, then confirm
+with real fabrics in natural daylight—your personal comfort always counts.
+1. The Golden Selfie & Screen Calibration Checklist
+Check What To Do Why Physics Requires It
+1. Indirect Window
+Light
+Stand 2–3 feet facing an open daytime window with all
+indoor bulbs switched off.
+Mixed warm indoor bulbs + blue skylight confuse
+phone auto-white-balance.
+2. Lock Camera
+Exposure
+Tap and hold on your cheek on your phone screen until
+AE/AF Lock engages.
+Prevents auto-exposure from brightening dark
+drapes or dimming pastel drapes.
+3. Screen True-
+Color Mode
+Turn off True Tone, Night Shift, or Eye Comfort Shield;
+set brightness near 70%.
+Warm display filters tint cool silver and berry
+swatches yellow-orange.
+4. Reference Patch
+Aid
+Hold plain matte white paper or the Printable
+Consistency Card below your chin in one shot.
+Gives the Studio Lighting Fix a neutral patch to
+measure room-light colour cast.
+2. Your Step-by-Step Kit Workflow
+Step 1 · Lighting Fix & Metals
+Upload your window selfie, optionally tap a white
+collar/paper patch in Fix My Photo’s Lighting, and
+compare metals in Tab 1.
+Step 2 · Inclusive & 16-Season Drapes
+Test olive and rich-skin drapes in Tab 2, then explore
+all 16 palettes (40 shades each) in Tab 3.
+Step 3 · Settle-It & Save My Palette
+Compare your top two candidates split down the
+middle in Settle It, then save your result to My Palette.
+Step 4 · Colour Match & Closet Audit
+Check online shopping screenshots in Colour Match
+and batch-score 10–30 closet items in Closet Audit.
+Personal Color & Capsule Styling Kit (2027 edition) Page 1 of 7
+---PAGE---
+DECISION TREE & INTERACTIVE TOOLS SETTLE-IT · LIGHTING FIX · SAMPLER · COLOUR MATCH
+3. Three-Axis Colour Decision Tree
+Axis Comparison Drapes Visual Harmony Cue Season Direction
+Undertone Warm Gold #D4AF37 & Cream vs.
+Cool Silver #C0C0C0 & Optic White
+Jawline blends smoothly with neck and
+natural lip tone looks defined.
+Warm: Spring / Autumn · Cool:
+Summer / Winter
+Value Airy Pastels vs. Balanced Mid-Tones
+vs. Grounded Deep Shades
+Light shades lift without washing out
+lips; or deeper shades frame eyes
+without heaviness.
+Light: Light Spring/Summer ·
+Deep: Deep Autumn/Winter
+Chroma Clear Vivid Shades (Coral / Cobalt)
+vs. Soft Muted Shades (Clay Rose /
+Smoked Mauve)
+High chroma energises eyes
+(Clear/Bright) vs. softened dusty tones
+look seamless (Soft/Muted).
+Clear: Bright/True Spring &
+Winter · Muted: Soft/True
+Summer & Autumn
+4. How to Use the Four On-Device Decision Tools
+A. Fix My Photo’s Lighting (Linear RGB)
+Open Fix my photo’s lighting under Upload. Click or
+arrow-nudge onto a white tee, paper sheet, or neutral
+grey wall to sample a 9×9 patch in linear RGB. If
+chroma is 3–25, bounded channel gains (0.75–1.33)
+reduce warm/cool cast with a Before/After slider and
+Undo. Use the 3-slot Cheek Compare to check
+whether lighting spread is Stable (≤ 4.0 ΔE00).
+B. Settle-It Mode (Split-Face Tie-Breaker)
+Torn between two seasons? Open Tab 5 (or click
+Settle It on any Tie-Breaker pair). Your selfie splits
+vertically down the middle—left half in Season A, right
+half in Season B—across 3 core drape pairs with
+Swap Sides and Mirror. Answer the 3 neutral visual
+questions to get a Clear, Leaning, or Close call
+outcome.
+C. Hex Sampler & Prompt #1 Builder
+Open Hex sampler & prompt builder. Use the 5×
+magnifier loupe or arrow nudge buttons to sample
+Cheek, Hair, Iris, and Lip in linear RGB. Click Copy
+Prompt #1 to generate a ready-to-paste AI prompt
+containing only hex codes and lighting metadata—
+never your face photo.
+D. Colour Match & Multi-Photo Closet Audit
+In Colour Match, tap any clothing photo (7×7 patch)
+or enter a hex code to compare against all 40 shades
+of your season via CIEDE2000: In your palette (≤
+6.0), Close (≤ 12.0), Outside, or Style with caution
+(≤ 8.0). In Closet Audit, drop 10–30 garment photos
+to find wardrobe gaps.
+Personal Color & Capsule Styling Kit (2027 edition) Page 2 of 7
+---PAGE---
+WORKED COLOUR-PANEL SCENARIOS MODULE 02 · ILLUSTRATIVE SWATCH PANELS
+5. Four Worked Shortlist Examples (Illustrative Swatch Panels — No Stock Faces)
+These four colour-panel case studies show how metal, value, chroma, and Settle-It observations combine across
+diverse complexions:
+Scenario A · Olive Complexion with Crisp Cool Contrast → Cool Summer vs. Cool Winter
+Observation: Surface skin has a golden-green olive overtone, yet warm mustard felt heavy near the jawline while
+brushed silver, cornflower sapphire, and cool rose-berry brought immediate clarity. Settle-It favoured Cool
+Summer 2–1 over Cool Winter for daytime wear.
+Shortlist Outcome: Top candidate Cool Summer; evening runner-up Cool Winter.
+Scenario B · Rich Deep Skin with Luminous Warm Clarity → Bright Spring vs. True Spring
+Observation: At locked camera exposure, heavy dark oxblood muted natural vitality, whereas clear coral, bright
+daffodil, and vivid lagoon jade lit up eyes and lips immediately—demonstrating why deep skin should never be
+defaulted to Deep seasons.
+Shortlist Outcome: Top candidate Bright Spring; sister runner-up True Spring.
+Scenario C · Medium Warm-Neutral Skin with Soft Blended Features → Soft Autumn vs. Soft Summer
+Observation: Stark black and neon pink overpowered facial detail, while satin antique brass, clay rose, dried
+thyme, and oatmeal linen looked calm and cohesive in indirect daylight.
+Shortlist Outcome: Top candidate Soft Autumn; bridge sister Soft Summer.
+Scenario D · High-Contrast Cool-Neutral Features → True Winter vs. Bright Winter
+Observation: Warm camel diminished lip contrast, whereas optic white, jet black, pure crimson-red, and electric
+cobalt matched natural brow-and-iris crispness effortlessly.
+Shortlist Outcome: Top candidate True Winter; runner-up Bright Winter.
+Personal Color & Capsule Styling Kit (2027 edition) Page 3 of 7
+---PAGE---
+INCLUSIVE CALIBRATION & GUIDES INDEX OLIVE · BROWN · DEEP SKIN & PAGE-2 LOOKBOOK INDEX
+6. Calibrating Olive, Warm Brown & Deep Complexions Clearly
+Rule 1 · Olive Is a Surface Overtone, Independent of Warm or Cool
+Olive complexions combine golden and subtle green-beige pigment and thrive across both Cool Olive palettes
+(Cool Summer, Soft Summer, Cool Winter, Deep Winter) and Warm Olive palettes (Soft Autumn, True Autumn,
+Warm Autumn, Warm Spring). Test clarity vs. softness first, then pit Cool Rose-Berry against Burnt Sienna in
+Settle-It.
+Rule 2 · Palette Value Is Separate From Skin Depth
+Any skin depth can suit Light, Soft, Bright, Warm, Cool, True, or Deep seasons. Always lock camera exposure
+on your cheek so your phone does not brighten dark drapes or dim pastel peach/lilac drapes.
+7. Index to Your 16 Two-Page Lookbooks & Season Guides
+Every season’s Lookbook PDF in folder 04 (and inside the /app/ hub) now spans 2 A4 pages:
+Lookbook Section What Is Included Per Season How to Use When Shopping
+Page 1 · Core &
+Classic Neutrals
+12 Core Swatches, 6 Classic Power Neutrals, 4 Style-with-
+Caution Buffers, Western & Festive Outfit Formulas.
+Pair with your Quick Card PNG (22
+colours) for rapid rail checks.
+Page 2 · Extended
+40-Shade Palette
+8 Extended Core Shades, 8 Statement Accents, and 2
+Additional Power Neutrals (completing all 40 shades).
+Save your Full Card PNG (40 colours,
+≥24px labels) for deeper capsule variety.
+Page 2 · Hair,
+Makeup & Gems
+8 Hair Shade Directions + 3 Salon Brief lines (no chemical
+advice), 4 Lip / 3 Blush / 3 Eye families, 6 Gems, 3 Metals, 3
+Frame/Scarf styles, and 4 Outfit Boards.
+Test makeup shade families on your hand
+in natural daylight; share visual tone notes
+with your hairstylist.
+Personal Color & Capsule Styling Kit (2027 edition) Page 4 of 7
+---PAGE---
+CLOSE SISTERS TIE-BREAKER TABLE MODULE 02 · ALL 10 STUDIO PAIRS
+8. Resolving Close Sister Seasons (All 10 Tie-Breaker Pairs)
+When two palettes both look harmonious, open Settle It in the Draping Studio and compare these anchor shades in
+indirect window daylight:
+Sister Pair Anchor Swatch Test Daylight Tie-Breaker Cue
+True Spring vs. Warm
+Spring
+Fresh Coral (#FF6F61) vs. Spiced
+Pumpkin (#CF4B17)
+Fresh clear coral & bright aqua vs. rich spiced
+pumpkin & olive-lime
+True Summer vs. Cool
+Summer
+Dusty Rose (#CE94A8) vs. Cool Rose-
+Berry (#B8457D)
+Powdery dusty rose & misty sky vs. crisp sea-teal
+& cornflower
+True Autumn vs. Warm
+Autumn
+Classic Rust (#9C4A2D) vs. Golden
+Turmeric (#EBB82E)
+Earthy classic rust & forest moss vs. sunlit honey-
+gold & saffron wheat
+True Winter vs. Cool Winter Pure Blue-Red (#D90429) vs. Royal
+Amethyst (#6624B8)
+Pure primary blue-red & cobalt vs. royal amethyst
+& glacial lilac
+Deep Autumn vs. Deep
+Winter
+Espresso Oxblood (#5E1D10) vs. Black
+Cherry-Wine (#450A24)
+Warm espresso oxblood & mustard-bronze vs.
+cool obsidian sapphire & plum
+Soft Autumn vs. Soft
+Summer
+Clay Rose (#B67E71) vs. Smoked
+Mauve (#705262)
+Warm-neutral clay rose & sage vs. cool-smoky
+mauve & stormy slate
+Warm Spring vs. Warm
+Autumn
+Spiced Pumpkin (#CF4B17) vs. Golden
+Turmeric (#EBB82E)
+Deep marigold & warm turquoise vs. sunlit honey-
+gold & harvest chartreuse
+True Summer vs. True
+Winter
+Dusty Rose (#CE94A8) vs. Pure Blue-
+Red (#D90429)
+Soft powdery rose & misty blue vs. high-contrast
+pure blue-red & cobalt
+Light Spring vs. Light
+Summer
+Pastel Peach (#FBC8B2) vs. Chiffon
+Rose (#FDE2F0)
+Airy pastel peach & cream jonquil vs. delicate
+chiffon rose & baby sky
+Bright Spring vs. Bright
+Winter
+Clear Coral (#FF6458) vs. Neon Rose-
+Pink (#FF2496)
+Warm clear coral & daffodil vs. cool neon rose-
+pink & electric cyan
+Daylight Lipstick Tie-Breaker: Comparing two sheer-to-satin lip families (for example, peach-coral vs. cool
+rose-berry, or cinnamon-terracotta vs. plum-wine) in front of a window resolves close fabric ties in under a
+minute.
+Personal Color & Capsule Styling Kit (2027 edition) Page 5 of 7
+---PAGE---
+16-TO-12 SEASON CROSSWALK MODULE 02 · MASTER PALETTE REFERENCE
+9. Complete 16-to-12 Season Crosswalk Table
+Mainstream 12-season guides combine balanced family palettes with temperature-dominant ones. Use this
+crosswalk whenever reading 12-season blogs or shopping filters:
+16-Season Kit
+Name
+Standard 12-Season Match Undertone · Value · Chroma Anchor Hexes
+True Spring True Spring (12-Season Core) Warm · Light-Medium · Clear/Luminous #FF6F61   #2EC4B6
+Warm Spring True Spring / Warm Spring Warm · Medium-Deep · Rich/Sun-Baked #CF4B17   #CC8408
+Light Spring Light Spring Warm-Neutral · Light · Medium-Light #FBC8B2   
+#F9B8A0
+Bright Spring Bright Spring Warm-Neutral · Medium · Bright/Clear #FF6458   #FF8C39
+True Summer True Summer (12-Season
+Core)
+Cool · Light-Medium · Soft/Powdery #CE94A8   
+#96BCE0
+Cool Summer True Summer / Cool Summer Cool · Medium · Crisp/Cool #B8457D   
+#3570C2
+Light Summer Light Summer Cool-Neutral · Light · Soft-Light/Airy #FDE2F0   #EEE8FD
+Soft Summer Soft Summer Cool-Neutral · Medium · Soft/Smoky #705262   #755C66
+True Autumn True Autumn (12-Season
+Core)
+Warm · Medium-Deep · Muted/Earthy #9C4A2D   
+#4F6B38
+Warm Autumn True Autumn / Warm Autumn Warm · Medium-Light · Golden/Toasted #EBB82E   #DE944E
+Soft Autumn Soft Autumn Warm-Neutral · Medium · Soft/Muted #B67E71   #CE997D
+Deep Autumn Deep Autumn Warm-Neutral · Deep · Deep/Burnished #5E1D10   #664C0C
+True Winter True Winter (12-Season Core) Cool · High-Contrast · Pure/Electric #D90429   
+#0047AB
+Cool Winter True Winter / Cool Winter Cool · Medium-Deep · Frosted/Violet-
+Jewel
+#6624B8   #3B34AB
+Bright Winter Bright Winter Cool-Neutral · Medium-Light ·
+Electric/Vivid
+#FF2496   #14A8FF
+Deep Winter Deep Winter Cool-Neutral · Deep · Inky/Nocturnal #450A24   #0D1740
+Personal Color & Capsule Styling Kit (2027 edition) Page 6 of 7
+---PAGE---
+SHOPPING, CULTURAL COLOURS & OFFLINE APP MODULE 02 · PRACTICAL WARDROBE ACTION
+10. Shopping With Quick Cards, Full Cards & the Offline /app/ Hub
+1. Quick Card (22 Shades) vs. Full Card (40 Shades): Save both 1080×1920 PNGs for your season to your phone
+Favourites, or install the one-link /app/ hub to your home screen for full offline access in store changing rooms.
+2. Use Colour Match on Online Screenshots: Tap any product photo in Tab 6 to see whether it is In your palette,
+Close, Outside, or Style with caution—and remember to wear Close/Outside pieces as trousers, skirts, bags, or
+shoes, or add a palette collar/scarf buffer.
+11. Culturally Meaningful & Beloved Colours (Bridal Red, Festive Golds, Ceremonial White/Black)
+Personal colour is a supportive toolkit, never a restriction. Frame traditional bridal reds, festive yellows, or
+ceremonial black/white right at your collarbone using your season’s best jewellery metal finish, gemstone family,
+scarf/dupatta border, and harmony lip family.
+12. If Two Seasons Still Feel Equally Good
+Re-test lighting stability: Check the 3-slot Lighting Compare tool—if cheek spread exceeds 4.0 ΔE00, retake
+once facing clean indirect morning/midday window light.
+Enjoy a Two-Season Bridge: Borrowing across sister palettes (such as Soft Autumn + Soft Summer) around
+shared Power Neutrals gives you a versatile, joyful wardrobe.
+Licence & Customer Promise: Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or
+commercial training use.
+7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or
+a file does not work as described, email within 7 days for a fix or full refund.
+Personal Color & Capsule Styling Kit (2027 edition) Page 7 of 7

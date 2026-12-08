@@ -1,0 +1,1986 @@
+[
+  {
+    "season_id": "true-spring",
+    "season_name": "True Spring",
+    "tagline": "Fresh warm clarity",
+    "undertone": "Warm",
+    "value": "Light-Medium",
+    "chroma": "Clear/Luminous",
+    "core_colors": [
+      {
+        "name": "Fresh Coral",
+        "hex": "#FF6F61"
+      },
+      {
+        "name": "Clear Aqua",
+        "hex": "#2EC4B6"
+      },
+      {
+        "name": "Bright Buttercup",
+        "hex": "#FFD13B"
+      },
+      {
+        "name": "Spring Leaf",
+        "hex": "#6ECB63"
+      },
+      {
+        "name": "Warm Periwinkle",
+        "hex": "#7B8CDE"
+      },
+      {
+        "name": "Peach Blossom",
+        "hex": "#FFAB91"
+      },
+      {
+        "name": "Lagoon Teal",
+        "hex": "#17A2B8"
+      },
+      {
+        "name": "Crisp Watermelon",
+        "hex": "#FF597B"
+      },
+      {
+        "name": "Daffodil Yellow",
+        "hex": "#FFE047"
+      },
+      {
+        "name": "Mint Meadow",
+        "hex": "#4CD99B"
+      },
+      {
+        "name": "Clear Flamingo",
+        "hex": "#FF85A1"
+      },
+      {
+        "name": "Sky Turquoise",
+        "hex": "#48CAE4"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Ivory",
+        "hex": "#FBF0D6"
+      },
+      {
+        "name": "Honey",
+        "hex": "#E3B975"
+      },
+      {
+        "name": "Canvas",
+        "hex": "#D7BA8D"
+      },
+      {
+        "name": "Wheat",
+        "hex": "#EAD2A4"
+      },
+      {
+        "name": "Caramel",
+        "hex": "#B17843"
+      },
+      {
+        "name": "Golden Navy",
+        "hex": "#344E57"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Lilac",
+        "hex": "#DDD5F8"
+      },
+      {
+        "name": "Blue Fuchsia",
+        "hex": "#BD237D"
+      },
+      {
+        "name": "Ash Gray",
+        "hex": "#85868D"
+      },
+      {
+        "name": "Blue Black",
+        "hex": "#151C31"
+      }
+    ],
+    "best_metals": [
+      "Polished Yellow Gold",
+      "Light Brushed Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden peach",
+      "lip": {
+        "everyday": "Peach coral",
+        "bold": "Tomato red"
+      },
+      "blush": "Fresh apricot",
+      "eyeshadow": "Golden tan"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Golden honey",
+        "Light copper"
+      ],
+      "avoid": "Icy ash"
+    },
+    "inclusive_skin_note": "Compare Fresh Coral and Clear Aqua against deeper spiced pumpkin at equal lighting and crop. On fair skin compare cheek and lip brightness near Fresh Coral. On medium and olive skin compare jaw clarity near Clear Aqua, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial glow near Bright Buttercup at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Spring (12-Season Core)"
+  },
+  {
+    "season_id": "warm-spring",
+    "season_name": "Warm Spring",
+    "tagline": "Sunlit golden energy",
+    "undertone": "Warm",
+    "value": "Medium-Deep",
+    "chroma": "Rich/Sun-Baked",
+    "core_colors": [
+      {
+        "name": "Spiced Pumpkin",
+        "hex": "#D95D1E"
+      },
+      {
+        "name": "Deep Marigold",
+        "hex": "#D9920B"
+      },
+      {
+        "name": "Warm Olive-Lime",
+        "hex": "#7D932B"
+      },
+      {
+        "name": "Deep Warm Turquoise",
+        "hex": "#1B8A7A"
+      },
+      {
+        "name": "Burnt Terracotta-Coral",
+        "hex": "#CC4B2C"
+      },
+      {
+        "name": "Golden Amber",
+        "hex": "#E08E19"
+      },
+      {
+        "name": "Toasted Apricot",
+        "hex": "#D9793A"
+      },
+      {
+        "name": "Mossy Chartreuse",
+        "hex": "#8E9B2E"
+      },
+      {
+        "name": "Copper Persimmon",
+        "hex": "#C85528"
+      },
+      {
+        "name": "Sunlit Ochre",
+        "hex": "#C98A1C"
+      },
+      {
+        "name": "Warm Jade-Teal",
+        "hex": "#247A68"
+      },
+      {
+        "name": "Roasted Papaya",
+        "hex": "#D45E34"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Vanilla",
+        "hex": "#F9EBCB"
+      },
+      {
+        "name": "Biscuit",
+        "hex": "#E5C69A"
+      },
+      {
+        "name": "Camel",
+        "hex": "#C99356"
+      },
+      {
+        "name": "Butterscotch",
+        "hex": "#B88142"
+      },
+      {
+        "name": "Toast",
+        "hex": "#A36D43"
+      },
+      {
+        "name": "Warm Ink",
+        "hex": "#385456"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Powder Blue",
+        "hex": "#C5D8ED"
+      },
+      {
+        "name": "Plum Smoke",
+        "hex": "#795D79"
+      },
+      {
+        "name": "Paper White",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Blue Gray",
+        "hex": "#6D788A"
+      }
+    ],
+    "best_metals": [
+      "Brushed Yellow Gold",
+      "Satin Champagne Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden yellow",
+      "lip": {
+        "everyday": "Golden peach",
+        "bold": "Warm poppy"
+      },
+      "blush": "Peach orange",
+      "eyeshadow": "Honey bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Butterscotch brown",
+        "Golden copper"
+      ],
+      "avoid": "Cool violet black"
+    },
+    "inclusive_skin_note": "Compare Spiced Pumpkin and Deep Marigold against lighter clear coral at equal lighting and crop. On fair skin compare warmth and cheek harmony near Spiced Pumpkin. On medium and olive skin compare jaw continuity near Deep Marigold, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Warm Olive-Lime at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Spring / Warm Spring"
+  },
+  {
+    "season_id": "light-spring",
+    "season_name": "Light Spring",
+    "tagline": "Airy peach warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Light",
+    "chroma": "Medium",
+    "core_colors": [
+      {
+        "name": "Peach",
+        "hex": "#F9BFA5"
+      },
+      {
+        "name": "Sorbet",
+        "hex": "#F6A991"
+      },
+      {
+        "name": "Jonquil",
+        "hex": "#F5DE75"
+      },
+      {
+        "name": "Mint",
+        "hex": "#A3D9AA"
+      },
+      {
+        "name": "Shell Pink",
+        "hex": "#F7C4B6"
+      },
+      {
+        "name": "Clear Aqua",
+        "hex": "#91DAD2"
+      },
+      {
+        "name": "Soft Coral",
+        "hex": "#F58F80"
+      },
+      {
+        "name": "Pistachio",
+        "hex": "#C5D888"
+      },
+      {
+        "name": "Lemon Cream",
+        "hex": "#F9E8A2"
+      },
+      {
+        "name": "Sky Turquoise",
+        "hex": "#87CDD6"
+      },
+      {
+        "name": "Light Salmon",
+        "hex": "#F5AC9F"
+      },
+      {
+        "name": "Pale Melon",
+        "hex": "#FAD0AC"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream",
+        "hex": "#FBF3DD"
+      },
+      {
+        "name": "Oat",
+        "hex": "#EBD8B5"
+      },
+      {
+        "name": "Pale Camel",
+        "hex": "#D6B68D"
+      },
+      {
+        "name": "Almond",
+        "hex": "#E3CAB2"
+      },
+      {
+        "name": "Light Cocoa",
+        "hex": "#B18A70"
+      },
+      {
+        "name": "Soft Ink",
+        "hex": "#56727C"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Aubergine",
+        "hex": "#482C50"
+      },
+      {
+        "name": "Heavy Rust",
+        "hex": "#943E27"
+      },
+      {
+        "name": "Pitch Black",
+        "hex": "#000000"
+      },
+      {
+        "name": "Dark Olive",
+        "hex": "#48482D"
+      }
+    ],
+    "best_metals": [
+      "Pale Champagne Gold",
+      "Polished Light Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Warm peach",
+      "lip": {
+        "everyday": "Melon pink",
+        "bold": "Clear light coral"
+      },
+      "blush": "Peach pink",
+      "eyeshadow": "Light golden beige"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Light honey brown",
+        "Peach gold highlights"
+      ],
+      "avoid": "Blue black"
+    },
+    "inclusive_skin_note": "Compare peach mist against cool powder pink at equal lighting and crop. On fair skin compare cheek and lip definition near Peach. On medium and olive skin compare jaw continuity near Sorbet, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Jonquil at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Light Spring"
+  },
+  {
+    "season_id": "bright-spring",
+    "season_name": "Bright Spring",
+    "tagline": "Clear playful warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Medium",
+    "chroma": "Bright/Clear",
+    "core_colors": [
+      {
+        "name": "Clear Coral",
+        "hex": "#FF6458"
+      },
+      {
+        "name": "Tangerine",
+        "hex": "#FF8C39"
+      },
+      {
+        "name": "Daffodil",
+        "hex": "#FADD37"
+      },
+      {
+        "name": "Apple",
+        "hex": "#87C541"
+      },
+      {
+        "name": "Lagoon",
+        "hex": "#00B6AC"
+      },
+      {
+        "name": "Flamingo",
+        "hex": "#FF6E83"
+      },
+      {
+        "name": "Clear Turquoise",
+        "hex": "#0ABDD0"
+      },
+      {
+        "name": "Scarlet",
+        "hex": "#F33E37"
+      },
+      {
+        "name": "Zest",
+        "hex": "#ECA522"
+      },
+      {
+        "name": "Bright Kiwi",
+        "hex": "#A9D338"
+      },
+      {
+        "name": "Watermelon",
+        "hex": "#F95063"
+      },
+      {
+        "name": "Vivid Jade",
+        "hex": "#12AD76"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream White",
+        "hex": "#FFF5DF"
+      },
+      {
+        "name": "Golden Sand",
+        "hex": "#DCB986"
+      },
+      {
+        "name": "Light Tan",
+        "hex": "#C79C71"
+      },
+      {
+        "name": "Espresso",
+        "hex": "#4A3831"
+      },
+      {
+        "name": "Clear Navy",
+        "hex": "#233F60"
+      },
+      {
+        "name": "Warm Stone",
+        "hex": "#A49583"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dusty Rose",
+        "hex": "#AF7E87"
+      },
+      {
+        "name": "Muted Sage",
+        "hex": "#899783"
+      },
+      {
+        "name": "Earth Brown",
+        "hex": "#795742"
+      },
+      {
+        "name": "Fog Gray",
+        "hex": "#A0A2AA"
+      }
+    ],
+    "best_metals": [
+      "Polished Champagne Gold",
+      "High-Shine Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral golden",
+      "lip": {
+        "everyday": "Clear coral pink",
+        "bold": "Bright warm scarlet"
+      },
+      "blush": "Clear coral",
+      "eyeshadow": "Bright champagne"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Clear golden brown",
+        "Vivid copper accents"
+      ],
+      "avoid": "Flat ash brown"
+    },
+    "inclusive_skin_note": "Compare coral clarity against icy magenta at equal lighting and crop. On fair skin compare cheek and lip definition near Clear Coral. On medium and olive skin compare jaw continuity near Tangerine, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Daffodil at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Bright Spring"
+  },
+  {
+    "season_id": "true-summer",
+    "season_name": "True Summer",
+    "tagline": "Soft cool refinement",
+    "undertone": "Cool",
+    "value": "Light-Medium",
+    "chroma": "Soft/Powdery",
+    "core_colors": [
+      {
+        "name": "Dusty Rose",
+        "hex": "#C98B9E"
+      },
+      {
+        "name": "Misty Sky Blue",
+        "hex": "#8FB2D9"
+      },
+      {
+        "name": "Pale Lilac-Gray",
+        "hex": "#B4ACC8"
+      },
+      {
+        "name": "Soft Seafoam",
+        "hex": "#8EC5BE"
+      },
+      {
+        "name": "Powder Periwinkle",
+        "hex": "#9AA8D6"
+      },
+      {
+        "name": "Watercolor Pink",
+        "hex": "#D9A3B8"
+      },
+      {
+        "name": "Misty Sage-Aqua",
+        "hex": "#96BFB8"
+      },
+      {
+        "name": "Soft Heather",
+        "hex": "#B89AB8"
+      },
+      {
+        "name": "Cloud Blue",
+        "hex": "#9CBAD9"
+      },
+      {
+        "name": "Blush Mauve",
+        "hex": "#C495A8"
+      },
+      {
+        "name": "Faded Wisteria",
+        "hex": "#ACA3CC"
+      },
+      {
+        "name": "Pale Glacier Mint",
+        "hex": "#A3CFC9"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cool Pearl",
+        "hex": "#EDEAF1"
+      },
+      {
+        "name": "Dove",
+        "hex": "#BAC0CF"
+      },
+      {
+        "name": "Soft Navy",
+        "hex": "#3C4D67"
+      },
+      {
+        "name": "Rose Taupe",
+        "hex": "#94818C"
+      },
+      {
+        "name": "Blue Charcoal",
+        "hex": "#485364"
+      },
+      {
+        "name": "Mushroom",
+        "hex": "#A99DA6"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Marigold",
+        "hex": "#EDA816"
+      },
+      {
+        "name": "Tomato",
+        "hex": "#E4492E"
+      },
+      {
+        "name": "Orange Copper",
+        "hex": "#B46237"
+      },
+      {
+        "name": "Warm Khaki",
+        "hex": "#A09665"
+      }
+    ],
+    "best_metals": [
+      "Satin Silver",
+      "Brushed White Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool rose",
+      "lip": {
+        "everyday": "Muted rose",
+        "bold": "Cool raspberry"
+      },
+      "blush": "Dusty rose",
+      "eyeshadow": "Cool mauve taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool mushroom brown",
+        "Soft ash highlights"
+      ],
+      "avoid": "Orange copper"
+    },
+    "inclusive_skin_note": "Compare powdery Dusty Rose and Misty Sky Blue against deeper berry-plum at equal lighting and crop. On fair skin compare soft cheek and lip harmony near Dusty Rose. On medium and olive skin compare jaw smoothness near Misty Sky Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial balance and clarity near Pale Lilac-Gray at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Summer (12-Season Core)"
+  },
+  {
+    "season_id": "cool-summer",
+    "season_name": "Cool Summer",
+    "tagline": "Cool balanced softness",
+    "undertone": "Cool",
+    "value": "Medium-Deep",
+    "chroma": "Crisp/Berry-Cool",
+    "core_colors": [
+      {
+        "name": "Cool Plum-Berry",
+        "hex": "#8C2D68"
+      },
+      {
+        "name": "Deep Sapphire-Denim",
+        "hex": "#2E4E8C"
+      },
+      {
+        "name": "Crisp Cool Spruce",
+        "hex": "#1F6E75"
+      },
+      {
+        "name": "Vivid Cool Orchid",
+        "hex": "#94489E"
+      },
+      {
+        "name": "Glacial Lavender",
+        "hex": "#7D73B5"
+      },
+      {
+        "name": "Deep Raspberry Wine",
+        "hex": "#9E2B61"
+      },
+      {
+        "name": "Cobalt Slate",
+        "hex": "#385A99"
+      },
+      {
+        "name": "Cool Pine-Teal",
+        "hex": "#246670"
+      },
+      {
+        "name": "Royal Amethyst-Rose",
+        "hex": "#87387D"
+      },
+      {
+        "name": "Deep Mulberry",
+        "hex": "#75295B"
+      },
+      {
+        "name": "Twilight Indigo",
+        "hex": "#3B4B8C"
+      },
+      {
+        "name": "Crisp Cerise-Berry",
+        "hex": "#A8326E"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Blue White",
+        "hex": "#EFF1F7"
+      },
+      {
+        "name": "Silver Mist",
+        "hex": "#B4BBCB"
+      },
+      {
+        "name": "Cool Slate",
+        "hex": "#5F6680"
+      },
+      {
+        "name": "Blue Navy",
+        "hex": "#39476A"
+      },
+      {
+        "name": "Lilac Taupe",
+        "hex": "#998C9F"
+      },
+      {
+        "name": "Soft Graphite",
+        "hex": "#52536A"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Golden Camel",
+        "hex": "#BF945E"
+      },
+      {
+        "name": "Warm Coral",
+        "hex": "#F5836A"
+      },
+      {
+        "name": "Olive Brown",
+        "hex": "#736239"
+      },
+      {
+        "name": "Strong Apricot",
+        "hex": "#F3A16D"
+      }
+    ],
+    "best_metals": [
+      "Brushed Silver",
+      "Satin Platinum"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool pink",
+      "lip": {
+        "everyday": "Blue rose",
+        "bold": "Cool berry"
+      },
+      "blush": "Blue pink rose",
+      "eyeshadow": "Slate lavender"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Soft ash brown",
+        "Cool beige highlights"
+      ],
+      "avoid": "Golden caramel"
+    },
+    "inclusive_skin_note": "Compare Cool Plum-Berry and Deep Sapphire-Denim against powdery light rose at equal lighting and crop. On fair skin compare crisp cheek and lip definition near Cool Plum-Berry. On medium and olive skin compare jaw clarity near Deep Sapphire-Denim, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial depth near Crisp Cool Spruce at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Summer / Cool Summer"
+  },
+  {
+    "season_id": "light-summer",
+    "season_name": "Light Summer",
+    "tagline": "Cool airy delicacy",
+    "undertone": "Cool-Neutral",
+    "value": "Light",
+    "chroma": "Medium",
+    "core_colors": [
+      {
+        "name": "Petal",
+        "hex": "#E7A9C5"
+      },
+      {
+        "name": "Lavender",
+        "hex": "#BCB4E0"
+      },
+      {
+        "name": "Powder Blue",
+        "hex": "#A6C5E6"
+      },
+      {
+        "name": "Sea Glass",
+        "hex": "#9ECDC9"
+      },
+      {
+        "name": "Light Raspberry",
+        "hex": "#CF83A6"
+      },
+      {
+        "name": "Soft Mint",
+        "hex": "#A7CEC2"
+      },
+      {
+        "name": "Lilac Pink",
+        "hex": "#D6B5D5"
+      },
+      {
+        "name": "Light Denim",
+        "hex": "#8EAED0"
+      },
+      {
+        "name": "Cloud Periwinkle",
+        "hex": "#A7AEDB"
+      },
+      {
+        "name": "Light Plum",
+        "hex": "#B089B1"
+      },
+      {
+        "name": "Blue Pink",
+        "hex": "#E8B8D1"
+      },
+      {
+        "name": "Aqua Mist",
+        "hex": "#B4DCDD"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Porcelain",
+        "hex": "#F4F2F8"
+      },
+      {
+        "name": "Pearl",
+        "hex": "#E0DEEB"
+      },
+      {
+        "name": "Cool Sand",
+        "hex": "#C3B3BE"
+      },
+      {
+        "name": "Light Slate",
+        "hex": "#9CA6BC"
+      },
+      {
+        "name": "Soft Taupe",
+        "hex": "#AFA0AB"
+      },
+      {
+        "name": "Airy Navy",
+        "hex": "#667C9A"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dark Rust",
+        "hex": "#913822"
+      },
+      {
+        "name": "Black Olive",
+        "hex": "#464832"
+      },
+      {
+        "name": "Opaque Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Orange Ochre",
+        "hex": "#B97A28"
+      }
+    ],
+    "best_metals": [
+      "Light Satin Silver",
+      "Polished White Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral cool pink",
+      "lip": {
+        "everyday": "Petal pink",
+        "bold": "Light raspberry"
+      },
+      "blush": "Sheer cool pink",
+      "eyeshadow": "Pearl lilac"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool beige brown",
+        "Ash beige highlights"
+      ],
+      "avoid": "Deep orange red"
+    },
+    "inclusive_skin_note": "Compare light blue-pink against peach mist at equal lighting and crop. On fair skin compare cheek and lip definition near Petal. On medium and olive skin compare jaw continuity near Lavender, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Powder Blue at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Light Summer"
+  },
+  {
+    "season_id": "soft-summer",
+    "season_name": "Soft Summer",
+    "tagline": "Muted cool harmony",
+    "undertone": "Cool-Neutral",
+    "value": "Medium",
+    "chroma": "Soft/Muted",
+    "core_colors": [
+      {
+        "name": "Mauve",
+        "hex": "#A87C93"
+      },
+      {
+        "name": "Dried Rose",
+        "hex": "#AD8290"
+      },
+      {
+        "name": "Lavender Gray",
+        "hex": "#9690AA"
+      },
+      {
+        "name": "Smoked Blue",
+        "hex": "#708699"
+      },
+      {
+        "name": "Muted Teal",
+        "hex": "#698C90"
+      },
+      {
+        "name": "Slate Plum",
+        "hex": "#79657E"
+      },
+      {
+        "name": "Faded Raspberry",
+        "hex": "#A46D83"
+      },
+      {
+        "name": "Soft Sage",
+        "hex": "#869C91"
+      },
+      {
+        "name": "Heather Gray",
+        "hex": "#9290A2"
+      },
+      {
+        "name": "Dusty Denim",
+        "hex": "#75859E"
+      },
+      {
+        "name": "Muted Lilac",
+        "hex": "#B09DB4"
+      },
+      {
+        "name": "Cloud Pink",
+        "hex": "#C0A2AD"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Soft White",
+        "hex": "#EAE5EA"
+      },
+      {
+        "name": "Stone",
+        "hex": "#B8B0B6"
+      },
+      {
+        "name": "Cool Cocoa",
+        "hex": "#786872"
+      },
+      {
+        "name": "Faded Navy",
+        "hex": "#46566C"
+      },
+      {
+        "name": "Rose Mushroom",
+        "hex": "#9C8790"
+      },
+      {
+        "name": "Slate",
+        "hex": "#656A78"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Orange Peel",
+        "hex": "#EE7D29"
+      },
+      {
+        "name": "Neon Lime",
+        "hex": "#C6FA29"
+      },
+      {
+        "name": "Bright Scarlet",
+        "hex": "#E72534"
+      },
+      {
+        "name": "Golden Brass",
+        "hex": "#B18C43"
+      }
+    ],
+    "best_metals": [
+      "Oxidized Silver",
+      "Muted Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral cool or cool olive",
+      "lip": {
+        "everyday": "Dusty rose",
+        "bold": "Muted plum berry"
+      },
+      "blush": "Soft mauve",
+      "eyeshadow": "Smoky taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Mushroom brown",
+        "Muted ash brunette"
+      ],
+      "avoid": "Bright copper"
+    },
+    "inclusive_skin_note": "Compare smoky mauve against toasted peach at equal lighting and crop. On fair skin compare cheek and lip definition near Mauve. On medium and olive skin compare jaw continuity near Dried Rose, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Lavender Gray at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Soft Summer"
+  },
+  {
+    "season_id": "true-autumn",
+    "season_name": "True Autumn",
+    "tagline": "Rich earthy warmth",
+    "undertone": "Warm",
+    "value": "Deep-Medium",
+    "chroma": "Muted/Earthy",
+    "core_colors": [
+      {
+        "name": "Deep Rust",
+        "hex": "#8F3922"
+      },
+      {
+        "name": "Dark Forest Moss",
+        "hex": "#3B4F2B"
+      },
+      {
+        "name": "Roasted Mahogany",
+        "hex": "#6E2E23"
+      },
+      {
+        "name": "Dark Woodland Olive",
+        "hex": "#525729"
+      },
+      {
+        "name": "Deep Muted Peacock",
+        "hex": "#215956"
+      },
+      {
+        "name": "Burnt Umber-Brick",
+        "hex": "#7D3526"
+      },
+      {
+        "name": "Deep Cedar",
+        "hex": "#663B24"
+      },
+      {
+        "name": "Pine Needle",
+        "hex": "#2F4A33"
+      },
+      {
+        "name": "Smoked Terracotta",
+        "hex": "#8A422B"
+      },
+      {
+        "name": "Dark Bronze-Olive",
+        "hex": "#5E5828"
+      },
+      {
+        "name": "Deep Mallard Teal",
+        "hex": "#1F4E52"
+      },
+      {
+        "name": "Roasted Chestnut-Red",
+        "hex": "#7A3125"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Cream",
+        "hex": "#F3E4C7"
+      },
+      {
+        "name": "Khaki",
+        "hex": "#A79A69"
+      },
+      {
+        "name": "Caramel",
+        "hex": "#A97642"
+      },
+      {
+        "name": "Walnut",
+        "hex": "#704631"
+      },
+      {
+        "name": "Warm Charcoal",
+        "hex": "#514C41"
+      },
+      {
+        "name": "Tan",
+        "hex": "#C3A47A"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Aqua",
+        "hex": "#C7F1F7"
+      },
+      {
+        "name": "Magenta",
+        "hex": "#C71F8A"
+      },
+      {
+        "name": "Blue White",
+        "hex": "#F5FAFF"
+      },
+      {
+        "name": "Electric Violet",
+        "hex": "#713EF0"
+      }
+    ],
+    "best_metals": [
+      "Antique Brass",
+      "Hammered Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden or warm olive",
+      "lip": {
+        "everyday": "Muted terracotta",
+        "bold": "Brick red"
+      },
+      "blush": "Burnt peach",
+      "eyeshadow": "Warm olive bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Chestnut brown",
+        "Muted copper"
+      ],
+      "avoid": "Icy platinum"
+    },
+    "inclusive_skin_note": "Compare grounded Deep Rust and Dark Forest Moss against brighter golden turmeric at equal lighting and crop. On fair skin compare earthy richness near Deep Rust. On medium and olive skin compare jaw continuity near Dark Forest Moss, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial depth and lip definition near Roasted Mahogany at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Autumn (12-Season Core)"
+  },
+  {
+    "season_id": "warm-autumn",
+    "season_name": "Warm Autumn",
+    "tagline": "Toasted golden richness",
+    "undertone": "Warm",
+    "value": "Medium-Light",
+    "chroma": "Radiant/Golden",
+    "core_colors": [
+      {
+        "name": "Radiant Turmeric-Gold",
+        "hex": "#E6A817"
+      },
+      {
+        "name": "Vivid Persimmon",
+        "hex": "#E36424"
+      },
+      {
+        "name": "Sunlit Chartreuse-Moss",
+        "hex": "#9EB031"
+      },
+      {
+        "name": "Luminous Honey-Amber",
+        "hex": "#EDA126"
+      },
+      {
+        "name": "Warm Spiced Coral",
+        "hex": "#E06D44"
+      },
+      {
+        "name": "Golden Saffron",
+        "hex": "#F0B429"
+      },
+      {
+        "name": "Sun-Baked Marigold",
+        "hex": "#E08A1E"
+      },
+      {
+        "name": "Bright Harvest Olive",
+        "hex": "#8FA336"
+      },
+      {
+        "name": "Warm Tangerine-Clay",
+        "hex": "#DB6A2E"
+      },
+      {
+        "name": "Golden Meadow",
+        "hex": "#B5B83B"
+      },
+      {
+        "name": "Warm Lagoon-Teal",
+        "hex": "#369488"
+      },
+      {
+        "name": "Apricot Spice",
+        "hex": "#E67E45"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Custard",
+        "hex": "#F4E2B7"
+      },
+      {
+        "name": "Saddle",
+        "hex": "#A76C3E"
+      },
+      {
+        "name": "Suede",
+        "hex": "#B38A58"
+      },
+      {
+        "name": "Golden Fawn",
+        "hex": "#C5A473"
+      },
+      {
+        "name": "Cacao",
+        "hex": "#623C29"
+      },
+      {
+        "name": "Tobacco",
+        "hex": "#79583A"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Icy Pink",
+        "hex": "#F4D8EF"
+      },
+      {
+        "name": "Blue Raspberry",
+        "hex": "#AD2466"
+      },
+      {
+        "name": "Cobalt Blue",
+        "hex": "#244BCA"
+      },
+      {
+        "name": "Cool Mint",
+        "hex": "#AEE8E3"
+      }
+    ],
+    "best_metals": [
+      "Antique Yellow Gold",
+      "Brushed Copper"
+    ],
+    "makeup_guide": {
+      "foundation": "Golden yellow or warm olive",
+      "lip": {
+        "everyday": "Toasted apricot",
+        "bold": "Burnished red"
+      },
+      "blush": "Warm cinnamon peach",
+      "eyeshadow": "Spiced bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Golden chestnut",
+        "Burnished copper"
+      ],
+      "avoid": "Cool blue ash"
+    },
+    "inclusive_skin_note": "Compare Radiant Turmeric-Gold and Vivid Persimmon against darker woodland rust at equal lighting and crop. On fair skin compare sunlit warmth near Vivid Persimmon. On medium and olive skin compare golden glow along the jaw near Radiant Turmeric-Gold, testing olive independently of warm or cool direction. On warm brown and deep skin compare skin radiance and eye brightness near Sunlit Chartreuse-Moss at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Autumn / Warm Autumn"
+  },
+  {
+    "season_id": "soft-autumn",
+    "season_name": "Soft Autumn",
+    "tagline": "Gentle earthy warmth",
+    "undertone": "Warm-Neutral",
+    "value": "Medium",
+    "chroma": "Soft/Muted",
+    "core_colors": [
+      {
+        "name": "Clay Rose",
+        "hex": "#B67E71"
+      },
+      {
+        "name": "Muted Apricot",
+        "hex": "#CE997D"
+      },
+      {
+        "name": "Dried Thyme",
+        "hex": "#848D6D"
+      },
+      {
+        "name": "Soft Olive",
+        "hex": "#939164"
+      },
+      {
+        "name": "Desert Sage",
+        "hex": "#9BA68A"
+      },
+      {
+        "name": "Faded Teal",
+        "hex": "#71928B"
+      },
+      {
+        "name": "Toasted Peach",
+        "hex": "#D39A83"
+      },
+      {
+        "name": "Muted Mustard",
+        "hex": "#B39B59"
+      },
+      {
+        "name": "Soft Brick",
+        "hex": "#A96D60"
+      },
+      {
+        "name": "Coastal Pine",
+        "hex": "#698275"
+      },
+      {
+        "name": "Dusty Papaya",
+        "hex": "#C38A71"
+      },
+      {
+        "name": "Pale Moss",
+        "hex": "#A5A27C"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Linen",
+        "hex": "#EFE4D2"
+      },
+      {
+        "name": "Driftwood",
+        "hex": "#AA9482"
+      },
+      {
+        "name": "Soft Camel",
+        "hex": "#B39672"
+      },
+      {
+        "name": "Putty",
+        "hex": "#C5B59E"
+      },
+      {
+        "name": "Warm Cocoa",
+        "hex": "#816858"
+      },
+      {
+        "name": "Deep Khaki",
+        "hex": "#69644D"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Fuchsia",
+        "hex": "#D8268F"
+      },
+      {
+        "name": "Icy Lilac",
+        "hex": "#E7D9FA"
+      },
+      {
+        "name": "Blue Black",
+        "hex": "#14172A"
+      },
+      {
+        "name": "Bright Orange",
+        "hex": "#FF731D"
+      }
+    ],
+    "best_metals": [
+      "Satin Antique Brass",
+      "Soft Brushed Rose Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Neutral warm or warm olive",
+      "lip": {
+        "everyday": "Muted beige rose",
+        "bold": "Soft cinnamon"
+      },
+      "blush": "Toasted peach",
+      "eyeshadow": "Khaki taupe"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Muted chestnut",
+        "Soft caramel lowlights"
+      ],
+      "avoid": "Icy platinum"
+    },
+    "inclusive_skin_note": "Compare toasted peach against smoky mauve at equal lighting and crop. On fair skin compare cheek and lip definition near Clay Rose. On medium and olive skin compare jaw continuity near Muted Apricot, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Dried Thyme at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Soft Autumn"
+  },
+  {
+    "season_id": "deep-autumn",
+    "season_name": "Deep Autumn",
+    "tagline": "Grounded burnished depth",
+    "undertone": "Warm-Neutral",
+    "value": "Deep",
+    "chroma": "Medium",
+    "core_colors": [
+      {
+        "name": "Burnt Terracotta",
+        "hex": "#9F4935"
+      },
+      {
+        "name": "Dark Mustard",
+        "hex": "#B38A27"
+      },
+      {
+        "name": "Woodland Olive",
+        "hex": "#626232"
+      },
+      {
+        "name": "Pine",
+        "hex": "#345644"
+      },
+      {
+        "name": "Petrol",
+        "hex": "#225756"
+      },
+      {
+        "name": "Oxblood",
+        "hex": "#742D32"
+      },
+      {
+        "name": "Copper",
+        "hex": "#B46B42"
+      },
+      {
+        "name": "Spiced Pomegranate",
+        "hex": "#943D3C"
+      },
+      {
+        "name": "Dark Marigold",
+        "hex": "#C2802C"
+      },
+      {
+        "name": "Dark Moss",
+        "hex": "#4F5E36"
+      },
+      {
+        "name": "Deep Lagoon",
+        "hex": "#28645C"
+      },
+      {
+        "name": "Roasted Paprika",
+        "hex": "#A25438"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Parchment",
+        "hex": "#EADBBD"
+      },
+      {
+        "name": "Dark Camel",
+        "hex": "#A47C51"
+      },
+      {
+        "name": "Chestnut",
+        "hex": "#754C35"
+      },
+      {
+        "name": "Dark Espresso",
+        "hex": "#392922"
+      },
+      {
+        "name": "Deep Umber",
+        "hex": "#52382A"
+      },
+      {
+        "name": "Warm Ink",
+        "hex": "#263A3A"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Ice Lavender",
+        "hex": "#E3D9FB"
+      },
+      {
+        "name": "Glacial Mint",
+        "hex": "#C0F1E7"
+      },
+      {
+        "name": "Blue Pink",
+        "hex": "#EF8FBC"
+      },
+      {
+        "name": "Lemon Ice",
+        "hex": "#F8F7AC"
+      }
+    ],
+    "best_metals": [
+      "Antique Brass",
+      "Deep Brushed Yellow Gold"
+    ],
+    "makeup_guide": {
+      "foundation": "Warm neutral or warm olive",
+      "lip": {
+        "everyday": "Warm cocoa rose",
+        "bold": "Deep brick wine"
+      },
+      "blush": "Spiced terracotta",
+      "eyeshadow": "Espresso bronze"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Dark chestnut",
+        "Deep auburn lowlights"
+      ],
+      "avoid": "Icy blue-black highlights"
+    },
+    "inclusive_skin_note": "Compare dark pine against blue emerald at equal lighting and crop. On fair skin compare cheek and lip definition near Burnt Terracotta. On medium and olive skin compare jaw continuity near Dark Mustard, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Woodland Olive at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Deep Autumn"
+  },
+  {
+    "season_id": "true-winter",
+    "season_name": "True Winter",
+    "tagline": "Crisp cool intensity",
+    "undertone": "Cool",
+    "value": "High-Contrast",
+    "chroma": "Pure/Electric",
+    "core_colors": [
+      {
+        "name": "Pure Blue-Red",
+        "hex": "#D90429"
+      },
+      {
+        "name": "Primary Electric Cobalt",
+        "hex": "#0047AB"
+      },
+      {
+        "name": "Crisp Pine-Emerald",
+        "hex": "#00875A"
+      },
+      {
+        "name": "Pure Icy Cyan",
+        "hex": "#9BF6FF"
+      },
+      {
+        "name": "Vivid Pure Magenta",
+        "hex": "#E0007A"
+      },
+      {
+        "name": "Stark Icy Pink",
+        "hex": "#FFD6EC"
+      },
+      {
+        "name": "Laser Royal Blue",
+        "hex": "#0055D4"
+      },
+      {
+        "name": "True Jewel Emerald",
+        "hex": "#009E6B"
+      },
+      {
+        "name": "Electric Fuchsia",
+        "hex": "#F20089"
+      },
+      {
+        "name": "Glacier Ice Blue",
+        "hex": "#BDE8FF"
+      },
+      {
+        "name": "Crimson Ruby",
+        "hex": "#C90035"
+      },
+      {
+        "name": "Pure Turquoise-Jade",
+        "hex": "#00A88F"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Optic White",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#000000"
+      },
+      {
+        "name": "Blue Charcoal",
+        "hex": "#313949"
+      },
+      {
+        "name": "Cool Navy",
+        "hex": "#172848"
+      },
+      {
+        "name": "Pewter",
+        "hex": "#7F899C"
+      },
+      {
+        "name": "Ice Gray",
+        "hex": "#DDE6F0"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Toasted Camel",
+        "hex": "#BB905C"
+      },
+      {
+        "name": "Orange Clay",
+        "hex": "#B55D37"
+      },
+      {
+        "name": "Muted Olive",
+        "hex": "#818354"
+      },
+      {
+        "name": "Golden Cream",
+        "hex": "#F4E1AC"
+      }
+    ],
+    "best_metals": [
+      "Polished Silver",
+      "Mirror Platinum"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool pink or cool olive",
+      "lip": {
+        "everyday": "Cool berry rose",
+        "bold": "Blue red"
+      },
+      "blush": "Cool raspberry",
+      "eyeshadow": "Graphite violet"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool dark brown",
+        "Blue black"
+      ],
+      "avoid": "Golden copper"
+    },
+    "inclusive_skin_note": "Compare stark Pure Blue-Red and Primary Electric Cobalt against frosted slate-indigo at equal lighting and crop. On fair skin compare crisp contrast near Pure Blue-Red. On medium and olive skin compare jaw clarity near Primary Electric Cobalt, testing olive independently of warm or cool direction. On warm brown and deep skin compare eye brightness and facial polish near Crisp Pine-Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Winter (12-Season Core)"
+  },
+  {
+    "season_id": "cool-winter",
+    "season_name": "Cool Winter",
+    "tagline": "Cool jewel brilliance",
+    "undertone": "Cool",
+    "value": "Deep",
+    "chroma": "Frosted/Twilight-Cool",
+    "core_colors": [
+      {
+        "name": "Frosted Cranberry",
+        "hex": "#8F2456"
+      },
+      {
+        "name": "Cool Slate-Indigo",
+        "hex": "#3B4982"
+      },
+      {
+        "name": "Smoky Twilight Blue",
+        "hex": "#4A5D94"
+      },
+      {
+        "name": "Royal Blackberry",
+        "hex": "#54276E"
+      },
+      {
+        "name": "Frosted Cool Spruce",
+        "hex": "#215C63"
+      },
+      {
+        "name": "Muted Plum-Violet",
+        "hex": "#66377A"
+      },
+      {
+        "name": "Deep Damson-Berry",
+        "hex": "#7A224E"
+      },
+      {
+        "name": "Frosted Periwinkle-Slate",
+        "hex": "#6E7BB0"
+      },
+      {
+        "name": "Cool Aubergine",
+        "hex": "#4A235A"
+      },
+      {
+        "name": "Deep Arctic Teal",
+        "hex": "#1D4E59"
+      },
+      {
+        "name": "Smoky Orchid-Plum",
+        "hex": "#733D82"
+      },
+      {
+        "name": "Midnight Sapphire-Slate",
+        "hex": "#2E3B70"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Snow White",
+        "hex": "#F9FCFF"
+      },
+      {
+        "name": "Ink Black",
+        "hex": "#111521"
+      },
+      {
+        "name": "Slate Charcoal",
+        "hex": "#363C50"
+      },
+      {
+        "name": "Indigo Navy",
+        "hex": "#20294E"
+      },
+      {
+        "name": "Steel",
+        "hex": "#8592AC"
+      },
+      {
+        "name": "Polar Gray",
+        "hex": "#D7E1F1"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Gold Ochre",
+        "hex": "#C29935"
+      },
+      {
+        "name": "Spiced Orange",
+        "hex": "#C36437"
+      },
+      {
+        "name": "Warm Taupe",
+        "hex": "#AA8B72"
+      },
+      {
+        "name": "Mustard Olive",
+        "hex": "#8D7A34"
+      }
+    ],
+    "best_metals": [
+      "Polished White Gold",
+      "High-Shine Silver"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral pink or cool olive",
+      "lip": {
+        "everyday": "Blue berry pink",
+        "bold": "Cool magenta wine"
+      },
+      "blush": "Cold rose",
+      "eyeshadow": "Blue slate"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool espresso",
+        "Inky violet brown"
+      ],
+      "avoid": "Orange-gold highlights"
+    },
+    "inclusive_skin_note": "Compare Frosted Cranberry and Cool Slate-Indigo against electric neon cobalt at equal lighting and crop. On fair skin compare refined cool poise near Frosted Cranberry. On medium and olive skin compare jaw continuity near Cool Slate-Indigo, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Smoky Twilight Blue at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "True Winter / Cool Winter"
+  },
+  {
+    "season_id": "bright-winter",
+    "season_name": "Bright Winter",
+    "tagline": "Electric cool clarity",
+    "undertone": "Cool-Neutral",
+    "value": "Medium",
+    "chroma": "Bright/Clear",
+    "core_colors": [
+      {
+        "name": "Hot Pink",
+        "hex": "#E62992"
+      },
+      {
+        "name": "Electric Blue",
+        "hex": "#235DDF"
+      },
+      {
+        "name": "Clear Emerald",
+        "hex": "#009E72"
+      },
+      {
+        "name": "Vivid Violet",
+        "hex": "#753FE2"
+      },
+      {
+        "name": "Blue Cherry",
+        "hex": "#E21D51"
+      },
+      {
+        "name": "Icy Cyan",
+        "hex": "#B9F7FF"
+      },
+      {
+        "name": "Electric Teal",
+        "hex": "#00AFB7"
+      },
+      {
+        "name": "Hard Candy Pink",
+        "hex": "#F971B6"
+      },
+      {
+        "name": "Bright Sapphire",
+        "hex": "#244FC7"
+      },
+      {
+        "name": "Neon Orchid",
+        "hex": "#B84DE5"
+      },
+      {
+        "name": "Clear Red",
+        "hex": "#EE2946"
+      },
+      {
+        "name": "Icy Mint",
+        "hex": "#D0F8EA"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Bright White",
+        "hex": "#FCFEFF"
+      },
+      {
+        "name": "Black Ink",
+        "hex": "#101521"
+      },
+      {
+        "name": "Blue Graphite",
+        "hex": "#343D53"
+      },
+      {
+        "name": "Midnight Navy",
+        "hex": "#1A2C55"
+      },
+      {
+        "name": "Silver Blue",
+        "hex": "#91A4BF"
+      },
+      {
+        "name": "Icy Silver",
+        "hex": "#E3EDF9"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Dusty Peach",
+        "hex": "#C89783"
+      },
+      {
+        "name": "Olive Drab",
+        "hex": "#7A7C4E"
+      },
+      {
+        "name": "Beige Brown",
+        "hex": "#A78F75"
+      },
+      {
+        "name": "Soft Mauve",
+        "hex": "#A58497"
+      }
+    ],
+    "best_metals": [
+      "Mirror Silver",
+      "Polished Rhodium"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral or neutral olive",
+      "lip": {
+        "everyday": "Clear cool pink",
+        "bold": "Electric blue cherry"
+      },
+      "blush": "Bright pink",
+      "eyeshadow": "Icy silver graphite"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Glossy cool brunette",
+        "Clear blue black"
+      ],
+      "avoid": "Muted golden brown"
+    },
+    "inclusive_skin_note": "Compare bright blue cherry against clear coral at equal lighting and crop. On fair skin compare cheek and lip definition near Hot Pink. On medium and olive skin compare jaw continuity near Electric Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Clear Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Bright Winter"
+  },
+  {
+    "season_id": "deep-winter",
+    "season_name": "Deep Winter",
+    "tagline": "Inky cool richness",
+    "undertone": "Cool-Neutral",
+    "value": "Deep",
+    "chroma": "Medium",
+    "core_colors": [
+      {
+        "name": "Black Cherry",
+        "hex": "#821D49"
+      },
+      {
+        "name": "Midnight Sapphire",
+        "hex": "#25418E"
+      },
+      {
+        "name": "Deep Blue Emerald",
+        "hex": "#00654E"
+      },
+      {
+        "name": "Aubergine",
+        "hex": "#542568"
+      },
+      {
+        "name": "Deep Cranberry",
+        "hex": "#A52B55"
+      },
+      {
+        "name": "Ink Teal",
+        "hex": "#125A69"
+      },
+      {
+        "name": "Dark Fuchsia",
+        "hex": "#A4207B"
+      },
+      {
+        "name": "Blackberry",
+        "hex": "#502453"
+      },
+      {
+        "name": "Royal Pine",
+        "hex": "#1D6255"
+      },
+      {
+        "name": "Red Plum",
+        "hex": "#7B335E"
+      },
+      {
+        "name": "Dark Cobalt",
+        "hex": "#263F91"
+      },
+      {
+        "name": "Ice Mauve",
+        "hex": "#D7C5E2"
+      }
+    ],
+    "power_neutrals": [
+      {
+        "name": "Ice White",
+        "hex": "#F2F6FC"
+      },
+      {
+        "name": "Black Onyx",
+        "hex": "#10101B"
+      },
+      {
+        "name": "Storm Charcoal",
+        "hex": "#353745"
+      },
+      {
+        "name": "Dark Navy",
+        "hex": "#1D2843"
+      },
+      {
+        "name": "Dark Cool Cocoa",
+        "hex": "#493644"
+      },
+      {
+        "name": "Steel Taupe",
+        "hex": "#827986"
+      }
+    ],
+    "avoid_colors": [
+      {
+        "name": "Golden Camel",
+        "hex": "#C69C62"
+      },
+      {
+        "name": "Dusty Ochre",
+        "hex": "#B8A052"
+      },
+      {
+        "name": "Warm Peach",
+        "hex": "#F5B292"
+      },
+      {
+        "name": "Rust Orange",
+        "hex": "#B86131"
+      }
+    ],
+    "best_metals": [
+      "Polished White Gold",
+      "Dark Gunmetal"
+    ],
+    "makeup_guide": {
+      "foundation": "Cool neutral or cool olive",
+      "lip": {
+        "everyday": "Cool plum rose",
+        "bold": "Black cherry wine"
+      },
+      "blush": "Deep muted berry",
+      "eyeshadow": "Smoky plum charcoal"
+    },
+    "hair_directions": {
+      "flattering": [
+        "Cool dark chocolate",
+        "Blackberry highlights"
+      ],
+      "avoid": "Bright golden copper"
+    },
+    "inclusive_skin_note": "Compare deep blue emerald against dark olive pine at equal lighting and crop. On fair skin compare cheek and lip definition near Black Cherry. On medium and olive skin compare jaw continuity near Midnight Sapphire, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Deep Blue Emerald at unchanged exposure. Any skin depth can fit this season.",
+    "crosswalk_12": "Deep Winter"
+  }
+]

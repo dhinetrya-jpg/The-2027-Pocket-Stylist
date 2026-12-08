@@ -1,0 +1,10 @@
+[TYPE: MARKETING — SEND ONLY TO EXPLICIT OPT-IN SUBSCRIBERS]
+Subject: Planning spring layers & occasion outfits with your pocket palette
+
+Hi {{first_name}},
+
+As seasons shift, remember: your personal colour season describes your natural colouring harmony, not the weather outside! Every Spring, Summer, Autumn, and Winter palette works year-round:
+- Use lighter core shades and breathable fabrics in warmer weather, and grounded Power Neutrals for outerwear in cooler weather.
+- Try Prompt 3 (24-Piece Capsule Architect) or Prompt 8 (Occasion Outfit Builder) in your AI Prompt Vault using sampled hex codes.
+
+Unsubscribe anytime: {{unsubscribe_url}}

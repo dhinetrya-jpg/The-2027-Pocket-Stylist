@@ -1,0 +1,49 @@
+{
+  "_locale": "it",
+  "_status": "DRAFT — NEEDS NATIVE ITALIAN SPEAKER REVIEW BEFORE SHIPPING. DO NOT PUBLISH UNTIL APPROVED.",
+  "_roadmap_notes": {
+    "it_IT": "Uses standard Italian 'armocromia' and 'sistema 12+4 stagioni' terminology. Requires native copy-editing and legal review under Codice del Consumo (D.Lgs. 206/2005).",
+    "de_CH_DE": "Planned Phase 2: German (Switzerland / Germany / Austria) — use 'Farbberatung zur Selbstanwendung' (never 'Diagnose').",
+    "fr_CH_CA": "Planned Phase 2: French (Switzerland / Quebec, Loi 96 compliance check required before targeting Quebec in French).",
+    "es": "Planned Phase 2: Spanish ('colorimetría personal autoguiada').",
+    "ka_GE": "Georgia: Do NOT localise into Georgian at launch; serve English global edition."
+  },
+  "_glossary": {
+    "seasonal color styling": "armocromia autoguidata",
+    "16-to-12 season crosswalk": "tabella di corrispondenza 16 → 12+4 stagioni",
+    "undertone": "sottotono",
+    "value": "valore cromatico (chiaro/scuro)",
+    "chroma": "intensità / croma",
+    "style with caution": "da abbinare con cura (lontano dal viso)",
+    "pocket swatch card": "scheda palette tascabile per smartphone",
+    "capsule wardrobe": "guardaroba capsula"
+  },
+  "brand_name": "Capsule Glow Studio",
+  "edition_label": "Edizione 2027",
+  "product_name": "Kit Autoguidato di Armocromia (12+4) e Guardaroba Capsula",
+  "privacy_badge": "Le tue foto restano sul tuo dispositivo; nessun caricamento online",
+  "studio": {
+    "title": "Studio Digitale di Drappeggio",
+    "kicker": "Modulo 01 · Calibrazione Cromatica Interattiva",
+    "hero_heading": "Trova i colori che valorizzano il tuo stile",
+    "hero_sub": "Carica un selfie a luce naturale, centra il viso e confronta sottotono, calibrazione inclusiva e tutte le 16 stagioni.",
+    "upload_btn": "Carica Selfie a Luce Naturale",
+    "reset_btn": "Reimposta Posizione",
+    "steps_strip": "1. Carica · 2. Confronta i drappi · 3. Salva la selezione",
+    "tab_1": "1. Sottotono e Metalli",
+    "tab_2": "2. Calibrazione Inclusiva",
+    "tab_3": "3. Tutte le 16 Stagioni",
+    "tab_4": "4. Spareggi tra Stagioni Vicine",
+    "pan_hint": "Trascina o usa le frecce della tastiera · +/- per lo zoom",
+    "shortlist_heading": "La tua selezione",
+    "shortlist_note": "Conferma alla luce del giorno; anche il tuo gusto personale conta.",
+    "any_skin_depth": "Ogni carnagione può appartenere a qualsiasi stagione.",
+    "caution_label": "Da abbinare con cura (lontano dal viso)",
+    "gift_cta": "Regala una copia a un'amica"
+  },
+  "policy": {
+    "refund_sentence": "Promessa Riparazione o Rimborso entro 7 giorni (in aggiunta ai tuoi diritti di legge): nessun rimborso per ripensamento dopo l'accesso ai file; se un link non funziona o un file non corrisponde alla descrizione, scrivici entro 7 giorni per assistenza o rimborso completo.",
+    "one_payment": "Pagamento unico, nessun abbonamento, nessun rinnovo automatico.",
+    "support_sla": "Rispondiamo entro 1 giorno lavorativo."
+  }
+}

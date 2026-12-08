@@ -1,0 +1,2315 @@
+{
+  "total_colours": 640,
+  "names_with_colour_token_total": 468,
+  "names_with_colour_token_originals_352": 278,
+  "names_with_colour_token_new_288": 190,
+  "validator_mismatches_total": 163,
+  "validator_mismatches_originals_352": 48,
+  "validator_mismatches_new_288": 115,
+  "mismatches_by_season": {
+    "True Spring": 10,
+    "Warm Spring": 10,
+    "Light Spring": 12,
+    "Bright Spring": 9,
+    "True Summer": 11,
+    "Cool Summer": 12,
+    "Light Summer": 13,
+    "Soft Summer": 6,
+    "True Autumn": 11,
+    "Warm Autumn": 7,
+    "Soft Autumn": 6,
+    "Deep Autumn": 7,
+    "True Winter": 14,
+    "Cool Winter": 15,
+    "Bright Winter": 13,
+    "Deep Winter": 7
+  },
+  "mismatches_by_group": {
+    "core_colors": 28,
+    "extended_core_colors": 41,
+    "accent_colors": 63,
+    "power_neutrals": 24,
+    "avoid_colors": 7
+  },
+  "all_neutrals_128_c_gt_20": 49,
+  "all_neutrals_128_c_gt_40": 13,
+  "orig_neutrals_96_mean_c": 16.46,
+  "orig_neutrals_96_max_c": 44.43,
+  "new_neutrals_32_mean_c": 32.59,
+  "new_neutrals_32_max_c": 78.28,
+  "new_neutrals_32_c_gt_20_count": 19,
+  "new_neutrals_32_c_gt_25_count": 19,
+  "new_neutrals_32_c_gt_40_count": 9,
+  "new_neutrals_c_gt_20": [
+    {
+      "season": "True Spring",
+      "name": "Toasted Almond",
+      "hex": "#FF837F",
+      "lab_L": 68.77,
+      "lab_C": 52.45
+    },
+    {
+      "season": "True Spring",
+      "name": "Warm Dove",
+      "hex": "#55A6A3",
+      "lab_L": 63.22,
+      "lab_C": 26.18
+    },
+    {
+      "season": "Warm Spring",
+      "name": "Oatmeal Cream",
+      "hex": "#CC4D2F",
+      "lab_L": 49.92,
+      "lab_C": 65.22
+    },
+    {
+      "season": "Warm Spring",
+      "name": "Brushed Bronze",
+      "hex": "#AC7D0A",
+      "lab_L": 55.54,
+      "lab_C": 60.32
+    },
+    {
+      "season": "Bright Spring",
+      "name": "Warm Ivory Silk",
+      "hex": "#FF8082",
+      "lab_L": 68.25,
+      "lab_C": 52.98
+    },
+    {
+      "season": "Bright Spring",
+      "name": "Crisp Espresso",
+      "hex": "#DA6B36",
+      "lab_L": 57.74,
+      "lab_C": 62.87
+    },
+    {
+      "season": "Cool Summer",
+      "name": "Cool Alabaster",
+      "hex": "#A16579",
+      "lab_L": 49.82,
+      "lab_C": 27.01
+    },
+    {
+      "season": "True Autumn",
+      "name": "Raw Rawhide",
+      "hex": "#824D3A",
+      "lab_L": 38.48,
+      "lab_C": 29.0
+    },
+    {
+      "season": "True Autumn",
+      "name": "Espresso Bark",
+      "hex": "#435522",
+      "lab_L": 33.57,
+      "lab_C": 31.57
+    },
+    {
+      "season": "Warm Autumn",
+      "name": "Beeswax Linen",
+      "hex": "#A08357",
+      "lab_L": 56.48,
+      "lab_C": 28.37
+    },
+    {
+      "season": "Warm Autumn",
+      "name": "Roasted Pecan",
+      "hex": "#CF8E60",
+      "lab_L": 64.53,
+      "lab_C": 39.55
+    },
+    {
+      "season": "Deep Autumn",
+      "name": "Toasted Sesame",
+      "hex": "#5D2B1F",
+      "lab_L": 24.18,
+      "lab_C": 28.38
+    },
+    {
+      "season": "Deep Autumn",
+      "name": "Bitter Chocolate",
+      "hex": "#433300",
+      "lab_L": 22.16,
+      "lab_C": 31.07
+    },
+    {
+      "season": "True Winter",
+      "name": "Pure Chalk",
+      "hex": "#C40020",
+      "lab_L": 40.97,
+      "lab_C": 78.28
+    },
+    {
+      "season": "True Winter",
+      "name": "Raven Charcoal",
+      "hex": "#368C6E",
+      "lab_L": 52.58,
+      "lab_C": 34.42
+    },
+    {
+      "season": "Cool Winter",
+      "name": "Glacier White",
+      "hex": "#67008F",
+      "lab_L": 26.35,
+      "lab_C": 77.46
+    },
+    {
+      "season": "Cool Winter",
+      "name": "Onyx Slate",
+      "hex": "#4B2188",
+      "lab_L": 24.83,
+      "lab_C": 65.32
+    },
+    {
+      "season": "Bright Winter",
+      "name": "Diamond White",
+      "hex": "#F74DA8",
+      "lab_L": 59.81,
+      "lab_C": 72.69
+    },
+    {
+      "season": "Bright Winter",
+      "name": "Carbon Navy",
+      "hex": "#63E5FF",
+      "lab_L": 84.95,
+      "lab_C": 36.64
+    }
+  ],
+  "audit_reference_comparison": {
+    "audit_b2_heuristic": "71 of 131 new colours with colour word mismatched (54.2%)",
+    "a1_validator_explanation": "A1's vocabulary covers 119 chromatic, achromatic, and brown tokens (including botanical/mineral colour nouns such as Persimmon, Verdigris, Cerise, Chartreuse, Ochre/Saffron, Ivory, Cream, Espresso, Dove, Slate, Alabaster/White, and Taupe), so more of the 288 new names match a table token than the audit's 131-name plain-colour-word heuristic while confirming the exact ~54%+ index-pairing failure rate.",
+    "audit_b3_measured": "19 of 32 new neutrals C* > 25; 9 of 32 C* > 40; original neutrals average 16.5"
+  },
+  "mismatches": [
+    {
+      "season": "True Spring",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Warm Periwinkle",
+      "hex": "#7B8CDE",
+      "hsl_hue": 229.7,
+      "lab_L": 60.1,
+      "lab_C": 46.3,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 229.7 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Clear Periwinkle",
+      "hex": "#FF917F",
+      "hsl_hue": 8.4,
+      "lab_L": 71.6,
+      "lab_C": 48.4,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 8.4 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Island Lagoon",
+      "hex": "#FF7F8A",
+      "hsl_hue": 354.8,
+      "lab_L": 68.2,
+      "lab_C": 52.5,
+      "reasons": [
+        "token 'lagoon' expects teal (150-180+-15 deg), got HSL hue 354.8 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Coral Hibiscus",
+      "hex": "#00B3CF",
+      "hsl_hue": 188.1,
+      "lab_L": 67.1,
+      "lab_C": 37.4,
+      "reasons": [
+        "token 'coral' expects coral (10-25+-15 deg), got HSL hue 188.1 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Turquoise Reef",
+      "hex": "#FF585D",
+      "hsl_hue": 358.2,
+      "lab_L": 60.8,
+      "lab_C": 71.4,
+      "reasons": [
+        "token 'turquoise' expects cyan (180-200+-15 deg), got HSL hue 358.2 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Pink Begonia",
+      "hex": "#EE806E",
+      "hsl_hue": 8.4,
+      "lab_L": 65.6,
+      "lab_C": 49.6,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 8.4 deg",
+        "token 'begonia' expects pink (325-352+-15 deg), got HSL hue 8.4 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Clear Chartreuse",
+      "hex": "#53C78B",
+      "hsl_hue": 149.0,
+      "lab_L": 72.6,
+      "lab_C": 50.9,
+      "reasons": [
+        "token 'chartreuse' expects lime (64-95+-15 deg), got HSL hue 149.0 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Golden Navy",
+      "hex": "#344E57",
+      "hsl_hue": 195.4,
+      "lab_L": 31.5,
+      "lab_C": 11.1,
+      "reasons": [
+        "token 'navy' expects blue (218-245+-15 deg), got HSL hue 195.4 deg"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Toasted Almond",
+      "hex": "#FF837F",
+      "hsl_hue": 1.9,
+      "lab_L": 68.8,
+      "lab_C": 52.5,
+      "reasons": [
+        "brown token 'almond' requires HSL hue 8-50, L*<=75, C*<=60; got hue=1.9, L*=68.8, C*=52.5"
+      ]
+    },
+    {
+      "season": "True Spring",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Blue Fuchsia",
+      "hex": "#BD237D",
+      "hsl_hue": 324.9,
+      "lab_L": 43.5,
+      "lab_C": 66.2,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 324.9 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Papaya Terracotta",
+      "hex": "#4D9B00",
+      "hsl_hue": 90.2,
+      "lab_L": 57.1,
+      "lab_C": 75.1,
+      "reasons": [
+        "token 'terracotta' expects coral (10-25+-15 deg), got HSL hue 90.2 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Sunlit Fern",
+      "hex": "#EF5626",
+      "hsl_hue": 14.3,
+      "lab_L": 57.2,
+      "lab_C": 80.1,
+      "reasons": [
+        "token 'fern' expects green (95-150+-15 deg), got HSL hue 14.3 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Warm Verdigris",
+      "hex": "#60AB14",
+      "hsl_hue": 89.8,
+      "lab_L": 63.1,
+      "lab_C": 76.5,
+      "reasons": [
+        "token 'verdigris' expects teal (150-180+-15 deg), got HSL hue 89.8 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Persimmon Glow",
+      "hex": "#BD8500",
+      "hsl_hue": 42.2,
+      "lab_L": 59.5,
+      "lab_C": 66.2,
+      "reasons": [
+        "token 'persimmon' expects coral (10-25+-15 deg), got HSL hue 42.2 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Spiced Saffron",
+      "hex": "#00795C",
+      "hsl_hue": 165.6,
+      "lab_L": 44.9,
+      "lab_C": 37.3,
+      "reasons": [
+        "token 'saffron' expects gold (42-64+-15 deg), got HSL hue 165.6 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Lagoon Jade",
+      "hex": "#C95204",
+      "hsl_hue": 23.8,
+      "lab_L": 50.1,
+      "lab_C": 73.9,
+      "reasons": [
+        "token 'lagoon' expects teal (150-180+-15 deg), got HSL hue 23.8 deg",
+        "token 'jade' expects teal (150-180+-15 deg), got HSL hue 23.8 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Amber Poppy",
+      "hex": "#E08600",
+      "hsl_hue": 35.9,
+      "lab_L": 64.1,
+      "lab_C": 75.2,
+      "reasons": [
+        "token 'poppy' expects red (352-10+-15 deg), got HSL hue 35.9 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Warm Peacock",
+      "hex": "#AA7412",
+      "hsl_hue": 38.7,
+      "lab_L": 53.0,
+      "lab_C": 57.5,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 38.7 deg"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Oatmeal Cream",
+      "hex": "#CC4D2F",
+      "hsl_hue": 11.5,
+      "lab_L": 49.9,
+      "lab_C": 65.2,
+      "reasons": [
+        "brown token 'oatmeal' requires HSL hue 8-50, L*<=75, C*<=60; got hue=11.5, L*=49.9, C*=65.2",
+        "achromatic token 'cream' requires C* <= 30, got C*=65.2"
+      ]
+    },
+    {
+      "season": "Warm Spring",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Brushed Bronze",
+      "hex": "#AC7D0A",
+      "hsl_hue": 42.6,
+      "lab_L": 55.5,
+      "lab_C": 60.3,
+      "reasons": [
+        "brown token 'bronze' requires HSL hue 8-50, L*<=75, C*<=60; got hue=42.6, L*=55.5, C*=60.3"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Cream Jonquil",
+      "hex": "#F9E686",
+      "hsl_hue": 50.1,
+      "lab_L": 91.0,
+      "lab_C": 49.3,
+      "reasons": [
+        "achromatic token 'cream' requires C* <= 30, got C*=49.3"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Shell Pink",
+      "hex": "#FBD0C4",
+      "hsl_hue": 13.1,
+      "lab_L": 86.8,
+      "lab_C": 17.7,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 13.1 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Light Salmon-Pink",
+      "hex": "#F9BCB0",
+      "hsl_hue": 9.9,
+      "lab_L": 81.4,
+      "lab_C": 25.0,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 9.9 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Buttercup Silk",
+      "hex": "#FFD8C1",
+      "hsl_hue": 22.3,
+      "lab_L": 89.0,
+      "lab_C": 19.3,
+      "reasons": [
+        "token 'buttercup' expects gold (42-64+-15 deg), got HSL hue 22.3 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Seafoam Glass",
+      "hex": "#E3DFA4",
+      "hsl_hue": 56.2,
+      "lab_L": 87.9,
+      "lab_C": 30.5,
+      "reasons": [
+        "token 'seafoam' expects teal (150-180+-15 deg), got HSL hue 56.2 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Coral Chiffon",
+      "hex": "#FDEEC9",
+      "hsl_hue": 42.7,
+      "lab_L": 94.4,
+      "lab_C": 19.8,
+      "reasons": [
+        "token 'coral' expects coral (10-25+-15 deg), got HSL hue 42.7 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Sweet Pea Pink",
+      "hex": "#B2F3F5",
+      "hsl_hue": 181.8,
+      "lab_L": 91.8,
+      "lab_C": 21.1,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 181.8 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Pastel Lagoon",
+      "hex": "#FCEAD5",
+      "hsl_hue": 32.3,
+      "lab_L": 93.6,
+      "lab_C": 12.7,
+      "reasons": [
+        "token 'lagoon' expects teal (150-180+-15 deg), got HSL hue 32.3 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Dewdrop Mint",
+      "hex": "#FFD6B2",
+      "hsl_hue": 28.1,
+      "lab_L": 88.2,
+      "lab_C": 24.9,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 28.1 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Light Periwinkle",
+      "hex": "#A4D59B",
+      "hsl_hue": 110.7,
+      "lab_L": 80.7,
+      "lab_C": 35.8,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 110.7 deg"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Pale Camel",
+      "hex": "#D6B68D",
+      "hsl_hue": 33.7,
+      "lab_L": 75.9,
+      "lab_C": 25.8,
+      "reasons": [
+        "brown token 'camel' requires HSL hue 8-50, L*<=75, C*<=60; got hue=33.7, L*=75.9, C*=25.8"
+      ]
+    },
+    {
+      "season": "Light Spring",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Almond",
+      "hex": "#E3CAB2",
+      "hsl_hue": 29.4,
+      "lab_L": 82.8,
+      "lab_C": 16.0,
+      "reasons": [
+        "brown token 'almond' requires HSL hue 8-50, L*<=75, C*<=60; got hue=29.4, L*=82.8, C*=16.0"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Clear Cerise",
+      "hex": "#5ACC31",
+      "hsl_hue": 104.1,
+      "lab_L": 73.3,
+      "lab_C": 85.9,
+      "reasons": [
+        "token 'cerise' expects pink (325-352+-15 deg), got HSL hue 104.1 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Vivid Tangerine",
+      "hex": "#FF6770",
+      "hsl_hue": 356.4,
+      "lab_L": 63.5,
+      "lab_C": 63.7,
+      "reasons": [
+        "token 'tangerine' expects orange (25-42+-15 deg), got HSL hue 356.4 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Sunny Cobalt",
+      "hex": "#ADFC51",
+      "hsl_hue": 87.7,
+      "lab_L": 91.3,
+      "lab_C": 86.4,
+      "reasons": [
+        "token 'cobalt' expects blue (218-245+-15 deg), got HSL hue 87.7 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Vivid Chartreuse",
+      "hex": "#E75B50",
+      "hsl_hue": 4.4,
+      "lab_L": 57.1,
+      "lab_C": 63.8,
+      "reasons": [
+        "token 'chartreuse' expects lime (64-95+-15 deg), got HSL hue 4.4 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Dragonfruit Pink",
+      "hex": "#48BC1E",
+      "hsl_hue": 104.1,
+      "lab_L": 67.6,
+      "lab_C": 85.8,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 104.1 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Emerald Fizz",
+      "hex": "#E76572",
+      "hsl_hue": 354.0,
+      "lab_L": 59.4,
+      "lab_C": 54.6,
+      "reasons": [
+        "token 'emerald' expects green (95-150+-15 deg), got HSL hue 354.0 deg"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Golden Sand",
+      "hex": "#DCB986",
+      "hsl_hue": 35.6,
+      "lab_L": 77.1,
+      "lab_C": 31.1,
+      "reasons": [
+        "brown token 'sand' requires HSL hue 8-50, L*<=75, C*<=60; got hue=35.6, L*=77.1, C*=31.1"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Warm Ivory Silk",
+      "hex": "#FF8082",
+      "hsl_hue": 359.1,
+      "lab_L": 68.3,
+      "lab_C": 53.0,
+      "reasons": [
+        "achromatic token 'ivory' requires C* <= 30, got C*=53.0"
+      ]
+    },
+    {
+      "season": "Bright Spring",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Crisp Espresso",
+      "hex": "#DA6B36",
+      "hsl_hue": 19.4,
+      "lab_L": 57.7,
+      "lab_C": 62.9,
+      "reasons": [
+        "brown token 'espresso' requires HSL hue 8-50, L*<=75, C*<=60; got hue=19.4, L*=57.7, C*=62.9"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Powder Periwinkle",
+      "hex": "#A2B0DD",
+      "hsl_hue": 225.8,
+      "lab_L": 72.2,
+      "lab_C": 24.8,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 225.8 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Misty Sage-Aqua",
+      "hex": "#9AC0B8",
+      "hsl_hue": 167.4,
+      "lab_L": 74.8,
+      "lab_C": 14.3,
+      "reasons": [
+        "token 'sage' expects green (95-150+-15 deg), got HSL hue 167.4 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Pale Glacier Mint",
+      "hex": "#B1DBD4",
+      "hsl_hue": 170.0,
+      "lab_L": 84.4,
+      "lab_C": 15.1,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 170.0 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Crushed Raspberry",
+      "hex": "#9EAEC0",
+      "hsl_hue": 211.8,
+      "lab_L": 70.4,
+      "lab_C": 11.2,
+      "reasons": [
+        "token 'raspberry' expects magenta (295-325+-15 deg), got HSL hue 211.8 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Periwinkle Mist",
+      "hex": "#B498A3",
+      "hsl_hue": 336.4,
+      "lab_L": 65.6,
+      "lab_C": 12.4,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 336.4 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Cool Jade Veil",
+      "hex": "#918BB5",
+      "hsl_hue": 248.6,
+      "lab_L": 59.7,
+      "lab_C": 23.9,
+      "reasons": [
+        "token 'jade' expects teal (150-180+-15 deg), got HSL hue 248.6 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Heather Rose",
+      "hex": "#84BCB5",
+      "hsl_hue": 172.5,
+      "lab_L": 72.4,
+      "lab_C": 19.8,
+      "reasons": [
+        "token 'heather' expects violet (265-295+-15 deg), got HSL hue 172.5 deg",
+        "token 'rose' expects pink (325-352+-15 deg), got HSL hue 172.5 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Fjord Blue",
+      "hex": "#E3A0B7",
+      "hsl_hue": 339.4,
+      "lab_L": 72.8,
+      "lab_C": 28.2,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 339.4 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Orchid Smoke",
+      "hex": "#9BCCF9",
+      "hsl_hue": 208.7,
+      "lab_L": 80.2,
+      "lab_C": 27.7,
+      "reasons": [
+        "token 'orchid' expects magenta (295-325+-15 deg), got HSL hue 208.7 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Soft Mulberry",
+      "hex": "#A8CAC8",
+      "hsl_hue": 176.5,
+      "lab_L": 78.9,
+      "lab_C": 12.0,
+      "reasons": [
+        "token 'mulberry' expects magenta (295-325+-15 deg), got HSL hue 176.5 deg"
+      ]
+    },
+    {
+      "season": "True Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Rose Taupe",
+      "hex": "#94818C",
+      "hsl_hue": 325.3,
+      "lab_L": 56.0,
+      "lab_C": 9.8,
+      "reasons": [
+        "brown token 'taupe' requires HSL hue 8-50, L*<=75, C*<=60; got hue=325.3, L*=56.0, C*=9.8"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Slate Periwinkle",
+      "hex": "#4A7CB7",
+      "hsl_hue": 212.5,
+      "lab_L": 51.0,
+      "lab_C": 36.2,
+      "reasons": [
+        "achromatic token 'slate' requires C* <= 30, got C*=36.2",
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 212.5 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Iris Blue-Violet",
+      "hex": "#5866B5",
+      "hsl_hue": 231.0,
+      "lab_L": 45.5,
+      "lab_C": 46.9,
+      "reasons": [
+        "token 'violet' expects violet (265-295+-15 deg), got HSL hue 231.0 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Iris Slate",
+      "hex": "#0F7FC5",
+      "hsl_hue": 203.1,
+      "lab_L": 51.0,
+      "lab_C": 44.3,
+      "reasons": [
+        "token 'iris' expects indigo (245-265+-15 deg), got HSL hue 203.1 deg",
+        "achromatic token 'slate' requires C* <= 30, got C*=44.3"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Twilight Denim",
+      "hex": "#5A77B8",
+      "hsl_hue": 221.5,
+      "lab_L": 50.5,
+      "lab_C": 38.4,
+      "reasons": [
+        "token 'twilight' expects indigo (245-265+-15 deg), got HSL hue 221.5 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Blue Spruce",
+      "hex": "#00858B",
+      "hsl_hue": 182.6,
+      "lab_L": 50.3,
+      "lab_C": 30.1,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 182.6 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Sapphire Mist",
+      "hex": "#C34495",
+      "hsl_hue": 321.7,
+      "lab_L": 49.4,
+      "lab_C": 61.2,
+      "reasons": [
+        "token 'sapphire' expects blue (218-245+-15 deg), got HSL hue 321.7 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Cool Amethyst",
+      "hex": "#496ED0",
+      "hsl_hue": 223.6,
+      "lab_L": 48.4,
+      "lab_C": 57.6,
+      "reasons": [
+        "token 'amethyst' expects violet (265-295+-15 deg), got HSL hue 223.6 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Deep Seafoam",
+      "hex": "#0D759F",
+      "hsl_hue": 197.3,
+      "lab_L": 46.1,
+      "lab_C": 32.2,
+      "reasons": [
+        "token 'seafoam' expects teal (150-180+-15 deg), got HSL hue 197.3 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Plum Carnation",
+      "hex": "#488190",
+      "hsl_hue": 192.5,
+      "lab_L": 50.8,
+      "lab_C": 20.0,
+      "reasons": [
+        "token 'plum' expects magenta (295-325+-15 deg), got HSL hue 192.5 deg",
+        "token 'carnation' expects pink (325-352+-15 deg), got HSL hue 192.5 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Glacier Teal",
+      "hex": "#7678C1",
+      "hsl_hue": 238.4,
+      "lab_L": 53.1,
+      "lab_C": 42.2,
+      "reasons": [
+        "token 'teal' expects teal (150-180+-15 deg), got HSL hue 238.4 deg"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Lilac Taupe",
+      "hex": "#998C9F",
+      "hsl_hue": 281.1,
+      "lab_L": 59.9,
+      "lab_C": 11.9,
+      "reasons": [
+        "brown token 'taupe' requires HSL hue 8-50, L*<=75, C*<=60; got hue=281.1, L*=59.9, C*=11.9"
+      ]
+    },
+    {
+      "season": "Cool Summer",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Olive Brown",
+      "hex": "#736239",
+      "hsl_hue": 42.4,
+      "lab_L": 42.3,
+      "lab_C": 25.8,
+      "reasons": [
+        "token 'olive' expects lime (64-95+-15 deg), got HSL hue 42.4 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Sheer Orchid",
+      "hex": "#E2D6F0",
+      "hsl_hue": 267.7,
+      "lab_L": 87.3,
+      "lab_C": 14.3,
+      "reasons": [
+        "token 'orchid' expects magenta (295-325+-15 deg), got HSL hue 267.7 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Ice Periwinkle",
+      "hex": "#E2EAFF",
+      "hsl_hue": 223.4,
+      "lab_L": 92.7,
+      "lab_C": 11.1,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 223.4 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Porcelain Pink",
+      "hex": "#ECDFEC",
+      "hsl_hue": 300.0,
+      "lab_L": 90.2,
+      "lab_C": 8.2,
+      "reasons": [
+        "token 'pink' expects pink (325-352+-15 deg), got HSL hue 300.0 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Crystal Seafoam",
+      "hex": "#D4E1E8",
+      "hsl_hue": 201.0,
+      "lab_L": 88.8,
+      "lab_C": 5.7,
+      "reasons": [
+        "token 'seafoam' expects teal (150-180+-15 deg), got HSL hue 201.0 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Sweet Lavender",
+      "hex": "#D6E9E4",
+      "hsl_hue": 164.2,
+      "lab_L": 90.9,
+      "lab_C": 7.2,
+      "reasons": [
+        "token 'lavender' expects violet (265-295+-15 deg), got HSL hue 164.2 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Morning Sky",
+      "hex": "#C7D7CE",
+      "hsl_hue": 146.2,
+      "lab_L": 84.6,
+      "lab_C": 7.5,
+      "reasons": [
+        "token 'sky' expects azure (200-218+-15 deg), got HSL hue 146.2 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Misty Ice Mint",
+      "hex": "#F7E4FF",
+      "hsl_hue": 282.2,
+      "lab_L": 92.8,
+      "lab_C": 15.5,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 282.2 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Ballet Peony",
+      "hex": "#CDD0E0",
+      "hsl_hue": 230.5,
+      "lab_L": 83.7,
+      "lab_C": 8.5,
+      "reasons": [
+        "token 'peony' expects pink (325-352+-15 deg), got HSL hue 230.5 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Powder Periwinkle-Ice",
+      "hex": "#E3C2CD",
+      "hsl_hue": 340.0,
+      "lab_L": 81.5,
+      "lab_C": 13.5,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 340.0 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Silverbrook Blue",
+      "hex": "#C4E2DB",
+      "hsl_hue": 166.0,
+      "lab_L": 87.6,
+      "lab_C": 11.2,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 166.0 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Pastel Berry",
+      "hex": "#CABBBB",
+      "hsl_hue": 0.0,
+      "lab_L": 77.1,
+      "lab_C": 5.6,
+      "reasons": [
+        "token 'berry' expects magenta (295-325+-15 deg), got HSL hue 0.0 deg"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Cool Sand",
+      "hex": "#C3B3BE",
+      "hsl_hue": 318.7,
+      "lab_L": 74.5,
+      "lab_C": 8.4,
+      "reasons": [
+        "brown token 'sand' requires HSL hue 8-50, L*<=75, C*<=60; got hue=318.7, L*=74.5, C*=8.4"
+      ]
+    },
+    {
+      "season": "Light Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Soft Taupe",
+      "hex": "#AFA0AB",
+      "hsl_hue": 316.0,
+      "lab_L": 67.4,
+      "lab_C": 8.3,
+      "reasons": [
+        "brown token 'taupe' requires HSL hue 8-50, L*<=75, C*<=60; got hue=316.0, L*=67.4, C*=8.3"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Heather Taupe",
+      "hex": "#755C66",
+      "hsl_hue": 336.0,
+      "lab_L": 41.8,
+      "lab_C": 12.1,
+      "reasons": [
+        "brown token 'taupe' requires HSL hue 8-50, L*<=75, C*<=60; got hue=336.0, L*=41.8, C*=12.1"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Cocoa Mauve",
+      "hex": "#836471",
+      "hsl_hue": 334.8,
+      "lab_L": 45.8,
+      "lab_C": 14.9,
+      "reasons": [
+        "brown token 'cocoa' requires HSL hue 8-50, L*<=75, C*<=60; got hue=334.8, L*=45.8, C*=14.9"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Pigeon Blue",
+      "hex": "#8C6E76",
+      "hsl_hue": 344.0,
+      "lab_L": 49.5,
+      "lab_C": 13.2,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 344.0 deg"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Dusk Lavender",
+      "hex": "#927183",
+      "hsl_hue": 327.3,
+      "lab_L": 51.3,
+      "lab_C": 16.8,
+      "reasons": [
+        "token 'lavender' expects violet (265-295+-15 deg), got HSL hue 327.3 deg"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Stone",
+      "hex": "#B8B0B6",
+      "hsl_hue": 315.0,
+      "lab_L": 72.6,
+      "lab_C": 4.4,
+      "reasons": [
+        "brown token 'stone' requires HSL hue 8-50, L*<=75, C*<=60; got hue=315.0, L*=72.6, C*=4.4"
+      ]
+    },
+    {
+      "season": "Soft Summer",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Cool Cocoa",
+      "hex": "#786872",
+      "hsl_hue": 322.5,
+      "lab_L": 45.8,
+      "lab_C": 8.8,
+      "reasons": [
+        "brown token 'cocoa' requires HSL hue 8-50, L*<=75, C*<=60; got hue=322.5, L*=45.8, C*=8.8"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Warm Olive-Green",
+      "hex": "#6E7333",
+      "hsl_hue": 64.7,
+      "lab_L": 46.7,
+      "lab_C": 36.2,
+      "reasons": [
+        "token 'green' expects green (95-150+-15 deg), got HSL hue 64.7 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Bronze Olive",
+      "hex": "#787033",
+      "hsl_hue": 53.0,
+      "lab_L": 46.7,
+      "lab_C": 34.9,
+      "reasons": [
+        "brown token 'bronze' requires HSL hue 8-50, L*<=75, C*<=60; got hue=53.0, L*=46.7, C*=34.9"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Mallard Green",
+      "hex": "#68632A",
+      "hsl_hue": 55.2,
+      "lab_L": 41.3,
+      "lab_C": 33.1,
+      "reasons": [
+        "token 'green' expects green (95-150+-15 deg), got HSL hue 55.2 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Spiced Persimmon",
+      "hex": "#006359",
+      "hsl_hue": 173.9,
+      "lab_L": 37.2,
+      "lab_C": 27.4,
+      "reasons": [
+        "token 'persimmon' expects coral (10-25+-15 deg), got HSL hue 173.9 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Mossy Spruce",
+      "hex": "#415F2B",
+      "hsl_hue": 94.6,
+      "lab_L": 36.9,
+      "lab_C": 33.7,
+      "reasons": [
+        "token 'spruce' expects teal (150-180+-15 deg), got HSL hue 94.6 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Forest Juniper",
+      "hex": "#6D693E",
+      "hsl_hue": 54.9,
+      "lab_L": 43.8,
+      "lab_C": 25.3,
+      "reasons": [
+        "token 'forest' expects green (95-150+-15 deg), got HSL hue 54.9 deg",
+        "token 'juniper' expects green (95-150+-15 deg), got HSL hue 54.9 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Burnished Gold",
+      "hex": "#006E72",
+      "hsl_hue": 182.1,
+      "lab_L": 41.8,
+      "lab_C": 26.4,
+      "reasons": [
+        "token 'gold' expects gold (42-64+-15 deg), got HSL hue 182.1 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Peacock Bayou",
+      "hex": "#742B14",
+      "hsl_hue": 14.4,
+      "lab_L": 28.1,
+      "lab_C": 43.3,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 14.4 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Tawny Pumpkin",
+      "hex": "#5F7045",
+      "hsl_hue": 83.7,
+      "lab_L": 44.9,
+      "lab_C": 26.2,
+      "reasons": [
+        "token 'pumpkin' expects orange (25-42+-15 deg), got HSL hue 83.7 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Copper Leaf",
+      "hex": "#575414",
+      "hsl_hue": 57.3,
+      "lab_L": 34.8,
+      "lab_C": 36.5,
+      "reasons": [
+        "token 'copper' expects orange (25-42+-15 deg), got HSL hue 57.3 deg",
+        "token 'leaf' expects green (95-150+-15 deg), got HSL hue 57.3 deg"
+      ]
+    },
+    {
+      "season": "True Autumn",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Espresso Bark",
+      "hex": "#435522",
+      "hsl_hue": 81.2,
+      "lab_L": 33.6,
+      "lab_C": 31.6,
+      "reasons": [
+        "brown token 'espresso' requires HSL hue 8-50, L*<=75, C*<=60; got hue=81.2, L*=33.6, C*=31.6"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Golden Meadow-Sage",
+      "hex": "#A0AE3D",
+      "hsl_hue": 67.4,
+      "lab_L": 68.1,
+      "lab_C": 57.9,
+      "reasons": [
+        "token 'sage' expects green (95-150+-15 deg), got HSL hue 67.4 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Muted Lagoon-Gold",
+      "hex": "#58AD9B",
+      "hsl_hue": 167.3,
+      "lab_L": 65.2,
+      "lab_C": 30.3,
+      "reasons": [
+        "token 'gold' expects gold (42-64+-15 deg), got HSL hue 167.3 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Harvest Teal",
+      "hex": "#9B9C36",
+      "hsl_hue": 60.6,
+      "lab_L": 62.5,
+      "lab_C": 53.0,
+      "reasons": [
+        "token 'teal' expects teal (150-180+-15 deg), got HSL hue 60.6 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Persimmon Clay",
+      "hex": "#A6A652",
+      "hsl_hue": 60.0,
+      "lab_L": 66.5,
+      "lab_C": 44.6,
+      "reasons": [
+        "token 'persimmon' expects coral (10-25+-15 deg), got HSL hue 60.0 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Sunlit Moss",
+      "hex": "#D1984C",
+      "hsl_hue": 34.3,
+      "lab_L": 66.9,
+      "lab_C": 49.4,
+      "reasons": [
+        "token 'moss' expects lime (64-95+-15 deg), got HSL hue 34.3 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Blue Raspberry",
+      "hex": "#AD2466",
+      "hsl_hue": 331.1,
+      "lab_L": 39.8,
+      "lab_C": 58.5,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 331.1 deg"
+      ]
+    },
+    {
+      "season": "Warm Autumn",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Cool Mint",
+      "hex": "#AEE8E3",
+      "hsl_hue": 174.8,
+      "lab_L": 88.1,
+      "lab_C": 19.7,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 174.8 deg"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Clay Rose",
+      "hex": "#B67E71",
+      "hsl_hue": 11.3,
+      "lab_L": 58.1,
+      "lab_C": 25.5,
+      "reasons": [
+        "token 'rose' expects pink (325-352+-15 deg), got HSL hue 11.3 deg"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Canyon Rose",
+      "hex": "#A37B70",
+      "hsl_hue": 12.9,
+      "lab_L": 55.2,
+      "lab_C": 18.4,
+      "reasons": [
+        "token 'rose' expects pink (325-352+-15 deg), got HSL hue 12.9 deg"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Oatmeal Peach",
+      "hex": "#979A7B",
+      "hsl_hue": 65.8,
+      "lab_L": 62.6,
+      "lab_C": 17.3,
+      "reasons": [
+        "brown token 'oatmeal' requires HSL hue 8-50, L*<=75, C*<=60; got hue=65.8, L*=62.6, C*=17.3"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Warm Heather-Sand",
+      "hex": "#A57964",
+      "hsl_hue": 19.4,
+      "lab_L": 54.7,
+      "lab_C": 23.2,
+      "reasons": [
+        "token 'heather' expects violet (265-295+-15 deg), got HSL hue 19.4 deg"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Tawny Rose",
+      "hex": "#BD9081",
+      "hsl_hue": 15.0,
+      "lab_L": 63.6,
+      "lab_C": 20.8,
+      "reasons": [
+        "token 'rose' expects pink (325-352+-15 deg), got HSL hue 15.0 deg"
+      ]
+    },
+    {
+      "season": "Soft Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Chamomile Gold",
+      "hex": "#B98D70",
+      "hsl_hue": 23.8,
+      "lab_L": 62.1,
+      "lab_C": 25.4,
+      "reasons": [
+        "token 'gold' expects gold (42-64+-15 deg), got HSL hue 23.8 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Blackened Pine",
+      "hex": "#293000",
+      "hsl_hue": 68.7,
+      "lab_L": 18.3,
+      "lab_C": 27.9,
+      "reasons": [
+        "token 'pine' expects green (95-150+-15 deg), got HSL hue 68.7 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Forest Shadow",
+      "hex": "#5A0500",
+      "hsl_hue": 3.3,
+      "lab_L": 16.9,
+      "lab_C": 44.4,
+      "reasons": [
+        "token 'forest' expects green (95-150+-15 deg), got HSL hue 3.3 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Bronze Mustard",
+      "hex": "#344302",
+      "hsl_hue": 73.8,
+      "lab_L": 26.0,
+      "lab_C": 37.0,
+      "reasons": [
+        "brown token 'bronze' requires HSL hue 8-50, L*<=75, C*<=60; got hue=73.8, L*=26.0, C*=37.0"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Abyssal Olive",
+      "hex": "#00251A",
+      "hsl_hue": 162.2,
+      "lab_L": 11.9,
+      "lab_C": 17.1,
+      "reasons": [
+        "token 'olive' expects lime (64-95+-15 deg), got HSL hue 162.2 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Dark Peacock-Moss",
+      "hex": "#544100",
+      "hsl_hue": 46.4,
+      "lab_L": 28.6,
+      "lab_C": 37.8,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 46.4 deg",
+        "token 'moss' expects lime (64-95+-15 deg), got HSL hue 46.4 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Glacial Mint",
+      "hex": "#C0F1E7",
+      "hsl_hue": 167.8,
+      "lab_L": 91.6,
+      "lab_C": 17.6,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 167.8 deg"
+      ]
+    },
+    {
+      "season": "Deep Autumn",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Blue Pink",
+      "hex": "#EF8FBC",
+      "hsl_hue": 331.9,
+      "lab_L": 70.6,
+      "lab_C": 42.7,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 331.9 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Glacier Ice Blue",
+      "hex": "#BDE8FF",
+      "hsl_hue": 200.9,
+      "lab_L": 89.7,
+      "lab_C": 18.0,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 200.9 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Sapphire Bolt",
+      "hex": "#009672",
+      "hsl_hue": 165.6,
+      "lab_L": 55.1,
+      "lab_C": 43.8,
+      "reasons": [
+        "token 'sapphire' expects blue (218-245+-15 deg), got HSL hue 165.6 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "True Pine Jewel",
+      "hex": "#72E8FC",
+      "hsl_hue": 188.7,
+      "lab_L": 86.2,
+      "lab_C": 34.2,
+      "reasons": [
+        "token 'pine' expects green (95-150+-15 deg), got HSL hue 188.7 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Glacier Cyan",
+      "hex": "#BD0042",
+      "hsl_hue": 339.0,
+      "lab_L": 39.9,
+      "lab_C": 68.6,
+      "reasons": [
+        "token 'cyan' expects cyan (180-200+-15 deg), got HSL hue 339.0 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Royal Fuchsia",
+      "hex": "#369365",
+      "hsl_hue": 150.3,
+      "lab_L": 54.6,
+      "lab_C": 41.9,
+      "reasons": [
+        "token 'fuchsia' expects magenta (295-325+-15 deg), got HSL hue 150.3 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Ultramarine Crisp",
+      "hex": "#D50947",
+      "hsl_hue": 341.8,
+      "lab_L": 45.4,
+      "lab_C": 75.0,
+      "reasons": [
+        "token 'ultramarine' expects blue (218-245+-15 deg), got HSL hue 341.8 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Cobalt Ice",
+      "hex": "#009955",
+      "hsl_hue": 153.3,
+      "lab_L": 55.5,
+      "lab_C": 56.9,
+      "reasons": [
+        "token 'cobalt' expects blue (218-245+-15 deg), got HSL hue 153.3 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Vivid Peacock-Blue",
+      "hex": "#E60060",
+      "hsl_hue": 335.0,
+      "lab_L": 49.1,
+      "lab_C": 78.3,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 335.0 deg",
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 335.0 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Magenta Star",
+      "hex": "#34A47F",
+      "hsl_hue": 160.2,
+      "lab_L": 60.6,
+      "lab_C": 41.6,
+      "reasons": [
+        "token 'magenta' expects magenta (295-325+-15 deg), got HSL hue 160.2 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Arctic Mint",
+      "hex": "#FC0076",
+      "hsl_hue": 331.9,
+      "lab_L": 54.0,
+      "lab_C": 83.7,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 331.9 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Imperial Cobalt",
+      "hex": "#EA004D",
+      "hsl_hue": 340.3,
+      "lab_L": 49.5,
+      "lab_C": 81.5,
+      "reasons": [
+        "token 'cobalt' expects blue (218-245+-15 deg), got HSL hue 340.3 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Cerise Jewel",
+      "hex": "#4E9B82",
+      "hsl_hue": 160.5,
+      "lab_L": 58.7,
+      "lab_C": 30.6,
+      "reasons": [
+        "token 'cerise' expects pink (325-352+-15 deg), got HSL hue 160.5 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Diamond Sky",
+      "hex": "#B20030",
+      "hsl_hue": 343.8,
+      "lab_L": 37.3,
+      "lab_C": 67.9,
+      "reasons": [
+        "token 'sky' expects azure (200-218+-15 deg), got HSL hue 343.8 deg"
+      ]
+    },
+    {
+      "season": "True Winter",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Raven Charcoal",
+      "hex": "#368C6E",
+      "hsl_hue": 159.1,
+      "lab_L": 52.6,
+      "lab_C": 34.4,
+      "reasons": [
+        "achromatic token 'charcoal' requires C* <= 30, got C*=34.4"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Deep Cerise-Ruby",
+      "hex": "#A11C5E",
+      "hsl_hue": 330.2,
+      "lab_L": 36.4,
+      "lab_C": 56.7,
+      "reasons": [
+        "token 'ruby' expects red (352-10+-15 deg), got HSL hue 330.2 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Cobalt Violet",
+      "hex": "#4D42BB",
+      "hsl_hue": 245.5,
+      "lab_L": 36.1,
+      "lab_C": 73.8,
+      "reasons": [
+        "token 'violet' expects violet (265-295+-15 deg), got HSL hue 245.5 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Arctic Peacock",
+      "hex": "#225882",
+      "hsl_hue": 206.2,
+      "lab_L": 35.8,
+      "lab_C": 28.8,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 206.2 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Cranberry Velvet",
+      "hex": "#3D12AA",
+      "hsl_hue": 257.0,
+      "lab_L": 24.7,
+      "lab_C": 90.2,
+      "reasons": [
+        "token 'cranberry' expects red (352-10+-15 deg), got HSL hue 257.0 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Sapphire Frost",
+      "hex": "#830071",
+      "hsl_hue": 308.2,
+      "lab_L": 29.5,
+      "lab_C": 63.5,
+      "reasons": [
+        "token 'sapphire' expects blue (218-245+-15 deg), got HSL hue 308.2 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Plum Damask",
+      "hex": "#4F33CB",
+      "hsl_hue": 251.1,
+      "lab_L": 34.7,
+      "lab_C": 91.0,
+      "reasons": [
+        "token 'plum' expects magenta (295-325+-15 deg), got HSL hue 251.1 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Midnight Cornflower",
+      "hex": "#633BB4",
+      "hsl_hue": 259.8,
+      "lab_L": 36.1,
+      "lab_C": 73.6,
+      "reasons": [
+        "token 'cornflower' expects azure (200-218+-15 deg), got HSL hue 259.8 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Deep Peacock-Ice",
+      "hex": "#00437A",
+      "hsl_hue": 207.0,
+      "lab_L": 27.9,
+      "lab_C": 36.7,
+      "reasons": [
+        "token 'peacock' expects teal (150-180+-15 deg), got HSL hue 207.0 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Nordic Sapphire",
+      "hex": "#EEC9F7",
+      "hsl_hue": 288.3,
+      "lab_L": 85.3,
+      "lab_C": 27.5,
+      "reasons": [
+        "token 'sapphire' expects blue (218-245+-15 deg), got HSL hue 288.3 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Mulberry Jewel",
+      "hex": "#1328BA",
+      "hsl_hue": 232.5,
+      "lab_L": 27.3,
+      "lab_C": 90.5,
+      "reasons": [
+        "token 'mulberry' expects magenta (295-325+-15 deg), got HSL hue 232.5 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Polar Periwinkle",
+      "hex": "#930086",
+      "hsl_hue": 305.3,
+      "lab_L": 33.8,
+      "lab_C": 71.6,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 305.3 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Indigo Navy",
+      "hex": "#20294E",
+      "hsl_hue": 228.3,
+      "lab_L": 17.7,
+      "lab_C": 25.6,
+      "reasons": [
+        "token 'indigo' expects indigo (245-265+-15 deg), got HSL hue 228.3 deg"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Glacier White",
+      "hex": "#67008F",
+      "hsl_hue": 283.2,
+      "lab_L": 26.4,
+      "lab_C": 77.5,
+      "reasons": [
+        "achromatic token 'white' requires C* <= 30, got C*=77.5"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Onyx Slate",
+      "hex": "#4B2188",
+      "hsl_hue": 264.5,
+      "lab_L": 24.8,
+      "lab_C": 65.3,
+      "reasons": [
+        "achromatic token 'slate' requires C* <= 30, got C*=65.3"
+      ]
+    },
+    {
+      "season": "Cool Winter",
+      "group": "avoid_colors",
+      "is_new": false,
+      "name": "Mustard Olive",
+      "hex": "#8D7A34",
+      "hsl_hue": 47.2,
+      "lab_L": 51.6,
+      "lab_C": 40.1,
+      "reasons": [
+        "token 'olive' expects lime (64-95+-15 deg), got HSL hue 47.2 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Electric Cyan-Blue",
+      "hex": "#14A8FF",
+      "hsl_hue": 202.2,
+      "lab_L": 66.0,
+      "lab_C": 53.0,
+      "reasons": [
+        "token 'blue' expects blue (218-245+-15 deg), got HSL hue 202.2 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Neon Iris",
+      "hex": "#DB66FF",
+      "hsl_hue": 285.9,
+      "lab_L": 63.2,
+      "lab_C": 88.3,
+      "reasons": [
+        "token 'iris' expects indigo (245-265+-15 deg), got HSL hue 285.9 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Cherry Pop",
+      "hex": "#FF4F94",
+      "hsl_hue": 336.5,
+      "lab_L": 60.8,
+      "lab_C": 71.0,
+      "reasons": [
+        "token 'cherry' expects red (352-10+-15 deg), got HSL hue 336.5 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Electric Periwinkle",
+      "hex": "#00E2E5",
+      "hsl_hue": 180.8,
+      "lab_L": 81.9,
+      "lab_C": 45.3,
+      "reasons": [
+        "token 'periwinkle' expects indigo (245-265+-15 deg), got HSL hue 180.8 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "extended_core_colors",
+      "is_new": true,
+      "name": "Crystal Mint",
+      "hex": "#FF73F2",
+      "hsl_hue": 305.6,
+      "lab_L": 69.4,
+      "lab_C": 79.1,
+      "reasons": [
+        "token 'mint' expects green (95-150+-15 deg), got HSL hue 305.6 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Shocking Cerise",
+      "hex": "#31C5FF",
+      "hsl_hue": 196.9,
+      "lab_L": 74.7,
+      "lab_C": 43.3,
+      "reasons": [
+        "token 'cerise' expects pink (325-352+-15 deg), got HSL hue 196.9 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Cobalt Neon",
+      "hex": "#EE5AE9",
+      "hsl_hue": 302.0,
+      "lab_L": 62.8,
+      "lab_C": 86.0,
+      "reasons": [
+        "token 'cobalt' expects blue (218-245+-15 deg), got HSL hue 302.0 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Emerald Laser",
+      "hex": "#97FFF1",
+      "hsl_hue": 171.9,
+      "lab_L": 93.6,
+      "lab_C": 33.6,
+      "reasons": [
+        "token 'emerald' expects green (95-150+-15 deg), got HSL hue 171.9 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Turquoise Bolt",
+      "hex": "#91FFD5",
+      "hsl_hue": 157.1,
+      "lab_L": 92.7,
+      "lab_C": 42.3,
+      "reasons": [
+        "token 'turquoise' expects cyan (180-200+-15 deg), got HSL hue 157.1 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Orchid Spark",
+      "hex": "#C063FF",
+      "hsl_hue": 275.8,
+      "lab_L": 59.3,
+      "lab_C": 89.0,
+      "reasons": [
+        "token 'orchid' expects magenta (295-325+-15 deg), got HSL hue 275.8 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Glacier Lemon",
+      "hex": "#FF317B",
+      "hsl_hue": 338.4,
+      "lab_L": 57.0,
+      "lab_C": 78.4,
+      "reasons": [
+        "token 'lemon' expects gold (42-64+-15 deg), got HSL hue 338.4 deg"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Diamond White",
+      "hex": "#F74DA8",
+      "hsl_hue": 327.9,
+      "lab_L": 59.8,
+      "lab_C": 72.7,
+      "reasons": [
+        "achromatic token 'white' requires C* <= 30, got C*=72.7"
+      ]
+    },
+    {
+      "season": "Bright Winter",
+      "group": "power_neutrals",
+      "is_new": true,
+      "name": "Carbon Navy",
+      "hex": "#63E5FF",
+      "hsl_hue": 190.0,
+      "lab_L": 84.9,
+      "lab_C": 36.6,
+      "reasons": [
+        "token 'navy' expects blue (218-245+-15 deg), got HSL hue 190.0 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Black Cherry-Wine",
+      "hex": "#450A24",
+      "hsl_hue": 333.6,
+      "lab_L": 13.3,
+      "lab_C": 29.7,
+      "reasons": [
+        "token 'cherry' expects red (352-10+-15 deg), got HSL hue 333.6 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Abyssal Emerald",
+      "hex": "#052E24",
+      "hsl_hue": 165.4,
+      "lab_L": 16.1,
+      "lab_C": 17.1,
+      "reasons": [
+        "token 'emerald' expects green (95-150+-15 deg), got HSL hue 165.4 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Inky Cranberry",
+      "hex": "#581833",
+      "hsl_hue": 334.7,
+      "lab_L": 19.9,
+      "lab_C": 31.9,
+      "reasons": [
+        "token 'cranberry' expects red (352-10+-15 deg), got HSL hue 334.7 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "core_colors",
+      "is_new": false,
+      "name": "Obsidian Pine",
+      "hex": "#123430",
+      "hsl_hue": 172.9,
+      "lab_L": 19.2,
+      "lab_C": 13.6,
+      "reasons": [
+        "token 'pine' expects green (95-150+-15 deg), got HSL hue 172.9 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "accent_colors",
+      "is_new": true,
+      "name": "Mulberry Night",
+      "hex": "#162C23",
+      "hsl_hue": 155.5,
+      "lab_L": 16.0,
+      "lab_C": 11.8,
+      "reasons": [
+        "token 'mulberry' expects magenta (295-325+-15 deg), got HSL hue 155.5 deg"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Dark Cool Cocoa",
+      "hex": "#493644",
+      "hsl_hue": 315.8,
+      "lab_L": 25.2,
+      "lab_C": 12.5,
+      "reasons": [
+        "brown token 'cocoa' requires HSL hue 8-50, L*<=75, C*<=60; got hue=315.8, L*=25.2, C*=12.5"
+      ]
+    },
+    {
+      "season": "Deep Winter",
+      "group": "power_neutrals",
+      "is_new": false,
+      "name": "Steel Taupe",
+      "hex": "#827986",
+      "hsl_hue": 281.5,
+      "lab_L": 52.0,
+      "lab_C": 8.4,
+      "reasons": [
+        "brown token 'taupe' requires HSL hue 8-50, L*<=75, C*<=60; got hue=281.5, L*=52.0, C*=8.4"
+      ]
+    }
+  ]
+}

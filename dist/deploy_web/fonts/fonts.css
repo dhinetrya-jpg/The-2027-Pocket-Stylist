@@ -1,0 +1,22 @@
+/* Self-hosted SIL OFL WOFF2 font declarations — zero third-party network requests */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local('DM Sans'), url('./DMSans-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: local('Playfair Display'), url('./PlayfairDisplay-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: local('Playfair Display Italic'), url('./PlayfairDisplay-Italic-Variable.woff2') format('woff2');
+}

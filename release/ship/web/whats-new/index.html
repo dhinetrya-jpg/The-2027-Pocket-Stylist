@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What’s New in v2 · Capsule Glow Studio</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { --bg:#FAF7F2; --ink:#1E1E1E; --espresso:#4A423B; --gold:#C8A97E; --sand:#EAE2D6; --white:#FFFFFF; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:15px; line-height:1.55; padding-bottom:48px; }
+header { background:var(--white); border-bottom:1px solid var(--sand); padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:860px; margin:0 auto; padding:24px 16px; }
+h1 { font-family:'Playfair Display',Georgia,serif; font-size:clamp(26px,4.5vw,38px); margin:6px 0 12px; }
+h2 { font-family:'Playfair Display',Georgia,serif; font-size:21px; margin:0 0 6px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+.card { background:var(--white); border:1px solid var(--gold); border-radius:12px; padding:16px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:10px 18px; border-radius:999px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:600; font-size:14px; border:1.5px solid var(--gold); }
+footer { max-width:860px; margin:24px auto 0; padding:14px 16px; border-top:1px solid var(--sand); text-align:center; font-size:12.5px; color:var(--espresso); }
+footer nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:6px; }
+footer a { color:var(--ink); font-weight:600; display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:10px 14px; }
+@media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <strong style="font-family:'Playfair Display',Georgia,serif;font-size:18px;">Capsule Glow Studio · v2 Feature Upgrade</strong>
+  <a class="btn" href="../app/">Open App Hub &rarr;</a>
+</header>
+<main class="wrap">
+  <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.14em;color:var(--espresso);font-weight:700;margin:0;">Included Free With Your Kit · 100% On-Device</p>
+  <h1>What Is New in v2</h1>
+  <p style="color:var(--espresso);">Every original v1 tool, card, lookbook, prompt, and tracker remains right where you expect it—and v2 adds interactive decision and shopping tools that run privately in your browser without uploading a single photo.</p>
+  <div class="grid">
+    <div class="card"><h2>1. Deep 40-Colour Palettes &amp; 32 Pocket Cards</h2><p>Every season expands from 22 to 40 harmonised swatches (12 Core, 8 Extended Core, 8 Accents, 8 Power Neutrals, 4 Style with Caution), with both 16 Quick Cards and 16 Full 40-Shade Phone Cards.</p></div>
+    <div class="card"><h2>2. Settle-It Mode (Split-Face Drape Tie-Breaker)</h2><p>Compare any two seasons split vertically down the middle of your photo across three drape sets and three neutral visual questions to see whether your result is Clear, Leaning, or a Close call.</p></div>
+    <div class="card"><h2>3. Linear-RGB Lighting Fix &amp; Stability Check</h2><p>Tap a neutral white/grey shirt or paper patch to reduce warm room-bulb cast in linear RGB with Before/After &amp; Undo, and check skin-patch stability across up to 3 lighting setups.</p></div>
+    <div class="card"><h2>4. Four-Point Hex Sampler &amp; 1-Tap Prompt Builder</h2><p>Sample cheek, hair, iris, and lip hex codes with a magnifier loupe and arrow-key nudge buttons, then copy a ready-to-paste Prompt #1 with zero face upload.</p></div>
+    <div class="card"><h2>5. Instant Garment Colour Match</h2><p>Tap any online store screenshot or clothing photo to check CIEDE2000 harmony against all 40 shades in your season (In your palette, Close, Outside, or Style with caution) and see top matching seasons.</p></div>
+    <div class="card"><h2>6. Multi-Photo Closet Audit &amp; Gap Finder</h2><p>Drop 10–30 clothing photos into a local Web Worker to score your rail, export a photo-free Closet Score Card PNG, and list core palette shades missing from your closet.</p></div>
+    <div class="card"><h2>7. Hair, Makeup, Gems &amp; 2-Page Lookbooks</h2><p>All 16 lookbooks now include a second A4 page with extended swatches, 8 hair tones + salon notes, makeup shade families, gemstones, eyewear frames, and 4 outfit boards.</p></div>
+    <div class="card"><h2>8. My Palette Personal PDF &amp; Installable /app/ Hub</h2><p>Save up to 20 shortlist results on your device, export/import backup JSON, print a 2-page Personal Palette PDF, and install <code>/app/</code> for offline shopping access.</p></div>
+  </div>
+</main>
+<footer>
+  <p>Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.</p>
+  <nav aria-label="Footer navigation"><a href="../free-taster/">Free Taster</a><a href="../help/">Help</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../licence/">Licence</a></nav>
+</footer>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+}
+</script>
+</body>
+</html>

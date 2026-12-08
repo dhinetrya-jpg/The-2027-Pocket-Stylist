@@ -1,0 +1,49 @@
+{
+  "brand_name": "Capsule Glow Studio",
+  "edition_label": "2027 edition",
+  "product_name": "Personal Color & Capsule Styling Kit",
+  "web_base_url": "https://glowup-studio-2027.dhinetrya.workers.dev",
+  "app_url": "https://glowup-studio-2027.dhinetrya.workers.dev/",
+  "help_url": "https://glowup-studio-2027.dhinetrya.workers.dev/help/",
+  "free_taster_url": "https://glowup-studio-2027.dhinetrya.workers.dev/free-taster/",
+  "sales_page_url": "https://glowup-studio-2027.dhinetrya.workers.dev/sales/",
+  "checkout_provider": "gumroad",
+  "checkout_url_global": "",
+  "checkout_url_gift": "",
+  "checkout_allowed_hosts": [
+    "gumroad.com",
+    "*.gumroad.com"
+  ],
+  "sales_page_mode": "landing",
+  "google_drive_bundle_url": "https://drive.google.com/drive/folders/1P4RG4SZ_0eh9qgqTKuR5tL6oohq1PGVB?usp=sharing",
+  "notion_prompt_vault_url": "https://jeweled-office-550.notion.site/AI-Personal-Stylist-Prompt-Vault-42c10187850780ad9c69d034ed39ba94",
+  "google_sheet_copy_url": "https://docs.google.com/spreadsheets/d/15DGBlThTOFcGycoeucHzZcqxl1ALqRHPmHT4aFXgTek/copy",
+  "support_email": "dhinetrya@gmail.com",
+  "refund_days": 7,
+  "support_sla_text": "We reply within 1 business day",
+  "utm_default": "utm_source=kit&utm_medium=organic&utm_campaign=dec2026_launch",
+  "prices": {
+    "USD": 19,
+    "EUR_display": "€18",
+    "GBP_display": "£15",
+    "CHF_display": "CHF 17",
+    "CAD_display": "CA$25",
+    "AUD_display": "A$29",
+    "bump_USD": 9,
+    "tier2_review_USD": 49
+  },
+  "expected_markers": {
+    "/": "Interactive Styling Hub",
+    "/app/": "Personal Color & Capsule Styling Kit",
+    "/draping-studio/": "Find the colors that work for you",
+    "/gift-studio/": "Create a Custom Gift Voucher in 30 Seconds",
+    "/free-taster/": "Find Your Starting Season Family",
+    "/whats-new/": "What Is New in v2",
+    "/help/": "Quick Troubleshooting & Guide",
+    "/sales/": "Find colours that work for you",
+    "/privacy/": "Privacy Notice",
+    "/terms/": "Terms of Supply & Refund Policy",
+    "/licence/": "Personal-Use Licence",
+    "/proof/": "Consented Real-Person Shortlist Gallery"
+  }
+}
