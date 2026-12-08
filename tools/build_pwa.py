@@ -112,6 +112,7 @@ def build_pwa(root: Path = ROOT) -> dict:
         web_dir / "js" / "color_science.js",
         web_dir / "js" / "studio_v2_tools.js",
         web_dir / "js" / "closet_worker.js",
+        web_dir / "js" / "shared_store.js",
     ]:
         if p.exists():
             h.update(p.read_bytes())
@@ -142,6 +143,7 @@ def build_pwa(root: Path = ROOT) -> dict:
         "./js/color_science.js",
         "./js/studio_v2_tools.js",
         "./js/closet_worker.js",
+        "./js/shared_store.js",
     ]
     precache_bytes = sum((web_dir / rel.lstrip("./")).stat().st_size for rel in precache_list if (web_dir / rel.lstrip("./")).is_file())
     assert precache_bytes <= 12 * 1024 * 1024, f"PWA core shell exceeds 12 MB budget: {precache_bytes}"

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "file_count": 72,
-  "total_bytes": 11105426,
+  "file_count": 73,
+  "total_bytes": 11133753,
   "files": [
     {
       "path": "app/icons/icon-192.png",
@@ -324,6 +324,11 @@
       "sha256": "19c3eda30cf8fec42c5c8f197228ebd1fd62d37fd3f1218d1658403f0f16fb4c"
     },
     {
+      "path": "js/shared_store.js",
+      "size": 28300,
+      "sha256": "575d7c95c330d40fd5b29a11d7199ddf9fd58b77332723e5494db2bde520dea3"
+    },
+    {
       "path": "js/studio_v2_tools.js",
       "size": 13327,
       "sha256": "69dbb148012d35a61a9890b345df8e4d1724b66cd7df668cfcbbdfd558cd1079"
@@ -350,8 +355,8 @@
     },
     {
       "path": "sw.js",
-      "size": 2536,
-      "sha256": "c0fcbc6ac37bfebce74a0d13334f201e92fa8f23c3ef3d491725096d6e8685c6"
+      "size": 2563,
+      "sha256": "5bdfc178be605eac353dfb37c8792852040e92c5f4133d670ea486a35ee818bf"
     },
     {
       "path": "terms/index.html",

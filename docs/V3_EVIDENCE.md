@@ -1,6 +1,6 @@
 # v3 Audit-Fix Build & Verification Evidence (`docs/V3_EVIDENCE.md`)
 
-- **Generated Automatically From Real Command Execution At:** `2026-12-08T11:44:19Z`
+- **Generated Automatically From Real Command Execution At:** `2026-12-08T17:57:17Z`
 - **Automated Pipeline Run Result:** `ALL COMMANDS & TEST SUITES PASSED`
 - **Live Deployment Status:** `STATIC GATES PASSED - NOT LIVE-TESTED` (Human deployment & live checks in `internal/live_check_checklist.md` and `internal/device_test_checklist.md` are required before claiming live verification.)
 
@@ -28,14 +28,14 @@ Review check complete: 288 swatch(es) pending/flagged, 16 guide(s) pending/flagg
 ## 3. `python package_release.py` (exit code `0`)
 
 ```text
-Assembled release/ship/ -> 129 files, 32,932,144 bytes (31.41 MB)
+Assembled release/ship/ -> 130 files, 32,960,629 bytes (31.43 MB)
 
 === v3 RELEASE QUALITY GATES ===
-[PASS] 1. Release & Ship Hygiene (B9 & Schemas)   | release/ship clean (129 files, web + customer_bundle only)
+[PASS] 1. Release & Ship Hygiene (B9 & Schemas)   | release/ship clean (130 files, web + customer_bundle only)
 [PASS] 2. Palettes (16x40) & 32 Cards (>=24px)    | 16+16 PNGs (min 24px), min CIE76 14.86, WCAG 4.58:1
 [PASS] 2B. Name-Hue, Neutral C*<=20 & F3 (A5)     | 0/640 name mismatches; 32/32 new neutrals C*<=20; 640/640 F3 matches
 [PASS] 3. PDFs (A4/9:16, 2p Lookbooks & Hexes)    | Verified 23 vector PDFs
-[PASS] 4. Privacy, Fonts, Offline & JS Budget     | 0 external assets; /free-taster/ precached; JS 50.4 KB gz
+[PASS] 4. Privacy, Fonts, Offline & JS Budget     | 0 external assets; /free-taster/ precached; JS 57.7 KB gz
 [PASS] 5. Zero 'private' & Zero Draft Leaks (B2/C4) | 0 'DRAFT'/'Internal Status'/'lawyer review' in web, bundle & ship
 [PASS] 5B. Gumroad Checkout & Mode Gate (G0–G4)   | mode=landing, global=Opening soon, gift=Opening soon (0 self-links)
 [PASS] 6. Delivery Parity: PDFs & ZIP (C8/G6)     | A4+9:16 PDFs & ZIP match all 7/7 config links (0 /sales/ dependency)
@@ -88,7 +88,7 @@ test_v1_gift_studio_controls_themes_and_sizes (test_v1_regression.V1RegressionSu
 test_v1_studio_core_structure_and_data (test_v1_regression.V1RegressionSuite.test_v1_studio_core_structure_and_data) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.272s
+Ran 4 tests in 0.767s
 
 OK
 ```
@@ -103,7 +103,7 @@ test_a4_cross_asset_name_hex_parity_json_studio_lookbooks (test_palette_names.Pa
 test_b3_crosswalk_title_deduplication_over_all_16_seasons (test_palette_names.PaletteNamesAndCrossAssetTest.test_b3_crosswalk_title_deduplication_over_all_16_seasons) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 2.920s
+Ran 5 tests in 3.609s
 
 OK
 ```
@@ -136,7 +136,18 @@ ok
 test_v3_g5_g6_gumroad_pack_images_and_standalone_delivery_parity (test_release_suite.GlowUpV2Suite.test_v3_g5_g6_gumroad_pack_images_and_standalone_delivery_parity) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 51.401s
+Ran 14 tests in 35.022s
+
+OK
+```
+
+## 10. `python -m unittest discover -s tests -p test_shared_store.py -v` (exit code `0`)
+
+```text
+test_shared_store_js_unit_tests (test_shared_store.SharedStoreNodeTests.test_shared_store_js_unit_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.354s
 
 OK
 ```

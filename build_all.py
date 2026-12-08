@@ -231,6 +231,9 @@ def main() -> None:
             print("\n[Tests C] Running Master v2/v3 + Playwright Verification Suite (tests/test_release_suite.py)...")
             _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_release_suite.py", "-v"], evidence_log)
 
+            print("\n[Tests D] Running Shared Data Service Unit Tests (tests/test_shared_store.py -> Node)...")
+            _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_shared_store.py", "-v"], evidence_log)
+
         if args.require_review:
             _run_logged([sys.executable, str(ROOT / "tools" / "apply_review.py"), "--require-review"], evidence_log)
 
