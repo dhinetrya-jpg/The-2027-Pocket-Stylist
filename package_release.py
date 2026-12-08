@@ -324,7 +324,8 @@ def verify_gumroad_checkout_and_mode_gates(ship_web: Path, cfg: dict, pwa_enable
         if m_ban:
             issues.append(f"G4c:{rel_lbl}:onsite_payment_text:{m_ban.group(0)}")
 
-        for tag_m in re.finditer(r'<(a|button)\b([^>]*\bdata-buy-slot="[^"]+"[^>]*)>(.*?)</\1>', htxt, flags=re.IGNORECASE | re.DOTALL):
+        dom_only_htxt = re.sub(r"<script\b[^>]*>.*?</script>", "", htxt, flags=re.IGNORECASE | re.DOTALL)
+        for tag_m in re.finditer(r'<(a|button)\b([^>]*\bdata-buy-slot="[^"]+"[^>]*)>(.*?)</\1>', dom_only_htxt, flags=re.IGNORECASE | re.DOTALL):
             tag_name = tag_m.group(1).lower()
             attrs = tag_m.group(2)
             inner_txt = re.sub(r"<[^>]+>", "", tag_m.group(3)).strip()

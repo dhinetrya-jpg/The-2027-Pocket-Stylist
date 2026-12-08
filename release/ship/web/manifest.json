@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "file_count": 72,
-  "total_bytes": 11103907,
+  "total_bytes": 11105426,
   "files": [
     {
       "path": "app/icons/icon-192.png",
@@ -15,8 +15,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 81896,
-      "sha256": "e8fd2ff696ba73520b36d2d3e71d6785d922baa58fdb2b2e68952093d6fd7424"
+      "size": 82053,
+      "sha256": "fb1457df3808f58fd78541ba90834d1828d63e3189fd44c9f1e02efbb9536563"
     },
     {
       "path": "app/manifest.webmanifest",
@@ -265,8 +265,8 @@
     },
     {
       "path": "draping-studio/index.html",
-      "size": 224805,
-      "sha256": "c891f955c51377ba7d4cfebfee8c22696a5bdf1b8e6eeff0005ae0ba24c3a604"
+      "size": 225460,
+      "sha256": "878f053d7950567271a694c26cb528f4d8e6359e8015da71683c29cf533825f8"
     },
     {
       "path": "fonts/DMSans-Variable.woff2",
@@ -300,8 +300,8 @@
     },
     {
       "path": "gift-studio/index.html",
-      "size": 22841,
-      "sha256": "7cf58d2713e8db4ae785e121ebe09945337c04a3c957d656638aa40e07e5865b"
+      "size": 23548,
+      "sha256": "7cdc9deb77eb35e74ffdb7ddaed332cb52ffcf5b183743b00a2a2133169a5f4f"
     },
     {
       "path": "help/index.html",
@@ -351,7 +351,7 @@
     {
       "path": "sw.js",
       "size": 2536,
-      "sha256": "4565addfeb755a9851632bc78c97359f56317d6e97c2218c071fa51b055f4376"
+      "sha256": "c0fcbc6ac37bfebce74a0d13334f201e92fa8f23c3ef3d491725096d6e8685c6"
     },
     {
       "path": "terms/index.html",

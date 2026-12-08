@@ -12,7 +12,7 @@
 :focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
 body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:14px; line-height:1.45; padding-bottom:48px; }
 .topbar { background:var(--white); border-bottom:1px solid var(--sand); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-.brand { font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; }
+.brand { font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; min-width:44px; padding:6px 8px; }
 .wrap { max-width:1020px; margin:0 auto; padding:16px; }
 .hero { text-align:center; margin-bottom:18px; }
 .hero .kicker { font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--espresso); font-weight:600; }
@@ -56,6 +56,8 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','
 .save-modal { background:#FAF7F2; border:1.5px solid #C8A97E; border-radius:14px; max-width:420px; width:100%; padding:16px; text-align:center; }
 .save-modal img { width:100%; max-height:58vh; object-fit:contain; border-radius:8px; margin-bottom:10px; }
 footer.site-foot { max-width:1020px; margin:18px auto 0; padding:12px 16px; font-size:12px; color:var(--espresso); text-align:center; border-top:1px solid var(--sand); }
+footer.site-foot nav { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:6px; }
+footer.site-foot a { color:var(--ink); font-weight:600; padding:10px 14px; min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; }
 @media (max-width:780px) { .layout, .wa-grid { grid-template-columns:1fr; } }
 @page { size:5in 7in; margin:0; }
 @media print {
@@ -69,7 +71,7 @@ footer.site-foot { max-width:1020px; margin:18px auto 0; padding:12px 16px; font
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Gift Voucher Studio · 2027 edition</div>
+  <a class="brand" href="../app/">Gift Voucher Studio · 2027 edition</a>
   <button type="button" class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" disabled aria-disabled="true">Opening soon</button>
 </header>
 <main class="wrap">
@@ -160,6 +162,14 @@ footer.site-foot { max-width:1020px; margin:18px auto 0; padding:12px 16px; font
 </main>
 <footer class="site-foot">
   <p>The giver buys a separate gift copy for each recipient; the voucher makes the greeting. · Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.</p>
+  <nav aria-label="Footer navigation">
+    <a href="../app/">App Hub</a>
+    <a href="../draping-studio/">Draping Studio</a>
+    <a href="../help/">Help</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../licence/">Licence</a>
+  </nav>
 </footer>
 
 <div class="save-modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-label="Save Gift Voucher">

@@ -231,14 +231,14 @@ self.addEventListener('fetch', (event) => {{
 * {{ box-sizing:border-box; }}
 :focus-visible {{ outline:3px solid var(--ink); outline-offset:2px; }}
 @media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }} }}
-body {{ margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:14.5px; line-height:1.5; padding-bottom:48px; }}
+body {{ margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:14.5px; line-height:1.5; padding-bottom:48px; overflow-x:hidden; }}
 header {{ background:var(--white); border-bottom:1px solid var(--sand); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }}
 .brand {{ font-family:'Playfair Display',Georgia,serif; font-size:18px; font-weight:600; }}
 .wrap {{ max-width:1020px; margin:0 auto; padding:18px 14px; }}
 h1 {{ font-family:'Playfair Display',Georgia,serif; font-size:clamp(24px,4.5vw,36px); margin:4px 0 8px; line-height:1.15; }}
 h2 {{ font-family:'Playfair Display',Georgia,serif; font-size:21px; margin:20px 0 10px; border-bottom:1px solid var(--gold); padding-bottom:4px; }}
-.hub-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }}
-.hub-card {{ background:var(--white); border:1px solid var(--gold); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }}
+.hub-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:12px; }}
+.hub-card {{ background:var(--white); border:1px solid var(--gold); border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0; overflow-wrap:anywhere; }}
 .hub-card h3 {{ font-family:'Playfair Display',Georgia,serif; font-size:17px; margin:0 0 4px; }}
 .hub-card p {{ margin:0; font-size:13px; color:var(--espresso); }}
 .btn {{ appearance:none; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); font-family:inherit; font-size:13.5px; font-weight:600; padding:9px 14px; min-height:44px; min-width:44px; border-radius:999px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; text-align:center; }}
@@ -248,8 +248,8 @@ h2 {{ font-family:'Playfair Display',Georgia,serif; font-size:21px; margin:20px 
 .banner a, footer a {{ color:var(--ink); font-weight:600; display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:8px 12px; }}
 .toast {{ position:fixed; bottom:16px; right:16px; background:var(--ink); color:var(--bg); border:2px solid var(--gold); padding:12px 16px; border-radius:12px; display:none; align-items:center; gap:10px; z-index:99; }}
 .toast.show {{ display:flex; }}
-.prompt-card {{ background:var(--white); border:1px solid var(--sand); border-radius:10px; padding:12px; margin-bottom:10px; }}
-.prompt-card pre {{ white-space:pre-wrap; background:var(--bg); padding:8px; border-left:3px solid var(--gold); font-size:12px; margin:8px 0; }}
+.prompt-card {{ background:var(--white); border:1px solid var(--sand); border-radius:10px; padding:12px; margin-bottom:10px; min-width:0; }}
+.prompt-card pre {{ white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; max-width:100%; background:var(--bg); padding:8px; border-left:3px solid var(--gold); font-size:12px; margin:8px 0; }}
 footer {{ max-width:1020px; margin:24px auto 0; padding:12px 14px; font-size:12px; color:var(--espresso); text-align:center; border-top:1px solid var(--sand); }}
 footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:6px; }}
 </style>
@@ -284,7 +284,7 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
   <h2>2. {counts['pocket_cards']} Quick &amp; Full Pocket Cards + {counts['lookbooks']} {counts['lookbook_pages']}-Page Lookbooks + Guides</h2>
   <div style="margin-bottom:10px;">
     <label style="font-weight:600;">Select season to view cards, lookbook &amp; hair/makeup/gem guides:
-      <select id="hubSeasonSelect" style="min-height:44px;padding:8px 12px;font-size:14px;border-radius:8px;border:1px solid var(--ink);background:var(--white);"></select>
+      <select id="hubSeasonSelect" style="min-height:44px;max-width:100%;padding:8px 12px;font-size:14px;border-radius:8px;border:1px solid var(--ink);background:var(--white);"></select>
     </label>
   </div>
   <div id="hubSeasonMount" class="hub-card"></div>

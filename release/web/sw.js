@@ -1,7 +1,7 @@
 /* F10 Versioned Offline Service Worker — Same-Origin Only, <= 12 MB Core Shell */
 'use strict';
 
-const CACHE_VERSION = "glowup-v3-538f8d20b7";
+const CACHE_VERSION = "glowup-v3-c720b07820";
 const LAZY_CACHE = CACHE_VERSION + '-assets';
 const PRECACHE_URLS = [
   "./",

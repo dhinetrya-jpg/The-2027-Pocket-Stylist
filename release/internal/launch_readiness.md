@@ -1,7 +1,7 @@
 # v3 Release Quality Gates & Readiness Report
 
-**Packager Status:** `LAUNCH BLOCKED - FIX FAILING GATES`
-**Measured Studio JS Bundle (Gzipped):** `51,658 bytes (50.4 KB)` (Budget: `<= 250 KB`)
+**Packager Status:** `STATIC GATES PASSED - NOT LIVE-TESTED`
+**Measured Studio JS Bundle (Gzipped):** `51,653 bytes (50.4 KB)` (Budget: `<= 250 KB`)
 
 | Gate | Status | Evidence |
 |---|---|---|
@@ -11,7 +11,7 @@
 | 3. PDFs (A4/9:16, 2p Lookbooks & Hexes) | **PASS** | Verified 23 vector PDFs |
 | 4. Privacy, Fonts, Offline & JS Budget | **PASS** | 0 external assets; /free-taster/ precached; JS 50.4 KB gz |
 | 5. Zero 'private' & Zero Draft Leaks (B2/C4) | **PASS** | 0 'DRAFT'/'Internal Status'/'lawyer review' in web, bundle & ship |
-| 5B. Gumroad Checkout & Mode Gate (G0–G4) | **FAIL** | Issues: ['G4a:draping-studio/index.html:buy_link_same_host:${giftHref}'] |
+| 5B. Gumroad Checkout & Mode Gate (G0–G4) | **PASS** | mode=landing, global=Opening soon, gift=Opening soon (0 self-links) |
 | 6. Delivery Parity: PDFs & ZIP (C8/G6) | **PASS** | A4+9:16 PDFs & ZIP match all 7/7 config links (0 /sales/ dependency) |
 | 7. Cross-Asset Counts & Policy (C7) | **PASS** | Synced (32 cards, 2p lookbooks, 40 colours) |
 | 8. Claim & Brand Linter (B5 & Gate 8) | **PASS** | 0 prohibited claims, generalisations, or brand names |

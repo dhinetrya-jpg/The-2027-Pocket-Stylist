@@ -829,6 +829,13 @@ function render() {
       </div>`;
     tabContent.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => { state.undertoneIdx = +b.dataset.u; render(); }));
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      });
+    }
   } else if (state.tab === 'inclusive') {
     const t = INCLUSIVE_TESTS[state.inclusiveIdx];
     const pills = INCLUSIVE_TESTS.map((x, i) => `<button type="button" class="pill ${i===state.inclusiveIdx?'active':''}" data-inc="${i}">${x.label}</button>`).join('');
@@ -844,6 +851,13 @@ function render() {
       </div>`;
     tabContent.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { state.inclusiveIdx = +b.dataset.inc; render(); }));
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      });
+    }
   } else if (state.tab === 'seasons') {
     const s = SEASONS[state.seasonIdx];
     const cw = crosswalkDistinct(s.season_name, s.crosswalk_12);
@@ -851,10 +865,6 @@ function render() {
     exportLabel.textContent = s.season_name;
     const pills = SEASONS.map((x, i) => `<button type="button" class="pill ${i===state.seasonIdx?'active':''}" data-s="${i}">${x.season_name}</button>`).join('');
     const cueBullets = s.inclusive_skin_note.split(/\.\s+/).filter(Boolean).map(line => `<li>${line.endsWith('.') ? line : line + '.'}</li>`).join('');
-    const qsPassthrough = (window.location.search && window.location.search.length > 1) ? window.location.search.slice(1) : '';
-    const giftHref = GIFT_CHECKOUT_VALID
-      ? (qsPassthrough ? (GIFT_CHECKOUT_URL + (GIFT_CHECKOUT_URL.includes('?') ? '&' : '?') + qsPassthrough) : GIFT_CHECKOUT_URL)
-      : '';
     const deepHTML = FEATURES.deep_palette && s.extended_core_colors ? `
       <h3 style="font-size:15px;margin:12px 0 4px;">Extended Core Shades (8)</h3>
       ${swatchGridHTML(s.extended_core_colors)}
@@ -886,7 +896,7 @@ function render() {
             <span style="color:var(--espresso);">Confirm in daylight; your preference counts too.</span>
             <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">
               <a class="btn btn-secondary btn-sm" href="${DRIVE_URL}" target="_blank" rel="noopener">Open Pocket Cards &amp; Lookbooks (Drive) &rarr;</a>
-              ${GIFT_CHECKOUT_VALID ? `<a class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" href="${giftHref}" target="_blank" rel="noopener">Send a Gift Copy &rarr;</a>` : `<button type="button" class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" disabled aria-disabled="true">Opening soon</button>`}
+              <button type="button" class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" disabled aria-disabled="true">Opening soon</button>
             </div>
           </div>
           <div style="font-size:13px;color:var(--espresso);margin-bottom:8px;"><strong>What to compare (All Skin Depths):</strong><ul style="margin:4px 0 0;padding-left:18px;">${cueBullets}</ul></div>
@@ -919,6 +929,13 @@ function render() {
       });
     }
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      });
+    }
   } else if (state.tab === 'tiebreakers') {
     const pair = TIE_BREAKERS[state.tieIdx];
     const sA = SEASONS.find(s => s.season_name === pair[0]);

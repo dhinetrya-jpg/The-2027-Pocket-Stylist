@@ -502,6 +502,7 @@ Find colours that work for you in natural daylight, save your {counts['pocket_ca
 
 > Moved out of `storefront-copy.md` because Wave 1 launch scope targets US, UK, Canada, Australia, Italy, Switzerland, and Georgia at US$19. Retain here only if an INR rupee-first gateway is launched separately later.
 """
+    (root / "internal_qa").mkdir(parents=True, exist_ok=True)
     (root / "internal_qa" / "india_not_in_scope.md").write_text(india_md, encoding="utf-8")
 
 

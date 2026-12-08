@@ -111,6 +111,11 @@ def build_studios(root: Path = ROOT) -> None:
     gift_valid = is_valid_checkout_url(raw_gift_url, cfg)
     global_valid = is_valid_checkout_url(raw_global_url, cfg)
     gift_checkout = html_lib.escape(raw_gift_url)
+    studio_gift_cta_tpl = (
+        f'<a class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" href="{gift_checkout}" target="_blank" rel="noopener">Send a Gift Copy &rarr;</a>'
+        if gift_valid
+        else '<button type="button" class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" disabled aria-disabled="true">Opening soon</button>'
+    )
     global_checkout = html_lib.escape(raw_global_url)
     refund_sentence = html_lib.escape(pol["REFUND_SENTENCE"])
     licence_line = html_lib.escape(pol["LICENCE_LINE"])
@@ -1103,6 +1108,13 @@ function render() {{
       </div>`;
     tabContent.querySelectorAll('[data-u]').forEach(b => b.addEventListener('click', () => {{ state.undertoneIdx = +b.dataset.u; render(); }}));
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {{
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {{
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      }});
+    }}
   }} else if (state.tab === 'inclusive') {{
     const t = INCLUSIVE_TESTS[state.inclusiveIdx];
     const pills = INCLUSIVE_TESTS.map((x, i) => `<button type="button" class="pill ${{i===state.inclusiveIdx?'active':''}}" data-inc="${{i}}">${{x.label}}</button>`).join('');
@@ -1118,6 +1130,13 @@ function render() {{
       </div>`;
     tabContent.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {{ state.inclusiveIdx = +b.dataset.inc; render(); }}));
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {{
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {{
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      }});
+    }}
   }} else if (state.tab === 'seasons') {{
     const s = SEASONS[state.seasonIdx];
     const cw = crosswalkDistinct(s.season_name, s.crosswalk_12);
@@ -1125,10 +1144,6 @@ function render() {{
     exportLabel.textContent = s.season_name;
     const pills = SEASONS.map((x, i) => `<button type="button" class="pill ${{i===state.seasonIdx?'active':''}}" data-s="${{i}}">${{x.season_name}}</button>`).join('');
     const cueBullets = s.inclusive_skin_note.split(/\\.\\s+/).filter(Boolean).map(line => `<li>${{line.endsWith('.') ? line : line + '.'}}</li>`).join('');
-    const qsPassthrough = (window.location.search && window.location.search.length > 1) ? window.location.search.slice(1) : '';
-    const giftHref = GIFT_CHECKOUT_VALID
-      ? (qsPassthrough ? (GIFT_CHECKOUT_URL + (GIFT_CHECKOUT_URL.includes('?') ? '&' : '?') + qsPassthrough) : GIFT_CHECKOUT_URL)
-      : '';
     const deepHTML = FEATURES.deep_palette && s.extended_core_colors ? `
       <h3 style="font-size:15px;margin:12px 0 4px;">Extended Core Shades (8)</h3>
       ${{swatchGridHTML(s.extended_core_colors)}}
@@ -1160,7 +1175,7 @@ function render() {{
             <span style="color:var(--espresso);">Confirm in daylight; your preference counts too.</span>
             <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">
               <a class="btn btn-secondary btn-sm" href="${{DRIVE_URL}}" target="_blank" rel="noopener">Open Pocket Cards &amp; Lookbooks (Drive) &rarr;</a>
-              ${{GIFT_CHECKOUT_VALID ? `<a class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" href="${{giftHref}}" target="_blank" rel="noopener">Send a Gift Copy &rarr;</a>` : `<button type="button" class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" disabled aria-disabled="true">Opening soon</button>`}}
+              {studio_gift_cta_tpl}
             </div>
           </div>
           <div style="font-size:13px;color:var(--espresso);margin-bottom:8px;"><strong>What to compare (All Skin Depths):</strong><ul style="margin:4px 0 0;padding-left:18px;">${{cueBullets}}</ul></div>
@@ -1193,6 +1208,13 @@ function render() {{
       }});
     }}
     attachStageInteractions(document.getElementById('mainStage'));
+    if (GIFT_CHECKOUT_VALID && window.location.search && window.location.search.length > 1) {{
+      const rawQs = window.location.search.slice(1);
+      tabContent.querySelectorAll('a[data-buy-slot][href]').forEach(a => {{
+        const base = a.getAttribute('href');
+        if (base) a.setAttribute('href', base + (base.includes('?') ? '&' : '?') + rawQs);
+      }});
+    }}
   }} else if (state.tab === 'tiebreakers') {{
     const pair = TIE_BREAKERS[state.tieIdx];
     const sA = SEASONS.find(s => s.season_name === pair[0]);
@@ -1970,7 +1992,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 :focus-visible {{ outline:3px solid var(--ink); outline-offset:2px; }}
 body {{ margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans','Segoe UI',system-ui,sans-serif; font-size:14px; line-height:1.45; padding-bottom:48px; }}
 .topbar {{ background:var(--white); border-bottom:1px solid var(--sand); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }}
-.brand {{ font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; }}
+.brand {{ font-family:'Playfair Display',Georgia,serif; font-size:17px; font-weight:600; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; min-height:44px; min-width:44px; padding:6px 8px; }}
 .wrap {{ max-width:1020px; margin:0 auto; padding:16px; }}
 .hero {{ text-align:center; margin-bottom:18px; }}
 .hero .kicker {{ font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--espresso); font-weight:600; }}
@@ -2014,6 +2036,8 @@ body {{ margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans',
 .save-modal {{ background:#FAF7F2; border:1.5px solid #C8A97E; border-radius:14px; max-width:420px; width:100%; padding:16px; text-align:center; }}
 .save-modal img {{ width:100%; max-height:58vh; object-fit:contain; border-radius:8px; margin-bottom:10px; }}
 footer.site-foot {{ max-width:1020px; margin:18px auto 0; padding:12px 16px; font-size:12px; color:var(--espresso); text-align:center; border-top:1px solid var(--sand); }}
+footer.site-foot nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:6px; }}
+footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; }}
 @media (max-width:780px) {{ .layout, .wa-grid {{ grid-template-columns:1fr; }} }}
 @page {{ size:5in 7in; margin:0; }}
 @media print {{
@@ -2027,7 +2051,7 @@ footer.site-foot {{ max-width:1020px; margin:18px auto 0; padding:12px 16px; fon
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Gift Voucher Studio · {edition}</div>
+  <a class="brand" href="{'../app/' if features.get('pwa') else '../'}">Gift Voucher Studio · {edition}</a>
   {(f'<a class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" href="{gift_checkout}" target="_blank" rel="noopener">Buy Separate Gift Copy &rarr;</a>' if gift_valid else '<button type="button" class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" disabled aria-disabled="true">Opening soon</button>')}
 </header>
 <main class="wrap">
@@ -2118,6 +2142,14 @@ footer.site-foot {{ max-width:1020px; margin:18px auto 0; padding:12px 16px; fon
 </main>
 <footer class="site-foot">
   <p>The giver buys a separate gift copy for each recipient; the voucher makes the greeting. · {licence_line}</p>
+  <nav aria-label="Footer navigation">
+    {('<a href="../app/">App Hub</a>' if features.get('pwa') else '<a href="../">Hub</a>')}
+    <a href="../draping-studio/">Draping Studio</a>
+    <a href="../help/">Help</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../licence/">Licence</a>
+  </nav>
 </footer>
 
 <div class="save-modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-label="Save Gift Voucher">
