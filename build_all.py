@@ -116,6 +116,8 @@ def main() -> None:
             from sync_and_verify_palettes import apply_and_verify
             from build_deep_palettes import build_deep_palettes, write_palette_and_guides_review_pack
             from build_season_guides import build_season_guides
+            from build_blueprint_data import build_blueprint_data
+            from build_prompts_metadata import build_prompts_metadata
             from build_web_studios import build_studios
             from build_web_pages import build_pages
             from build_documents import (
@@ -141,8 +143,10 @@ def main() -> None:
             f1_res = build_deep_palettes(ROOT, require_review=False)
             print(f"       Stage A status: {f1_res}")
 
-            print("[4/11] Building F6 16-season Guides & D1 3-sheet internal/palette_review.xlsx + .csv...")
+            print("[4/11] Building F6 16-season Guides, Blueprint 12-Outfit Data, Prompt Vault Metadata & D1 Review Pack...")
             build_season_guides(ROOT)
+            build_blueprint_data(ROOT)
+            build_prompts_metadata(ROOT)
             write_palette_and_guides_review_pack(ROOT)
             _run_logged([sys.executable, str(ROOT / "tools" / "apply_review.py")], evidence_log)
 
@@ -233,6 +237,9 @@ def main() -> None:
 
             print("\n[Tests D] Running Shared Data Service Unit Tests (tests/test_shared_store.py -> Node)...")
             _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_shared_store.py", "-v"], evidence_log)
+
+            print("\n[Tests E] Running Full 14-Step Upgrade E2E, Blueprint, Prompt & XLSX Suite (tests/test_v3_upgrade_e2e.py)...")
+            _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_v3_upgrade_e2e.py", "-v"], evidence_log)
 
         if args.require_review:
             _run_logged([sys.executable, str(ROOT / "tools" / "apply_review.py"), "--require-review"], evidence_log)

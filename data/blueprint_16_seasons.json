@@ -1,0 +1,5664 @@
+{
+  "schema_version": 1,
+  "practical_guidance": {
+    "shopping_with_palette": [
+      "Treat your 40 swatches as a colour neighbourhood rather than rigid paint chips—any shade that shares the same warmth, depth, and clarity will blend smoothly into your rail.",
+      "Prioritise palette harmony for collars, tops, knitwear, scarves, eyewear, and lip colours worn right near your face; trousers, skirts, shoes, and bags have far more flexibility.",
+      "Compare store items against your Power Neutrals first so every new accent top or dress already pairs with at least two layers or bottoms you own."
+    ],
+    "fabric_texture_effects": [
+      "Lustrous weaves (silk satin, velvet, mercerised cotton, patent leather) reflect light and make colours read brighter, clearer, and slightly higher-contrast.",
+      "Matte, brushed, or textured weaves (washed linen, tweed, bouclé, suede, brushed flannel) diffuse light and soften a colour's apparent saturation.",
+      "Sheer fabrics (chiffon, organza, fine mesh) blend with your skin tone underneath, making bold shades gentler near the collarbone."
+    ],
+    "lighting_effects": [
+      "Warm boutique spotlights shift cool blues toward teal and make cream look yellower; cool warehouse LEDs flatten warm camel and coral.",
+      "Whenever possible, step near a shop doorway or natural daylight window for 10 seconds before deciding on a borderline shade.",
+      "On phones and laptops, disable night-shift or warm-display filters and set brightness around 70% when comparing digital swatches."
+    ],
+    "hex_limitations": [
+      "Digital HEX codes describe sRGB light on an uncalibrated screen, whereas real clothing and cosmetics reflect ambient light off dye, pigment, and texture.",
+      "Two retailers can photograph the same garment under different studio strobes and produce noticeably different screen HEX values.",
+      "Use HEX values and digital Colour Match as a practical shortlist filter—never as a promise that an unseen fabric or cosmetic tube will match identically in person."
+    ],
+    "beauty_testing_in_person": [
+      "Swatch lip, blush, or base shades on the inner wrist or jawline, then walk to indirect daylight and wait three minutes so formulas settle and oxidise.",
+      "Sheer balms and satin tints forgive minor undertone shifts far more easily than opaque matte liquid formulas.",
+      "We intentionally describe colour families rather than commercial brand shade names because brands reformulate, discontinue, and vary across skin depths."
+    ]
+  },
+  "seasons": {
+    "True Spring": {
+      "review_status": "pending",
+      "season_id": "true-spring",
+      "season_name": "True Spring",
+      "family": "Spring",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "light",
+        "chroma_key": "clear",
+        "contrast_key": "medium",
+        "dimension_summary": "Warm undertone · Light-to-medium value · Clear luminous chroma · Medium crisp contrast",
+        "why_it_works": "Fresh warm hues with high clarity echo golden-warm reflection without heavy dark weight or smoky greying."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#B17843",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Fresh Coral",
+              "hex": "#FF6F61",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Canvas",
+              "hex": "#D7BA8D",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Clear Aqua",
+              "hex": "#2EC4B6",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Sunlit Slate",
+              "hex": "#344E57",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Honey",
+              "hex": "#E3B975",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Sunlit Turquoise",
+              "hex": "#00B3CF",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Sunlit Slate",
+              "hex": "#344E57",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Sunlit Cobalt",
+              "hex": "#7B8CDE",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Wheat",
+              "hex": "#EAD2A4",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Sunlit Cherry",
+              "hex": "#FF6E74",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#B17843",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Canvas",
+              "hex": "#D7BA8D",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Bright Buttercup",
+              "hex": "#FFD13B",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Spring Leaf",
+              "hex": "#6ECB63",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Honey",
+              "hex": "#E3B975",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Wheat",
+              "hex": "#EAD2A4",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Sunlit Poppy",
+              "hex": "#FF585D",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Fresh Slate",
+              "hex": "#251E18",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Sunlit Teal",
+              "hex": "#00B1AE",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Sunlit Camel",
+              "hex": "#685A46",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Peach Blossom",
+              "hex": "#FFAB91",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Sunlit Slate",
+              "hex": "#344E57",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Sunlit Jade",
+              "hex": "#00C8AB",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Mint",
+              "hex": "#6DCA7E",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Sunlit Juniper",
+              "hex": "#3DC75A",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Honey",
+              "hex": "#E3B975",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Canvas",
+              "hex": "#D7BA8D",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Lagoon Teal",
+              "hex": "#17A2B8",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Fresh Poppy",
+              "hex": "#EE806E",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Bright Buttercup",
+              "hex": "#FFD13B",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#B17843",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Aqua",
+              "hex": "#4DA8B4",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Fresh Slate",
+              "hex": "#251E18",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Sunlit Pool",
+              "hex": "#1FB3C2",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Ivory",
+              "hex": "#FBF0D6",
+              "role": "Top"
+            },
+            {
+              "name": "Canvas",
+              "hex": "#D7BA8D",
+              "role": "Trouser"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#B17843",
+              "role": "Coat"
+            },
+            {
+              "name": "Sunlit Garnet",
+              "hex": "#E47277",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Sunlit Slate",
+              "hex": "#344E57",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Sunlit Camel",
+              "hex": "#685A46",
+              "role": "Bottom"
+            },
+            {
+              "name": "Crisp Watermelon",
+              "hex": "#FF597B",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Sunlit Ruby",
+              "hex": "#FF7F8A",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Warm Spring": {
+      "review_status": "pending",
+      "season_id": "warm-spring",
+      "season_name": "Warm Spring",
+      "family": "Spring",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "medium",
+        "chroma_key": "medium",
+        "contrast_key": "medium",
+        "dimension_summary": "distinctly Warm undertone · Medium value · Rich sunlit chroma · Medium contrast",
+        "why_it_works": "Golden, apricot, coral-terracotta, and warm turquoise tones harmonise when pure warmth is your strongest visual cue."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Toast",
+              "hex": "#A36D43",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Spiced Pumpkin",
+              "hex": "#CF4B17",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Camel",
+              "hex": "#C99356",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Deep Marigold",
+              "hex": "#CC8408",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Warm Ink",
+              "hex": "#385456",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Biscuit",
+              "hex": "#E5C69A",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Sunlit Buttercup",
+              "hex": "#BD8500",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Warm Ink",
+              "hex": "#385456",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Burnt Terracotta-Coral",
+              "hex": "#C23B1E",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Butterscotch",
+              "hex": "#B88142",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Sunlit Vermilion",
+              "hex": "#E15A15",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Toast",
+              "hex": "#A36D43",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Camel",
+              "hex": "#C99356",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Warm Olive-Lime",
+              "hex": "#5C8F1A",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Deep Warm Turquoise",
+              "hex": "#0E7D6F",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Biscuit",
+              "hex": "#E5C69A",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Butterscotch",
+              "hex": "#B88142",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Sunlit Verdigris",
+              "hex": "#00795C",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Fresh Pewter",
+              "hex": "#2F1B00",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Sunlit Copper",
+              "hex": "#B46E00",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Sunlit Ash",
+              "hex": "#625548",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Golden Amber",
+              "hex": "#CC7900",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Warm Ink",
+              "hex": "#385456",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Sunlit Salmon",
+              "hex": "#D66936",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Matcha",
+              "hex": "#4D9B00",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Fresh Vermilion",
+              "hex": "#C95204",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Biscuit",
+              "hex": "#E5C69A",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Camel",
+              "hex": "#C99356",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Toasted Apricot",
+              "hex": "#C96220",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Sunlit Apricot",
+              "hex": "#E08600",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Warm Olive-Lime",
+              "hex": "#5C8F1A",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Toast",
+              "hex": "#A36D43",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Pine",
+              "hex": "#5D9836",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Fresh Pewter",
+              "hex": "#2F1B00",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Fresh Copper",
+              "hex": "#CA6D00",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Vanilla",
+              "hex": "#F9EBCB",
+              "role": "Top"
+            },
+            {
+              "name": "Camel",
+              "hex": "#C99356",
+              "role": "Trouser"
+            },
+            {
+              "name": "Toast",
+              "hex": "#A36D43",
+              "role": "Coat"
+            },
+            {
+              "name": "Sunlit Tomato",
+              "hex": "#F66725",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Warm Ink",
+              "hex": "#385456",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Sunlit Ash",
+              "hex": "#625548",
+              "role": "Bottom"
+            },
+            {
+              "name": "Mossy Chartreuse",
+              "hex": "#70961C",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Sunlit Rust",
+              "hex": "#DA6500",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Light Spring": {
+      "review_status": "pending",
+      "season_id": "light-spring",
+      "season_name": "Light Spring",
+      "family": "Spring",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "light",
+        "chroma_key": "medium",
+        "contrast_key": "low",
+        "dimension_summary": "Warm-neutral undertone · Light value · Gentle fresh chroma · Low-to-medium airy contrast",
+        "why_it_works": "Airy peach, cream, mint, and aqua shades keep delicate features lifted without heavy dark framing."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Light Cocoa",
+              "hex": "#B18A70",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Pastel Peach",
+              "hex": "#FBC8B2",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Sunlit Pewter",
+              "hex": "#D6B68D",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Apricot Sorbet",
+              "hex": "#F9B8A0",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Soft Ink",
+              "hex": "#56727C",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Oat",
+              "hex": "#EBD8B5",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Sunlit Goldenrod",
+              "hex": "#FDEEC9",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Soft Ink",
+              "hex": "#56727C",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Sunlit Terracotta",
+              "hex": "#FBD0C4",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Sunlit Cream",
+              "hex": "#E3CAB2",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Clear Vermilion",
+              "hex": "#FFE4D1",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Light Cocoa",
+              "hex": "#B18A70",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Sunlit Pewter",
+              "hex": "#D6B68D",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Sunlit Straw",
+              "hex": "#F9E686",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Spring Mint",
+              "hex": "#B2E4B8",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Oat",
+              "hex": "#EBD8B5",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Sunlit Cream",
+              "hex": "#E3CAB2",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Sunlit Capri",
+              "hex": "#B2F3F5",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Clear Pewter",
+              "hex": "#271E19",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Pale Vermilion",
+              "hex": "#FFD8C1",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Fresh Ash",
+              "hex": "#7A5248",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Pale Aqua",
+              "hex": "#A4E4DD",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Soft Ink",
+              "hex": "#56727C",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Clear Crimson",
+              "hex": "#E9C1BB",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Honey",
+              "hex": "#E3DFA4",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Sunlit Pumpkin",
+              "hex": "#FCEAD5",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Oat",
+              "hex": "#EBD8B5",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Sunlit Pewter",
+              "hex": "#D6B68D",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Soft Coral-Peach",
+              "hex": "#F8A294",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Fresh Salmon",
+              "hex": "#ECCDBE",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Sunlit Straw",
+              "hex": "#F9E686",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Light Cocoa",
+              "hex": "#B18A70",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Fresh Rust",
+              "hex": "#FFD6B2",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Clear Pewter",
+              "hex": "#271E19",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Sunlit Flame",
+              "hex": "#FFDFD3",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Cream",
+              "hex": "#FBF3DD",
+              "role": "Top"
+            },
+            {
+              "name": "Sunlit Pewter",
+              "hex": "#D6B68D",
+              "role": "Trouser"
+            },
+            {
+              "name": "Light Cocoa",
+              "hex": "#B18A70",
+              "role": "Coat"
+            },
+            {
+              "name": "Sunlit Butterscotch",
+              "hex": "#ECE99A",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Soft Ink",
+              "hex": "#56727C",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Fresh Ash",
+              "hex": "#7A5248",
+              "role": "Bottom"
+            },
+            {
+              "name": "Light Pistachio",
+              "hex": "#D2E49B",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Sunlit Lagoon",
+              "hex": "#C2FBF1",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Bright Spring": {
+      "review_status": "pending",
+      "season_id": "bright-spring",
+      "season_name": "Bright Spring",
+      "family": "Spring",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "medium",
+        "chroma_key": "clear",
+        "contrast_key": "high",
+        "dimension_summary": "Warm-neutral undertone · Medium value · High vivid chroma · Medium-to-high crisp contrast",
+        "why_it_works": "Saturated clear colours and crisp neutral pairings match lively feature contrast and bright warm-neutral clarity."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Clear Navy",
+              "hex": "#233F60",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Clear Coral",
+              "hex": "#FF6458",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Light Tan",
+              "hex": "#C79C71",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Tangerine",
+              "hex": "#FF8C39",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Warm Stone",
+              "hex": "#A49583",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Sunlit Amber",
+              "hex": "#DCB986",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Sunlit Peony",
+              "hex": "#FF5676",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Warm Stone",
+              "hex": "#A49583",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Lagoon",
+              "hex": "#00B6AC",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Espresso",
+              "hex": "#4A3831",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Clear Poppy",
+              "hex": "#FF4B4F",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Clear Navy",
+              "hex": "#233F60",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Light Tan",
+              "hex": "#C79C71",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Daffodil",
+              "hex": "#FADD37",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Apple",
+              "hex": "#87C541",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Sunlit Amber",
+              "hex": "#DCB986",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Espresso",
+              "hex": "#4A3831",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Sunlit Leaf",
+              "hex": "#39DE84",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Sunlit Caramel",
+              "hex": "#71573E",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Sunlit Persimmon",
+              "hex": "#F05802",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Muted Pewter",
+              "hex": "#7A736B",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Flamingo",
+              "hex": "#FF6E83",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Warm Stone",
+              "hex": "#A49583",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Fresh Garnet",
+              "hex": "#E75B50",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Sunlit Fern",
+              "hex": "#5ACC31",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Vivid Coral",
+              "hex": "#FF6A1C",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Sunlit Amber",
+              "hex": "#DCB986",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Light Tan",
+              "hex": "#C79C71",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Clear Turquoise",
+              "hex": "#0ABDD0",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Clear Mint",
+              "hex": "#48BC1E",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Daffodil",
+              "hex": "#FADD37",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Clear Navy",
+              "hex": "#233F60",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Clear Capri",
+              "hex": "#00BEBE",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Sunlit Caramel",
+              "hex": "#71573E",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Fresh Cherry",
+              "hex": "#FF6770",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Cream White",
+              "hex": "#FFF5DF",
+              "role": "Top"
+            },
+            {
+              "name": "Light Tan",
+              "hex": "#C79C71",
+              "role": "Trouser"
+            },
+            {
+              "name": "Clear Navy",
+              "hex": "#233F60",
+              "role": "Coat"
+            },
+            {
+              "name": "Clear Cherry",
+              "hex": "#E76572",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Warm Stone",
+              "hex": "#A49583",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Muted Pewter",
+              "hex": "#7A736B",
+              "role": "Bottom"
+            },
+            {
+              "name": "Scarlet",
+              "hex": "#F33E37",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Fresh Capri",
+              "hex": "#00B1BC",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "True Summer": {
+      "review_status": "pending",
+      "season_id": "true-summer",
+      "season_name": "True Summer",
+      "family": "Summer",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "light",
+        "chroma_key": "soft",
+        "contrast_key": "medium",
+        "dimension_summary": "Cool undertone · Light-to-medium value · Soft powdery chroma · Soft-to-medium blended contrast",
+        "why_it_works": "Rose, dusty blue, seaglass, and cool cocoa shades bring calm evenness without harsh black-and-white contrast or orange warmth."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#485364",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Dusty Rose",
+              "hex": "#CE94A8",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Soft Navy",
+              "hex": "#3C4D67",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Misty Sky Blue",
+              "hex": "#96BCE0",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Mushroom",
+              "hex": "#A99DA6",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Dove",
+              "hex": "#BAC0CF",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Misty Sky",
+              "hex": "#9EAEC0",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Mushroom",
+              "hex": "#A99DA6",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Misty Navy",
+              "hex": "#A2B0DD",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Misty Dove",
+              "hex": "#94818C",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Misty Carnation",
+              "hex": "#BC869F",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#485364",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Soft Navy",
+              "hex": "#3C4D67",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Pale Lilac-Gray",
+              "hex": "#BDB4D1",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Soft Seafoam",
+              "hex": "#96CEC7",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Dove",
+              "hex": "#BAC0CF",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Misty Dove",
+              "hex": "#94818C",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Misty Cerise",
+              "hex": "#B498A3",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Soft Ash",
+              "hex": "#1E1F27",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Misty Cornflower",
+              "hex": "#94ABCA",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Dusty Dove",
+              "hex": "#597E9A",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Watercolor Pink",
+              "hex": "#DDACC0",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Mushroom",
+              "hex": "#A99DA6",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Misty Periwinkle",
+              "hex": "#918BB5",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Misty Heather",
+              "hex": "#9788A4",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Misty Teal",
+              "hex": "#84BCB5",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Dove",
+              "hex": "#BAC0CF",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Soft Navy",
+              "hex": "#3C4D67",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Misty Lagoon",
+              "hex": "#9AC0B8",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Soft Peony",
+              "hex": "#E3A0B7",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Pale Lilac-Gray",
+              "hex": "#BDB4D1",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#485364",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Soft Sky",
+              "hex": "#9BCCF9",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Soft Ash",
+              "hex": "#1E1F27",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Soft Cornflower",
+              "hex": "#90B2EB",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Cool Pearl",
+              "hex": "#EDEAF1",
+              "role": "Top"
+            },
+            {
+              "name": "Soft Navy",
+              "hex": "#3C4D67",
+              "role": "Trouser"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#485364",
+              "role": "Coat"
+            },
+            {
+              "name": "Misty Twilight",
+              "hex": "#8F8BA5",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Mushroom",
+              "hex": "#A99DA6",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Dusty Dove",
+              "hex": "#597E9A",
+              "role": "Bottom"
+            },
+            {
+              "name": "Soft Heather",
+              "hex": "#C1A4C1",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Misty Rose",
+              "hex": "#B38FA2",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Cool Summer": {
+      "review_status": "pending",
+      "season_id": "cool-summer",
+      "season_name": "Cool Summer",
+      "family": "Summer",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "medium",
+        "chroma_key": "medium",
+        "contrast_key": "medium",
+        "dimension_summary": "Distinctly Cool undertone · Medium value · Crisp cool chroma · Medium defined contrast",
+        "why_it_works": "Cool berry, cornflower, sea-teal, and pewter-navy shades shine when cool undertone leads ahead of extreme softness or winter starkness."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Misty Silver",
+              "hex": "#998C9F",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Cool Rose-Berry",
+              "hex": "#B8457D",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Cool Slate",
+              "hex": "#5F6680",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Cornflower Sapphire",
+              "hex": "#3570C2",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Soft Graphite",
+              "hex": "#52536A",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Silver Mist",
+              "hex": "#B4BBCB",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Soft Rose",
+              "hex": "#A56688",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Soft Graphite",
+              "hex": "#52536A",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Misty Cerulean",
+              "hex": "#4A7CB7",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Blue Navy",
+              "hex": "#39476A",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Soft Cerise",
+              "hex": "#B05A8C",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Misty Silver",
+              "hex": "#998C9F",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Cool Slate",
+              "hex": "#5F6680",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Crisp Sea-Teal",
+              "hex": "#1F8594",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Vivid Wisteria",
+              "hex": "#686FC7",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Silver Mist",
+              "hex": "#B4BBCB",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Blue Navy",
+              "hex": "#39476A",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Misty Berry",
+              "hex": "#C34495",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Misty Graphite",
+              "hex": "#182027",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Misty Denim",
+              "hex": "#0074C3",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Misty Mist-Grey",
+              "hex": "#6D8DA7",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Raspberry Rose",
+              "hex": "#C24271",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Soft Graphite",
+              "hex": "#52536A",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Misty Ultramarine",
+              "hex": "#496ED0",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Misty Cyan",
+              "hex": "#007F9B",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Misty Pool",
+              "hex": "#0D759F",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Silver Mist",
+              "hex": "#B4BBCB",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Cool Slate",
+              "hex": "#5F6680",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Atlantic Blue",
+              "hex": "#2165A8",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Dusty Carnation",
+              "hex": "#BD5E85",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Crisp Sea-Teal",
+              "hex": "#1F8594",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Misty Silver",
+              "hex": "#998C9F",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Dusty Cerulean",
+              "hex": "#0080E5",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Misty Graphite",
+              "hex": "#182027",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Soft Cerulean",
+              "hex": "#0F7FC5",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Blue White",
+              "hex": "#EFF1F7",
+              "role": "Top"
+            },
+            {
+              "name": "Cool Slate",
+              "hex": "#5F6680",
+              "role": "Trouser"
+            },
+            {
+              "name": "Misty Silver",
+              "hex": "#998C9F",
+              "role": "Coat"
+            },
+            {
+              "name": "Misty Aqua",
+              "hex": "#488190",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Soft Graphite",
+              "hex": "#52536A",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Misty Mist-Grey",
+              "hex": "#6D8DA7",
+              "role": "Bottom"
+            },
+            {
+              "name": "Cool Verdigris",
+              "hex": "#248C8A",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Soft Carnation",
+              "hex": "#AC5577",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Light Summer": {
+      "review_status": "pending",
+      "season_id": "light-summer",
+      "season_name": "Light Summer",
+      "family": "Summer",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "light",
+        "chroma_key": "soft",
+        "contrast_key": "low",
+        "dimension_summary": "Cool-neutral undertone · Light value · Airy soft chroma · Low-to-medium delicate contrast",
+        "why_it_works": "Chiffon rose, powder sky, pearl, and soft slate keep lightness effortless where dark heavy shades feel overpowering."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Misty Ash",
+              "hex": "#AFA0AB",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Chiffon Rose",
+              "hex": "#FDE2F0",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Misty Platinum",
+              "hex": "#C3B3BE",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Whisper Lilac",
+              "hex": "#EEE8FD",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Airy Navy",
+              "hex": "#667C9A",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Pearl",
+              "hex": "#E0DEEB",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Light Navy",
+              "hex": "#CDD0E0",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Airy Navy",
+              "hex": "#667C9A",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Ballet Pink",
+              "hex": "#FBE6E9",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Light Slate",
+              "hex": "#9CA6BC",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Light Carnation",
+              "hex": "#DFCDD3",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Misty Ash",
+              "hex": "#AFA0AB",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Misty Platinum",
+              "hex": "#C3B3BE",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Baby Sky",
+              "hex": "#DEF1FF",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Frosted Seafoam",
+              "hex": "#DEFAF6",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Pearl",
+              "hex": "#E0DEEB",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Light Slate",
+              "hex": "#9CA6BC",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Light Rose",
+              "hex": "#E3C2CD",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Misty Charcoal",
+              "hex": "#271D19",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Misty Iris",
+              "hex": "#D7D0E1",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Misty Taupe",
+              "hex": "#865F51",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Cool Mist Mint",
+              "hex": "#D7F1E3",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Airy Navy",
+              "hex": "#667C9A",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Misty Violet",
+              "hex": "#D0C9D1",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Dusty Cornflower",
+              "hex": "#D4E1E8",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Soft Aqua",
+              "hex": "#C5E1E3",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Pearl",
+              "hex": "#E0DEEB",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Misty Platinum",
+              "hex": "#C3B3BE",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Misty Grape",
+              "hex": "#E2D6F0",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Soft Twilight",
+              "hex": "#C0BCC9",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Baby Sky",
+              "hex": "#DEF1FF",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Misty Ash",
+              "hex": "#AFA0AB",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Pale Cerulean",
+              "hex": "#C8E3F1",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Misty Charcoal",
+              "hex": "#271D19",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Misty Cardinal",
+              "hex": "#DEC3C4",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Porcelain",
+              "hex": "#F4F2F8",
+              "role": "Top"
+            },
+            {
+              "name": "Misty Platinum",
+              "hex": "#C3B3BE",
+              "role": "Trouser"
+            },
+            {
+              "name": "Misty Ash",
+              "hex": "#AFA0AB",
+              "role": "Coat"
+            },
+            {
+              "name": "Soft Peacock",
+              "hex": "#C4E2DB",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Airy Navy",
+              "hex": "#667C9A",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Misty Taupe",
+              "hex": "#865F51",
+              "role": "Bottom"
+            },
+            {
+              "name": "Soft Sapphire",
+              "hex": "#E2EAFF",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Misty Mint",
+              "hex": "#C7D7CE",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Soft Summer": {
+      "review_status": "pending",
+      "season_id": "soft-summer",
+      "season_name": "Soft Summer",
+      "family": "Summer",
+      "traits": {
+        "undertone_key": "neutral",
+        "depth_key": "medium",
+        "chroma_key": "soft",
+        "contrast_key": "low",
+        "dimension_summary": "Cool-neutral (olive-friendly) undertone · Medium value · Muted smoky chroma · Low-to-medium blended contrast",
+        "why_it_works": "Velvety mauve, sage-eucalyptus, slate, and rose-taupe harmonise when muted softness matters more than stark temperature extremes."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Rose Mushroom",
+              "hex": "#9C8790",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Smoked Mauve",
+              "hex": "#705262",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Soft Silver",
+              "hex": "#786872",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Misty Peony",
+              "hex": "#755C66",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Slate",
+              "hex": "#656A78",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Soft Dove",
+              "hex": "#B8B0B6",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Misty Indigo",
+              "hex": "#56545F",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Slate",
+              "hex": "#656A78",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Greyed Spruce",
+              "hex": "#3E5C5F",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Faded Navy",
+              "hex": "#46566C",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Misty Mulberry",
+              "hex": "#877280",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Rose Mushroom",
+              "hex": "#9C8790",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Soft Silver",
+              "hex": "#786872",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Pewter Lavender",
+              "hex": "#5C586B",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Stormy Slate",
+              "hex": "#495B68",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Soft Dove",
+              "hex": "#B8B0B6",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Faded Navy",
+              "hex": "#46566C",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Muted Cerulean",
+              "hex": "#677383",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Misty Black",
+              "hex": "#271D1A",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Misty Flamingo",
+              "hex": "#66585F",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Misty Sand",
+              "hex": "#694937",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Dusty Plum-Grey",
+              "hex": "#504056",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Slate",
+              "hex": "#656A78",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Soft Violet",
+              "hex": "#7B6C80",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Misty Lilac",
+              "hex": "#726D79",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Muted Carnation",
+              "hex": "#927183",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Soft Dove",
+              "hex": "#B8B0B6",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Soft Silver",
+              "hex": "#786872",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Vintage Rose-Ash",
+              "hex": "#774B5D",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Misty Magenta",
+              "hex": "#624E5A",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Pewter Lavender",
+              "hex": "#5C586B",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Rose Mushroom",
+              "hex": "#9C8790",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Muted Rose",
+              "hex": "#847479",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Misty Black",
+              "hex": "#271D1A",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Misty Capri",
+              "hex": "#495A5D",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Soft White",
+              "hex": "#EAE5EA",
+              "role": "Top"
+            },
+            {
+              "name": "Soft Silver",
+              "hex": "#786872",
+              "role": "Trouser"
+            },
+            {
+              "name": "Rose Mushroom",
+              "hex": "#9C8790",
+              "role": "Coat"
+            },
+            {
+              "name": "Soft Iris",
+              "hex": "#696579",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Slate",
+              "hex": "#656A78",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Misty Sand",
+              "hex": "#694937",
+              "role": "Bottom"
+            },
+            {
+              "name": "Lichen Sage",
+              "hex": "#566960",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Dusty Heather",
+              "hex": "#7F7584",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "True Autumn": {
+      "review_status": "pending",
+      "season_id": "true-autumn",
+      "season_name": "True Autumn",
+      "family": "Autumn",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "medium",
+        "chroma_key": "soft",
+        "contrast_key": "medium",
+        "dimension_summary": "Warm undertone · Medium-to-deep value · Rich earthy chroma · Medium grounded contrast",
+        "why_it_works": "Terracotta, olive moss, spiced mustard, teal, and espresso echo grounded golden-earthy richness."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Warm Charcoal",
+              "hex": "#514C41",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Classic Rust",
+              "hex": "#9C4A2D",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#A97642",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Forest Moss",
+              "hex": "#4F6B38",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Tan",
+              "hex": "#C3A47A",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Khaki",
+              "hex": "#A79A69",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Harvest Tomato",
+              "hex": "#784220",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Tan",
+              "hex": "#C3A47A",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Mallard Peacock",
+              "hex": "#276E68",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Walnut",
+              "hex": "#704631",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Burnished Coral",
+              "hex": "#6C3720",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Warm Charcoal",
+              "hex": "#514C41",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#A97642",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Rich Mahogany",
+              "hex": "#873F30",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Burnished Citron",
+              "hex": "#6E7333",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Khaki",
+              "hex": "#A79A69",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Walnut",
+              "hex": "#704631",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Burnished Daffodil",
+              "hex": "#6D693E",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Burnished Charcoal",
+              "hex": "#2E1C03",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Burnished Pear",
+              "hex": "#526136",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Burnished Silver",
+              "hex": "#817870",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Umber Brick",
+              "hex": "#9D4437",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Tan",
+              "hex": "#C3A47A",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Burnished Cyan",
+              "hex": "#006E72",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Burnished Ruby",
+              "hex": "#753427",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Burnished Flame",
+              "hex": "#742B14",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Khaki",
+              "hex": "#A79A69",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#A97642",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Autumn Cedar",
+              "hex": "#875333",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Harvest Coral",
+              "hex": "#72340F",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Rich Mahogany",
+              "hex": "#873F30",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Warm Charcoal",
+              "hex": "#514C41",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Smoky Citron",
+              "hex": "#5F7045",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Burnished Charcoal",
+              "hex": "#2E1C03",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Burnished Jade",
+              "hex": "#006359",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Cream",
+              "hex": "#F3E4C7",
+              "role": "Top"
+            },
+            {
+              "name": "Caramel",
+              "hex": "#A97642",
+              "role": "Trouser"
+            },
+            {
+              "name": "Warm Charcoal",
+              "hex": "#514C41",
+              "role": "Coat"
+            },
+            {
+              "name": "Burnished Cardinal",
+              "hex": "#792119",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Tan",
+              "hex": "#C3A47A",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Burnished Silver",
+              "hex": "#817870",
+              "role": "Bottom"
+            },
+            {
+              "name": "Woodland Fern",
+              "hex": "#55734D",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Harvest Ruby",
+              "hex": "#83302D",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Warm Autumn": {
+      "review_status": "pending",
+      "season_id": "warm-autumn",
+      "season_name": "Warm Autumn",
+      "family": "Autumn",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "medium",
+        "chroma_key": "medium",
+        "contrast_key": "medium",
+        "dimension_summary": "Distinctly Warm undertone · Medium value · Sun-baked golden chroma · Medium contrast",
+        "why_it_works": "Honey-gold, saffron, pumpkin-spice, and warm bronze tones thrive when unmistakable golden warmth is primary."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Cacao",
+              "hex": "#623C29",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Golden Turmeric",
+              "hex": "#EBB82E",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Suede",
+              "hex": "#B38A58",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Toasted Apricot-Clay",
+              "hex": "#DE944E",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Tobacco",
+              "hex": "#79583A",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Saddle",
+              "hex": "#A76C3E",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Harvest Cinnamon",
+              "hex": "#DBA26A",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Tobacco",
+              "hex": "#79583A",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Spiced Peach-Clay",
+              "hex": "#EC9F63",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Golden Fawn",
+              "hex": "#C5A473",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Burnished Apricot",
+              "hex": "#AC7F3A",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Cacao",
+              "hex": "#623C29",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Suede",
+              "hex": "#B38A58",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Harvest Chartreuse",
+              "hex": "#B5BA3E",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Sunlit Honey-Gold",
+              "hex": "#FECD4F",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Saddle",
+              "hex": "#A76C3E",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Golden Fawn",
+              "hex": "#C5A473",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Smoky Straw",
+              "hex": "#A6A652",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Burnished Ink",
+              "hex": "#261E12",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Burnished Cinnamon",
+              "hex": "#C6925E",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Burnished Ash",
+              "hex": "#827B72",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Saffron Wheat",
+              "hex": "#EFCF50",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Tobacco",
+              "hex": "#79583A",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Harvest Rust",
+              "hex": "#D1984C",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Harvest Straw",
+              "hex": "#ACA939",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Harvest Tangerine",
+              "hex": "#96722A",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Saddle",
+              "hex": "#A76C3E",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Suede",
+              "hex": "#B38A58",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Golden Ochre",
+              "hex": "#DBA832",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Burnished Pumpkin",
+              "hex": "#B98352",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Harvest Chartreuse",
+              "hex": "#B5BA3E",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Cacao",
+              "hex": "#623C29",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Harvest Buttercup",
+              "hex": "#AAA000",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Burnished Ink",
+              "hex": "#261E12",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Harvest Apricot",
+              "hex": "#D5892A",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Custard",
+              "hex": "#F4E2B7",
+              "role": "Top"
+            },
+            {
+              "name": "Suede",
+              "hex": "#B38A58",
+              "role": "Trouser"
+            },
+            {
+              "name": "Cacao",
+              "hex": "#623C29",
+              "role": "Coat"
+            },
+            {
+              "name": "Harvest Daffodil",
+              "hex": "#E0B754",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Tobacco",
+              "hex": "#79583A",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Burnished Ash",
+              "hex": "#827B72",
+              "role": "Bottom"
+            },
+            {
+              "name": "Harvest Citron",
+              "hex": "#A0AE3D",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Burnished Rust",
+              "hex": "#A38441",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Soft Autumn": {
+      "review_status": "pending",
+      "season_id": "soft-autumn",
+      "season_name": "Soft Autumn",
+      "family": "Autumn",
+      "traits": {
+        "undertone_key": "neutral",
+        "depth_key": "medium",
+        "chroma_key": "soft",
+        "contrast_key": "low",
+        "dimension_summary": "Warm-neutral (olive-friendly) undertone · Medium value · Soft muted chroma · Low-to-medium gentle contrast",
+        "why_it_works": "Desert sage, clay rose, oatmeal, and driftwood tones create relaxed harmony where bright neons or stark black feel disconnected."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Warm Cocoa",
+              "hex": "#816858",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Burnished Persimmon",
+              "hex": "#B67E71",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Soft Camel",
+              "hex": "#B39672",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Muted Apricot",
+              "hex": "#CE997D",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Deep Khaki",
+              "hex": "#69644D",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Driftwood",
+              "hex": "#AA9482",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Burnished Cranberry",
+              "hex": "#9F716C",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Deep Khaki",
+              "hex": "#69644D",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Desert Sage",
+              "hex": "#9BA68A",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Putty",
+              "hex": "#C5B59E",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Smoky Tomato",
+              "hex": "#A37B70",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Warm Cocoa",
+              "hex": "#816858",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Soft Camel",
+              "hex": "#B39672",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Dried Thyme",
+              "hex": "#848D6D",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Soft Olive",
+              "hex": "#939164",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Driftwood",
+              "hex": "#AA9482",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Putty",
+              "hex": "#C5B59E",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Burnished Emerald",
+              "hex": "#728076",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Harvest Ash",
+              "hex": "#2C1B17",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Burnished Terracotta",
+              "hex": "#AD8674",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Burnished Platinum",
+              "hex": "#F8C6BD",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Faded Teal",
+              "hex": "#71928B",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Deep Khaki",
+              "hex": "#69644D",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Smoky Coral",
+              "hex": "#957064",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Burnished Chartreuse",
+              "hex": "#979A7B",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Burnished Honey",
+              "hex": "#8E8B6D",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Driftwood",
+              "hex": "#AA9482",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Soft Camel",
+              "hex": "#B39672",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Toasted Peach",
+              "hex": "#DC9E8A",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Burnished Salmon",
+              "hex": "#BD9081",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Dried Thyme",
+              "hex": "#848D6D",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Warm Cocoa",
+              "hex": "#816858",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Spiced Coral",
+              "hex": "#B98D70",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Harvest Ash",
+              "hex": "#2C1B17",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Burnished Olive",
+              "hex": "#8A8E79",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Linen",
+              "hex": "#EFE4D2",
+              "role": "Top"
+            },
+            {
+              "name": "Soft Camel",
+              "hex": "#B39672",
+              "role": "Trouser"
+            },
+            {
+              "name": "Warm Cocoa",
+              "hex": "#816858",
+              "role": "Coat"
+            },
+            {
+              "name": "Smoky Chartreuse",
+              "hex": "#9BA479",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Deep Khaki",
+              "hex": "#69644D",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Burnished Platinum",
+              "hex": "#F8C6BD",
+              "role": "Bottom"
+            },
+            {
+              "name": "Muted Mustard",
+              "hex": "#B39B59",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Burnished Lagoon",
+              "hex": "#7D8F89",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Deep Autumn": {
+      "review_status": "pending",
+      "season_id": "deep-autumn",
+      "season_name": "Deep Autumn",
+      "family": "Autumn",
+      "traits": {
+        "undertone_key": "warm",
+        "depth_key": "deep",
+        "chroma_key": "medium",
+        "contrast_key": "high",
+        "dimension_summary": "Warm-neutral undertone · Deep value · Burnished rich chroma · Medium-to-high grounded contrast",
+        "why_it_works": "Espresso, oxblood, pine, bronze, and burnished spice tones anchor rich depth with warm-neutral warmth."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Deep Umber",
+              "hex": "#52382A",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Espresso Oxblood",
+              "hex": "#5E1D10",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Chestnut",
+              "hex": "#754C35",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Darkest Mustard-Bronze",
+              "hex": "#664C0C",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Warm Ink",
+              "hex": "#263A3A",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Dark Camel",
+              "hex": "#A47C51",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Smoky Tangerine",
+              "hex": "#553300",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Warm Ink",
+              "hex": "#263A3A",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Abyssal Petrol",
+              "hex": "#153D34",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Dark Espresso",
+              "hex": "#392922",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Spiced Tomato",
+              "hex": "#4C1400",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Deep Umber",
+              "hex": "#52382A",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Chestnut",
+              "hex": "#754C35",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Blackened Olive",
+              "hex": "#3E4211",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Black Forest Pine",
+              "hex": "#1F3B1E",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Dark Camel",
+              "hex": "#A47C51",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Dark Espresso",
+              "hex": "#392922",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Spiced Chartreuse",
+              "hex": "#344302",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Burnished Mist-Grey",
+              "hex": "#706A61",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Harvest Pumpkin",
+              "hex": "#513800",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Burnished Graphite",
+              "hex": "#A49D93",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Roasted Clove",
+              "hex": "#542611",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Warm Ink",
+              "hex": "#263A3A",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Burnished Verdigris",
+              "hex": "#00251A",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Burnished Moss",
+              "hex": "#293000",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Burnished Crimson",
+              "hex": "#470500",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Dark Camel",
+              "hex": "#A47C51",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Chestnut",
+              "hex": "#754C35",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Burnished Umber",
+              "hex": "#693814",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Dark Tomato",
+              "hex": "#3D1500",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Blackened Olive",
+              "hex": "#3E4211",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Deep Umber",
+              "hex": "#52382A",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Harvest Honey",
+              "hex": "#544100",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Burnished Mist-Grey",
+              "hex": "#706A61",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Smoky Spruce",
+              "hex": "#003223",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Parchment",
+              "hex": "#EADBBD",
+              "role": "Top"
+            },
+            {
+              "name": "Chestnut",
+              "hex": "#754C35",
+              "role": "Trouser"
+            },
+            {
+              "name": "Deep Umber",
+              "hex": "#52382A",
+              "role": "Coat"
+            },
+            {
+              "name": "Harvest Saffron",
+              "hex": "#3D3A00",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Warm Ink",
+              "hex": "#263A3A",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Burnished Graphite",
+              "hex": "#A49D93",
+              "role": "Bottom"
+            },
+            {
+              "name": "Midnight Pomegranate",
+              "hex": "#5C1717",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Spiced Apricot",
+              "hex": "#562600",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "True Winter": {
+      "review_status": "pending",
+      "season_id": "true-winter",
+      "season_name": "True Winter",
+      "family": "Winter",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "deep",
+        "chroma_key": "clear",
+        "contrast_key": "high",
+        "dimension_summary": "Cool undertone · Deep-and-icy value range · Pure clear chroma · High crisp contrast",
+        "why_it_works": "Pure crimson, cobalt, emerald, crisp white, and jet-charcoal mirror sharp cool clarity and high contrast."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Pewter",
+              "hex": "#7F899C",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Pure Blue-Red",
+              "hex": "#D90429",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#313949",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Primary Electric Cobalt",
+              "hex": "#0047AB",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Ice Gray",
+              "hex": "#DDE6F0",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Jet Black",
+              "hex": "#000000",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Crisp Cherry",
+              "hex": "#C33A48",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Ice Gray",
+              "hex": "#DDE6F0",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Vivid Pure Magenta",
+              "hex": "#E0007A",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Cool Navy",
+              "hex": "#172848",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Crisp Carnation",
+              "hex": "#DE003B",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Pewter",
+              "hex": "#7F899C",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#313949",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Crisp Pine-Emerald",
+              "hex": "#00875A",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Pure Icy Cyan",
+              "hex": "#9BF6FF",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Jet Black",
+              "hex": "#000000",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Cool Navy",
+              "hex": "#172848",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Crisp Spruce",
+              "hex": "#009955",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Crisp Silver",
+              "hex": "#44647D",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Crisp Peacock",
+              "hex": "#009672",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Glacial Silver",
+              "hex": "#B4B6DB",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Stark Icy Pink",
+              "hex": "#FFD6EC",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Ice Gray",
+              "hex": "#DDE6F0",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Glacial Blush",
+              "hex": "#E60060",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Crisp Aqua",
+              "hex": "#72E8FC",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Icy Spruce",
+              "hex": "#34A47F",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Jet Black",
+              "hex": "#000000",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#313949",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Laser Royal Blue",
+              "hex": "#0055D4",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Crisp Peony",
+              "hex": "#FC0076",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Crisp Pine-Emerald",
+              "hex": "#00875A",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Pewter",
+              "hex": "#7F899C",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Icy Cerise",
+              "hex": "#EA004D",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Crisp Silver",
+              "hex": "#44647D",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Crisp Seafoam",
+              "hex": "#369365",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Optic White",
+              "hex": "#FFFFFF",
+              "role": "Top"
+            },
+            {
+              "name": "Blue Charcoal",
+              "hex": "#313949",
+              "role": "Trouser"
+            },
+            {
+              "name": "Pewter",
+              "hex": "#7F899C",
+              "role": "Coat"
+            },
+            {
+              "name": "Glacial Verdigris",
+              "hex": "#4E9B82",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Ice Gray",
+              "hex": "#DDE6F0",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Glacial Silver",
+              "hex": "#B4B6DB",
+              "role": "Bottom"
+            },
+            {
+              "name": "True Jewel Emerald",
+              "hex": "#009E6B",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Icy Carnation",
+              "hex": "#A5003C",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Cool Winter": {
+      "review_status": "pending",
+      "season_id": "cool-winter",
+      "season_name": "Cool Winter",
+      "family": "Winter",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "medium",
+        "chroma_key": "clear",
+        "contrast_key": "high",
+        "dimension_summary": "Distinctly Cool undertone · Medium-to-deep value · Frosted jewel chroma · Medium-to-high contrast",
+        "why_it_works": "Sapphire, amethyst, cool raspberry, icy lilac, and silver-charcoal excel when cool icy-jewel temperature is unmistakable."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Steel",
+              "hex": "#8592AC",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Royal Amethyst",
+              "hex": "#6624B8",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Slate Charcoal",
+              "hex": "#363C50",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Ultramarine Jewel",
+              "hex": "#3B34AB",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Polar Gray",
+              "hex": "#D7E1F1",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Ink Black",
+              "hex": "#111521",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Crisp Heather",
+              "hex": "#E1CBFE",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Polar Gray",
+              "hex": "#D7E1F1",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Crisp Rose",
+              "hex": "#A11C5E",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Crisp Black",
+              "hex": "#20294E",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Crisp Violet",
+              "hex": "#6300AA",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Steel",
+              "hex": "#8592AC",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Slate Charcoal",
+              "hex": "#363C50",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Cool Magenta-Plum",
+              "hex": "#991F78",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Imperial Purple",
+              "hex": "#5228A1",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Ink Black",
+              "hex": "#111521",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Crisp Black",
+              "hex": "#20294E",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Crisp Berry",
+              "hex": "#DDBCDB",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Jewel Silver",
+              "hex": "#3D627D",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Crisp Iris",
+              "hex": "#3D12AA",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Crisp Dove",
+              "hex": "#6A6B83",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Crisp Twilight",
+              "hex": "#4D42BB",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Polar Gray",
+              "hex": "#D7E1F1",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Crisp Lilac",
+              "hex": "#EEC9F7",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Crisp Raspberry",
+              "hex": "#830071",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Icy Heather",
+              "hex": "#7B01B4",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Ink Black",
+              "hex": "#111521",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Slate Charcoal",
+              "hex": "#363C50",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Jewel Mulberry",
+              "hex": "#871E66",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Crisp Navy",
+              "hex": "#1328BA",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Cool Magenta-Plum",
+              "hex": "#991F78",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Steel",
+              "hex": "#8592AC",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Crisp Magenta",
+              "hex": "#930086",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Jewel Silver",
+              "hex": "#3D627D",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Crisp Orchid",
+              "hex": "#890053",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Snow White",
+              "hex": "#F9FCFF",
+              "role": "Top"
+            },
+            {
+              "name": "Slate Charcoal",
+              "hex": "#363C50",
+              "role": "Trouser"
+            },
+            {
+              "name": "Steel",
+              "hex": "#8592AC",
+              "role": "Coat"
+            },
+            {
+              "name": "Glacial Violet",
+              "hex": "#4E0095",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Polar Gray",
+              "hex": "#D7E1F1",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Crisp Dove",
+              "hex": "#6A6B83",
+              "role": "Bottom"
+            },
+            {
+              "name": "Crisp Azure",
+              "hex": "#225882",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Icy Twilight",
+              "hex": "#633BB4",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Bright Winter": {
+      "review_status": "pending",
+      "season_id": "bright-winter",
+      "season_name": "Bright Winter",
+      "family": "Winter",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "medium",
+        "chroma_key": "clear",
+        "contrast_key": "high",
+        "dimension_summary": "Cool-neutral undertone · Medium-to-deep + icy value · Electric vivid chroma · High radiant contrast",
+        "why_it_works": "High-clarity magenta, cyan, cobalt, emerald, and crisp monochrome pairings match striking contrast and vivid clarity."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Silver Blue",
+              "hex": "#91A4BF",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Neon Rose-Pink",
+              "hex": "#FF2496",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Blue Graphite",
+              "hex": "#343D53",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Icy Azure",
+              "hex": "#14A8FF",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Icy Silver",
+              "hex": "#E3EDF9",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Black Ink",
+              "hex": "#101521",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Glacial Aqua",
+              "hex": "#31C5FF",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Icy Silver",
+              "hex": "#E3EDF9",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Laser Cherry",
+              "hex": "#FF1F5A",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Midnight Navy",
+              "hex": "#1A2C55",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Icy Berry",
+              "hex": "#FF67D5",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Silver Blue",
+              "hex": "#91A4BF",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Blue Graphite",
+              "hex": "#343D53",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Vivid Mint-Emerald",
+              "hex": "#12E098",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Electric Violet",
+              "hex": "#9438FF",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Black Ink",
+              "hex": "#101521",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Midnight Navy",
+              "hex": "#1A2C55",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Crisp Fuchsia",
+              "hex": "#EE5AE9",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Crisp Platinum",
+              "hex": "#3F6580",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Crisp Capri",
+              "hex": "#00F9FF",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Icy Slate",
+              "hex": "#74758D",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Icy Electric Aqua",
+              "hex": "#75F8FF",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Icy Silver",
+              "hex": "#E3EDF9",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Glacial Peacock",
+              "hex": "#97FFF1",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Icy Peacock",
+              "hex": "#56FFD7",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Icy Magenta",
+              "hex": "#FF4EC0",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Black Ink",
+              "hex": "#101521",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Blue Graphite",
+              "hex": "#343D53",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Neon Turquoise",
+              "hex": "#0AD4E0",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Icy Pool",
+              "hex": "#87F0FF",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Vivid Mint-Emerald",
+              "hex": "#12E098",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Silver Blue",
+              "hex": "#91A4BF",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Jewel Verdigris",
+              "hex": "#91FFD5",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Crisp Platinum",
+              "hex": "#3F6580",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Icy Rose",
+              "hex": "#FF4F94",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Bright White",
+              "hex": "#FCFEFF",
+              "role": "Top"
+            },
+            {
+              "name": "Blue Graphite",
+              "hex": "#343D53",
+              "role": "Trouser"
+            },
+            {
+              "name": "Silver Blue",
+              "hex": "#91A4BF",
+              "role": "Coat"
+            },
+            {
+              "name": "Icy Grape",
+              "hex": "#C063FF",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Icy Silver",
+              "hex": "#E3EDF9",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Icy Slate",
+              "hex": "#74758D",
+              "role": "Bottom"
+            },
+            {
+              "name": "Candy Flamingo-Pink",
+              "hex": "#FF66B5",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Icy Capri",
+              "hex": "#3FEAF7",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    },
+    "Deep Winter": {
+      "review_status": "pending",
+      "season_id": "deep-winter",
+      "season_name": "Deep Winter",
+      "family": "Winter",
+      "traits": {
+        "undertone_key": "cool",
+        "depth_key": "deep",
+        "chroma_key": "medium",
+        "contrast_key": "high",
+        "dimension_summary": "Cool-neutral (olive-friendly) undertone · Deep value · Rich jewel-noir chroma · Medium-to-high depth contrast",
+        "why_it_works": "Obsidian, plum-noir, deep sapphire, dark emerald, and crisp icy accents support rich cool-neutral depth."
+      },
+      "combinations": [
+        {
+          "id": "combo-01",
+          "category": "Everyday",
+          "title": "1. Effortless Daylight Everyday",
+          "swatches": [
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Light Base Top"
+            },
+            {
+              "name": "Crisp Slate",
+              "hex": "#493644",
+              "role": "Trouser / Skirt"
+            },
+            {
+              "name": "Crisp Blush",
+              "hex": "#450A24",
+              "role": "Collar / Scarf Pop"
+            },
+            {
+              "name": "Storm Charcoal",
+              "hex": "#353745",
+              "role": "Bag & Shoe"
+            }
+          ],
+          "tip": "Anchor your bottom and bag in easy neutrals and place your signature core colour closest to your face."
+        },
+        {
+          "id": "combo-02",
+          "category": "Everyday",
+          "title": "2. Smart Errands & Coffee Layering",
+          "swatches": [
+            {
+              "name": "Obsidian Sapphire",
+              "hex": "#0D1740",
+              "role": "Knit / Tee"
+            },
+            {
+              "name": "Crisp Ash",
+              "hex": "#827986",
+              "role": "Outer Layer / Jacket"
+            },
+            {
+              "name": "Black Onyx",
+              "hex": "#10101B",
+              "role": "Relaxed Bottom"
+            },
+            {
+              "name": "Icy Seafoam",
+              "hex": "#002321",
+              "role": "Small Accessory"
+            }
+          ],
+          "tip": "A deeper neutral jacket frames a luminous core knit for balanced everyday polish."
+        },
+        {
+          "id": "combo-03",
+          "category": "Work",
+          "title": "3. Tailored Desk-to-Dinner Authority",
+          "swatches": [
+            {
+              "name": "Crisp Ash",
+              "hex": "#827986",
+              "role": "Suit / Blazer"
+            },
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Crisp Blouse / Shirt"
+            },
+            {
+              "name": "Icy Blush",
+              "hex": "#581833",
+              "role": "Neckline / Statement Accent"
+            },
+            {
+              "name": "Dark Navy",
+              "hex": "#1D2843",
+              "role": "Belt & Loafer"
+            }
+          ],
+          "tip": "High-wear tailoring in a deep power neutral lets you rotate three different core tops all week."
+        },
+        {
+          "id": "combo-04",
+          "category": "Work",
+          "title": "4. Creative Meetings & Presentations",
+          "swatches": [
+            {
+              "name": "Jewel Blush",
+              "hex": "#34021D",
+              "role": "Primary Blouse / Knit"
+            },
+            {
+              "name": "Crisp Slate",
+              "hex": "#493644",
+              "role": "Tailored Trouser"
+            },
+            {
+              "name": "Storm Charcoal",
+              "hex": "#353745",
+              "role": "Structured Tote"
+            },
+            {
+              "name": "Crisp Verdigris",
+              "hex": "#052E24",
+              "role": "Scarf / Jewellery Note"
+            }
+          ],
+          "tip": "Extended core shades photograph cleanly on video calls while staying harmonious in room light."
+        },
+        {
+          "id": "combo-05",
+          "category": "Casual",
+          "title": "5. Relaxed Weekend & Market Walk",
+          "swatches": [
+            {
+              "name": "Nocturnal Aubergine",
+              "hex": "#250C33",
+              "role": "Relaxed Top"
+            },
+            {
+              "name": "Black Onyx",
+              "hex": "#10101B",
+              "role": "Casual Trouser / Denim"
+            },
+            {
+              "name": "Dark Navy",
+              "hex": "#1D2843",
+              "role": "Light Cardigan"
+            },
+            {
+              "name": "Icy Raspberry",
+              "hex": "#2E0023",
+              "role": "Crossbody / Sneaker Trim"
+            }
+          ],
+          "tip": "Soft mid-tone neutrals keep weekend layers cohesive without feeling overly formal."
+        },
+        {
+          "id": "combo-06",
+          "category": "Casual",
+          "title": "6. Travel & Carry-On Capsule Trio",
+          "swatches": [
+            {
+              "name": "Muted Silver",
+              "hex": "#496F8A",
+              "role": "Travel Coat / Trench"
+            },
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Breathable Tee"
+            },
+            {
+              "name": "Crisp Cobalt",
+              "hex": "#0D0C41",
+              "role": "Mid-Layer Knit"
+            },
+            {
+              "name": "Crisp Mist-Grey",
+              "hex": "#83A7C5",
+              "role": "Walkable Shoe"
+            }
+          ],
+          "tip": "Built around versatile neutrals plus one fresh mid-layer that hides travel creases."
+        },
+        {
+          "id": "combo-07",
+          "category": "Occasion",
+          "title": "7. Dinner, Theatre & Evening Out",
+          "swatches": [
+            {
+              "name": "Midnight Teal",
+              "hex": "#072833",
+              "role": "Dress / Evening Top"
+            },
+            {
+              "name": "Crisp Ash",
+              "hex": "#827986",
+              "role": "Evening Wrap / Coat"
+            },
+            {
+              "name": "Glacial Heather",
+              "hex": "#1E073D",
+              "role": "Clutch / Heel"
+            },
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Luminous Ear / Collar Detail"
+            }
+          ],
+          "tip": "Pair a saturated palette dress with your season's recommended metal finish near the jawline."
+        },
+        {
+          "id": "combo-08",
+          "category": "Occasion",
+          "title": "8. Wedding Guest & Garden Celebration",
+          "swatches": [
+            {
+              "name": "Glacial Spruce",
+              "hex": "#001F16",
+              "role": "Occasion Silhouette"
+            },
+            {
+              "name": "Crisp Lapis",
+              "hex": "#001751",
+              "role": "Floral / Print Accent"
+            },
+            {
+              "name": "Black Onyx",
+              "hex": "#10101B",
+              "role": "Wrap / Shawl"
+            },
+            {
+              "name": "Storm Charcoal",
+              "hex": "#353745",
+              "role": "Sandal & Clutch"
+            }
+          ],
+          "tip": "Light neutrals in shoes and wraps let occasion colours stay celebratory and airy."
+        },
+        {
+          "id": "combo-09",
+          "category": "Festive",
+          "title": "9. Holiday & Cultural Festive Gathering",
+          "swatches": [
+            {
+              "name": "Darkest Fuchsia-Plum",
+              "hex": "#3F0C33",
+              "role": "Primary Garment"
+            },
+            {
+              "name": "Icy Flamingo",
+              "hex": "#4F001E",
+              "role": "Contrast Border / Dupatta / Scarf"
+            },
+            {
+              "name": "Crisp Verdigris",
+              "hex": "#052E24",
+              "role": "Embellishment / Jewellery Tone"
+            },
+            {
+              "name": "Crisp Slate",
+              "hex": "#493644",
+              "role": "Grounded Footwear"
+            }
+          ],
+          "tip": "Works across Western festive wear and traditional cultural ensembles using rich two-colour harmony."
+        },
+        {
+          "id": "combo-10",
+          "category": "Festive",
+          "title": "10. New Year & Evening Celebration",
+          "swatches": [
+            {
+              "name": "Crisp Periwinkle",
+              "hex": "#15102D",
+              "role": "Statement Piece"
+            },
+            {
+              "name": "Muted Silver",
+              "hex": "#496F8A",
+              "role": "Tailored Base"
+            },
+            {
+              "name": "Glacial Cerise",
+              "hex": "#380014",
+              "role": "Lustrous Layer"
+            },
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Bright Highlight"
+            }
+          ],
+          "tip": "Combine a lustrous fabric finish with your season's metal tone for effortless evening glow."
+        },
+        {
+          "id": "combo-11",
+          "category": "Neutral + Accent",
+          "title": "11. Minimalist Neutral Column + One Pop",
+          "swatches": [
+            {
+              "name": "Ice White",
+              "hex": "#F2F6FC",
+              "role": "Top"
+            },
+            {
+              "name": "Storm Charcoal",
+              "hex": "#353745",
+              "role": "Trouser"
+            },
+            {
+              "name": "Crisp Slate",
+              "hex": "#493644",
+              "role": "Coat"
+            },
+            {
+              "name": "Dark Verdigris",
+              "hex": "#162C23",
+              "role": "Single Bold Accent"
+            }
+          ],
+          "tip": "Ideal if you prefer quiet monochrome dressing with a single intentional pop in a scarf, lip, or bag."
+        },
+        {
+          "id": "combo-12",
+          "category": "Neutral + Accent",
+          "title": "12. Grounded Dark Neutral + Luminous Collar",
+          "swatches": [
+            {
+              "name": "Crisp Ash",
+              "hex": "#827986",
+              "role": "Outerwear"
+            },
+            {
+              "name": "Crisp Mist-Grey",
+              "hex": "#83A7C5",
+              "role": "Bottom"
+            },
+            {
+              "name": "Blackberry Ink",
+              "hex": "#2E0F2E",
+              "role": "Collarbone Layer"
+            },
+            {
+              "name": "Glacial Capri",
+              "hex": "#061C22",
+              "role": "Secondary Accent"
+            }
+          ],
+          "tip": "Uses a core palette collar layer to lift deeper neutrals right below your chin."
+        }
+      ]
+    }
+  }
+}

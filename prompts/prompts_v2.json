@@ -7,7 +7,16 @@
       "title": "1. Four-Hex 16-Season Shortlist & Tie-Breaker Check",
       "when_to_use": "When you have sampled your four local hex codes (cheek, hair, iris, lip) in the Studio Hex Sampler and want a structured starting shortlist.",
       "inputs": "Four sampled hex codes (cheek skin, hair, eye iris, lip), lighting label, cast-fix status, and the 16-season reference.",
-      "template": "Treat this as subjective self-guided styling—never a clinical or consultant service. Rules: share hex codes not the face; any skin depth can suit any season; do not default brown or deep skin to Deep Autumn or Deep Winter; olive can pair with warm or cool palettes.\n\nSampled hexes: skin (cheek) {{SKIN_HEX}}, hair {{HAIR_HEX}}, eye (iris) {{EYE_HEX}}, lip {{LIP_HEX}}.\nLighting label: {{LIGHTING_LABEL}} ({{CAST_FIX_NOTE}}).\n\nUse the hexes only to gauge relative lightness and contrast alongside my real drape observations—never infer undertone from pixels alone. Give my top two candidate seasons from the 16-season list with a confidence label (Clear / Leaning / Close call), plus one daylight fabric tie-breaker and one lip-family tie-breaker."
+      "template": "Treat this as subjective self-guided styling—never a clinical or consultant service. Rules: share hex codes not the face; any skin depth can suit any season; do not default brown or deep skin to Deep Autumn or Deep Winter; olive can pair with warm or cool palettes.\n\nSampled hexes: skin (cheek) {{SKIN_HEX}}, hair {{HAIR_HEX}}, eye (iris) {{EYE_HEX}}, lip {{LIP_HEX}}.\nLighting label: {{LIGHTING_LABEL}} ({{CAST_FIX_NOTE}}).\n\nUse the hexes only to gauge relative lightness and contrast alongside my real drape observations—never infer undertone from pixels alone. Give my top two candidate seasons from the 16-season list with a confidence label (Clear / Leaning / Close call), plus one daylight fabric tie-breaker and one lip-family tie-breaker.",
+      "category": "Colour analysis",
+      "purpose": "Compare relative lightness and feature contrast alongside your real daylight drape observations to narrow down two sister palettes.",
+      "instructions": "Sample your four local HEX codes in the Draping Studio Hex Sampler, note your daylight setup, and paste with your real fabric observations.",
+      "required_inputs": "Four sampled hex codes (cheek skin, hair, eye iris, lip), lighting label, cast-fix status, and the 16-season reference.",
+      "example_input": "Skin #D8B29C, hair #4B362A, eye #5A4638, lip #B97876. Lighting: Indirect north window (Colour-cast fix applied). Real drape note: warm cream looked smoother than stark optic white.",
+      "example_output": "Top candidates: Soft Autumn vs. True Autumn (Confidence: Leaning). Daylight fabric tie-breaker: compare Desert Sage vs. richer Terracotta near your collarbone. Lip tie-breaker: sheer warm rose-brown vs. spiced brick.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "External AI tools cannot measure true skin undertone from screen HEX pixels alone; always confirm between your top two candidates using real fabrics in natural daylight.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_02",
@@ -15,7 +24,16 @@
       "title": "2. Buy or Skip? Online Cart Checker",
       "when_to_use": "Before paying for clothes, eyewear, or makeup online.",
       "inputs": "Item colour/fabric description (or hex from Colour Match), your season block, and budget.",
-      "template": "Treat this as subjective styling. Any skin depth can suit any season. Item: [COLOUR HEX/NAME, FABRIC & SILHOUETTE]. My palette: [PASTE MY 40-COLOUR SEASON BLOCK]. Context: [PRICE, OCCASION, OWNED PAIRINGS]. Return Palette Fit (In Palette / Close / Style with Caution), Placement (near face vs. bottom/bag/shoe), 3 Closet Pairings, and a BUY / SKIP / BUFFER recommendation."
+      "template": "Treat this as subjective styling. Any skin depth can suit any season. Item: [COLOUR HEX/NAME, FABRIC & SILHOUETTE]. My palette: [PASTE MY 40-COLOUR SEASON BLOCK]. Context: [PRICE, OCCASION, OWNED PAIRINGS]. Return Palette Fit (In Palette / Close / Style with Caution), Placement (near face vs. bottom/bag/shoe), 3 Closet Pairings, and a BUY / SKIP / BUFFER recommendation.",
+      "category": "Shopping",
+      "purpose": "Evaluate an online cart item or in-store piece before purchasing so you buy fewer orphan garments.",
+      "instructions": "Sample the item colour in Colour Match (or describe the shade and fabric), add the price and items you already own, and paste with your season block.",
+      "required_inputs": "Item colour/fabric description (or hex from Colour Match), your season block, and budget.",
+      "example_input": "Item: #2EC4B6 washed linen camp shirt. Palette: True Spring 40-colour block. Context: USD 58, weekend & smart-casual work, owned ivory trousers and camel loafers.",
+      "example_output": "Palette Fit: In Palette (Clear Aqua family). Placement: Strong near face. 3 Pairings: (1) Ivory trousers + camel loafers, (2) Honey shorts + gold hoops, (3) Layered open over a white tank. Suggestion: Good potential purchase.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Retailer product photos often use warm spotlights or colour grading; check return terms and compare the delivered fabric in daylight.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_03",
@@ -23,7 +41,16 @@
       "title": "3. 24-Piece Capsule Wardrobe Architect",
       "when_to_use": "Planning a cohesive seasonal capsule around your real work and weekend week.",
       "inputs": "Climate, weekly schedule, budget, owned staples, and your season block.",
-      "template": "Build a practical 24-piece capsule around [CLIMATE & WEEKLY SCHEDULE] using [PASTE MY SEASON BLOCK] and keeping my owned staples [LIST ITEMS]. Group into Tops, Bottoms, Layers, Occasionwear, Footwear, and Bags—using Power Neutrals for coats/trousers/bags and Core or Accent colours near the collar."
+      "template": "Build a practical 24-piece capsule around [CLIMATE & WEEKLY SCHEDULE] using [PASTE MY SEASON BLOCK] and keeping my owned staples [LIST ITEMS]. Group into Tops, Bottoms, Layers, Occasionwear, Footwear, and Bags—using Power Neutrals for coats/trousers/bags and Core or Accent colours near the collar.",
+      "category": "Capsule wardrobe",
+      "purpose": "Design a practical, climate-adapted capsule around clothes you already own rather than buying a rigid fixed number of new items.",
+      "instructions": "Enter your local climate, typical 7-day work/casual split, comfortable item count, and owned staples alongside your season block.",
+      "required_inputs": "Climate, weekly schedule, budget, owned staples, and your season block.",
+      "example_input": "Climate: Mild rainy autumn, 3 office days + 4 casual days. Palette: Cool Summer. Owned staples: navy wool coat, charcoal trousers, crisp rose blouse, silver loafers.",
+      "example_output": "Practical 18–24 piece structure keeping all 4 owned staples: 2 coats/blazers in cool neutrals, 4 bottoms, 7 tops in core cool blues/berries, 2 layering knits, 2 pairs of walkable shoes, 1 structured bag.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Treat suggested item counts as flexible templates; adapt silhouettes to your climate, cultural dress preferences, and comfort needs.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_04",
@@ -31,7 +58,16 @@
       "title": "4. Style-With-Caution & Cultural Garment Buffer",
       "when_to_use": "Wearing a beloved, uniform, bridal, or culturally meaningful garment outside your core palette.",
       "inputs": "Garment colour/type, occasion, and your season block.",
-      "template": "I am wearing [GARMENT & COLOUR] for [OCCASION] while honouring my [PASTE MY SEASON BLOCK] harmony. Suggest 3 concrete ways to frame or buffer my neckline using my Power Neutrals, best metal finishes, scarves/layers, and lip family."
+      "template": "I am wearing [GARMENT & COLOUR] for [OCCASION] while honouring my [PASTE MY SEASON BLOCK] harmony. Suggest 3 concrete ways to frame or buffer my neckline using my Power Neutrals, best metal finishes, scarves/layers, and lip family.",
+      "category": "Outfit creation",
+      "purpose": "Wear a cherished, uniform, gifted, or culturally meaningful garment outside your core palette comfortably by framing your neckline.",
+      "instructions": "Describe the garment colour, neckline shape, and event context together with your season block.",
+      "required_inputs": "Garment colour/type, occasion, and your season block.",
+      "example_input": "Garment: Jet-black required work blazer. Occasion: Client presentation. Palette: Light Spring.",
+      "example_output": "3 Neckline Buffers: (1) Layer an open Pastel Peach silk blouse collar over the lapel, (2) Add a Pale Champagne Gold pendant and warm apricot sheer lip, (3) Drape a Spring Mint lightweight scarf inside the V-neck.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Styling buffers soften contrast visually near the chin; always prioritise workplace or cultural dress codes and personal comfort.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_05",
@@ -39,7 +75,16 @@
       "title": "5. 7-Day Carry-On Travel Packing Matrix",
       "when_to_use": "Packing light with maximum outfit combinations and zero orphan items.",
       "inputs": "Destination weather, trip length, activities, and your season block.",
-      "template": "Create a 10-item carry-on packing list for [DESTINATION, DAYS & ACTIVITIES] anchored in 2 Power Neutrals, 2 Core Shades, and 1 Accent Shade from [PASTE MY SEASON BLOCK]. List 10 complete daytime/evening outfits from those 10 pieces."
+      "template": "Create a 10-item carry-on packing list for [DESTINATION, DAYS & ACTIVITIES] anchored in 2 Power Neutrals, 2 Core Shades, and 1 Accent Shade from [PASTE MY SEASON BLOCK]. List 10 complete daytime/evening outfits from those 10 pieces.",
+      "category": "Travel styling",
+      "purpose": "Pack a compact carry-on capsule where every top, bottom, and layer cross-coordinates across changing weather and activities.",
+      "instructions": "Specify destination temperature range, trip duration, walking/dining plans, and your season block.",
+      "required_inputs": "Destination weather, trip length, activities, and your season block.",
+      "example_input": "Destination: 5 days in Milan in October (12–19C, museum walking + 2 smart dinners). Palette: Deep Autumn.",
+      "example_output": "10-piece carry-on list anchored in Espresso & Camel neutrals + Oxblood & Pine accents, yielding 10 complete day-to-evening outfits with two pairs of broken-in shoes.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Check real local weather forecasts 48 hours before departure and prioritise broken-in footwear over colour symmetry.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_06",
@@ -47,7 +92,16 @@
       "title": "6. Makeup Shade Family In-Store Tester Guide",
       "when_to_use": "Testing lip, blush, and eye shade families in natural daylight without guessing.",
       "inputs": "Preferred finish (sheer/satin/velvet), occasion, and your season block.",
-      "template": "Using [PASTE MY SEASON BLOCK], translate my lip, blush, and eyeshadow shade families into practical daylight swatching cues on the back of my hand. Focus strictly on shade families and undertone—do not invent brand or SKU names."
+      "template": "Using [PASTE MY SEASON BLOCK], translate my lip, blush, and eyeshadow shade families into practical daylight swatching cues on the back of my hand. Focus strictly on shade families and undertone—do not invent brand or SKU names.",
+      "category": "Beauty",
+      "purpose": "Translate your season's lip, blush, and eyeshadow colour families into practical in-store daylight testing cues without brand guesswork.",
+      "instructions": "Note your preferred coverage/finish (balm, satin, sheer tint) and paste your season block.",
+      "required_inputs": "Preferred finish (sheer/satin/velvet), occasion, and your season block.",
+      "example_input": "Preferred finish: Sheer hydrating lip balm and cream blush for everyday office wear. Palette: Soft Summer.",
+      "example_output": "Daylight wrist/jawline swatch guide: Look for cool-neutral rose-mauve and muted plum-berry balms that look velvety rather than bright orange-coral or stark neon pink when checked outside the store.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Lip pigmentation and skin chemistry shift how sheer cosmetics dry down; never rely on digital HEX codes to buy non-returnable makeup sight unseen.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_07",
@@ -55,7 +109,16 @@
       "title": "7. Salon Colourist Tone & Dimension Brief",
       "when_to_use": "Preparing clear, photo-free tone notes to discuss with your hairstylist.",
       "inputs": "Natural hair depth, maintenance preference, and your season block.",
-      "template": "Write a concise visual brief to show my hairstylist based on [NATURAL DEPTH & MAINTENANCE LEVEL] and [PASTE MY SEASON BLOCK]. Describe flattering tonal reflections, face-framing placement, and tones to test with caution—using zero chemical or formula instructions."
+      "template": "Write a concise visual brief to show my hairstylist based on [NATURAL DEPTH & MAINTENANCE LEVEL] and [PASTE MY SEASON BLOCK]. Describe flattering tonal reflections, face-framing placement, and tones to test with caution—using zero chemical or formula instructions.",
+      "category": "Beauty",
+      "purpose": "Prepare clear, non-technical visual tone words to show a professional hairstylist without chemical or formula instructions.",
+      "instructions": "Describe your current natural hair level, grey-blending preference, and maintenance schedule alongside your season block.",
+      "required_inputs": "Natural hair depth, maintenance preference, and your season block.",
+      "example_input": "Natural depth: Medium dark brown with 20% silver at temples, low-maintenance appointments every 4 months. Palette: True Winter.",
+      "example_output": "Salon discussion brief: Maintain crisp cool espresso depth and natural silver-charcoal contrast with high-shine cool glossing; steer clear of warm golden-caramel ribbons.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Hair porosity and previous dye history require an in-person strand assessment by a qualified hairstylist.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_08",
@@ -63,7 +126,16 @@
       "title": "8. Wedding, Festive & Special-Occasion Outfit Builder",
       "when_to_use": "Planning guest, bridal, festive, or formal outfits with metal, gem, and lip harmony.",
       "inputs": "Event dress code, cultural traditions, weather, and your season block.",
-      "template": "Design 3 head-to-toe occasion outfits for [EVENT & CULTURAL/DRESS CODE] using [PASTE MY SEASON BLOCK]. Specify garment shade, accent colour, metal finish, gemstone family, shoe/bag neutral, and lip harmony."
+      "template": "Design 3 head-to-toe occasion outfits for [EVENT & CULTURAL/DRESS CODE] using [PASTE MY SEASON BLOCK]. Specify garment shade, accent colour, metal finish, gemstone family, shoe/bag neutral, and lip harmony.",
+      "category": "Occasion styling",
+      "purpose": "Plan complete outfits for weddings, holidays, dinners, or cultural celebrations across clothing, metals, gems, and makeup families.",
+      "instructions": "Share the event formality, cultural or venue norms, climate, and any pieces you already own plus your season block.",
+      "required_inputs": "Event dress code, cultural traditions, weather, and your season block.",
+      "example_input": "Event: Late-December evening wedding reception (indoor heated venue, festive cocktail or sari/lehenga welcome). Palette: Bright Winter.",
+      "example_output": "3 head-to-toe options (tailored jewel jumpsuit, vivid emerald silk drape/sari with silver zari, or crisp monochrome column with fuchsia clutch), including white-gold/silver jewellery and cool berry lip family.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Confirm host dress-code or cultural colour etiquette (such as bridal colours reserved for the couple) before finalising.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_09",
@@ -71,7 +143,16 @@
       "title": "9. Closet Audit Action Plan (After F8 Scan)",
       "when_to_use": "Turning your Closet Audit results and Wardrobe Gaps into tidy rail combinations.",
       "inputs": "List of Close/Outside items + Wardrobe Gap shades from Closet Audit, and your season block.",
-      "template": "Here are my Closet Audit items marked Close/Outside [LIST ITEMS] and my missing Core Shades [LIST GAPS] for [PASTE MY SEASON BLOCK]. Show me how to pair the Close/Outside pieces with buffers I already own, and pick the top 2 gap colours that unlock the most outfits."
+      "template": "Here are my Closet Audit items marked Close/Outside [LIST ITEMS] and my missing Core Shades [LIST GAPS] for [PASTE MY SEASON BLOCK]. Show me how to pair the Close/Outside pieces with buffers I already own, and pick the top 2 gap colours that unlock the most outfits.",
+      "category": "Closet organisation",
+      "purpose": "Turn your Closet Audit results into restyling ideas for owned clothes and identify the 1–2 highest-utility gaps.",
+      "instructions": "Paste the Close/Outside garments from your Closet Audit plus your missing core shades and season block.",
+      "required_inputs": "List of Close/Outside items + Wardrobe Gap shades from Closet Audit, and your season block.",
+      "example_input": "Close/Outside owned items: Mustard cardigan, optic white tee, charcoal trousers. Missing core shades: Dusty Rose, Sea Teal. Palette: True Summer.",
+      "example_output": "Keep charcoal trousers as an easy bottom neutral; wear optic white layered under a cool blue shirt; pair one new Sea Teal scarf or cardigan to connect 4 existing bottoms.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Never discard functional, well-fitting clothes solely because of palette labels—restyle away from the face or wear with neckline buffers until natural replacement.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_10",
@@ -79,7 +160,16 @@
       "title": "10. Pattern, Print & Stripe Harmony Check",
       "when_to_use": "Deciding whether a floral, stripe, check, or paisley print suits your palette.",
       "inputs": "Background colour, accent colours, print scale/contrast, and your season block.",
-      "template": "Evaluate this print [BACKGROUND SHADE, ACCENT SHADES, CONTRAST LEVEL] against [PASTE MY SEASON BLOCK]. Explain whether the dominant ground colour and contrast level harmonise near my face and how to pair it with a solid layer."
+      "template": "Evaluate this print [BACKGROUND SHADE, ACCENT SHADES, CONTRAST LEVEL] against [PASTE MY SEASON BLOCK]. Explain whether the dominant ground colour and contrast level harmonise near my face and how to pair it with a solid layer.",
+      "category": "Outfit creation",
+      "purpose": "Assess multi-colour prints, stripes, florals, and checks by evaluating background dominance and visual contrast scale.",
+      "instructions": "Describe the dominant background colour (~60%+ of fabric), secondary print colours, and pattern size/contrast with your season block.",
+      "required_inputs": "Background colour, accent colours, print scale/contrast, and your season block.",
+      "example_input": "Print: Medium-scale botanical dress with warm olive-moss ground (65%), cream leaves (25%), and small rust petals (10%). Palette: True Autumn.",
+      "example_output": "Harmony check: Strong alignment—the warm moss ground and medium earthy contrast echo True Autumn directly. Pair with tan leather sandals or a camel wrap.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Small accent threads in a print rarely disrupt harmony if the dominant background shade suits your palette.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_11",
@@ -87,7 +177,16 @@
       "title": "11. Eyewear, Jewellery & Neckwear Selector",
       "when_to_use": "Choosing frames, earrings, gemstones, and scarves that sit right on or near your face.",
       "inputs": "Accessory type, daily style, and your season block.",
-      "template": "Recommend 4 versatile options for [GLASSES / SUNGLASSES / JEWELLERY / SCARF] using [PASTE MY SEASON BLOCK], covering acetate/tortoise tones, metal finishes, and stone/fabric families."
+      "template": "Recommend 4 versatile options for [GLASSES / SUNGLASSES / JEWELLERY / SCARF] using [PASTE MY SEASON BLOCK], covering acetate/tortoise tones, metal finishes, and stone/fabric families.",
+      "category": "Shopping",
+      "purpose": "Choose high-wear face-framing accessories—eyewear frames, everyday earrings, watches, and neckwear—that anchor your daily style.",
+      "instructions": "Specify which accessory you are shopping for, your daily dress code, and your season block.",
+      "required_inputs": "Accessory type, daily style, and your season block.",
+      "example_input": "Accessory: Everyday prescription glasses frames for video calls and office wear. Palette: Warm Autumn.",
+      "example_output": "4 frame directions: (1) Honey-amber tortoiseshell acetate, (2) Brushed bronze wire rim, (3) Warm olive-horn translucent frame, (4) Espresso-gold browline.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Frame bridge fit, lens prescription thickness, and face width matter as much as colour—try frames on in person where possible.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     },
     {
       "id": "prompt_12",
@@ -95,7 +194,16 @@
       "title": "12. Quarterly Budget & Cost-Per-Wear Priority Planner",
       "when_to_use": "Planning calm, intentional purchases with low cost-per-wear.",
       "inputs": "Quarterly budget, top 3 wardrobe gaps, expected wears per month, and your season block.",
-      "template": "Prioritise my wardrobe gaps [LIST GAPS] within a budget of [BUDGET] using [PASTE MY SEASON BLOCK]. Calculate target Cost-Per-Wear from [EXPECTED MONTHLY WEARS] and assign each item to a Power Neutral, Core Colour, or Accent Colour."
+      "template": "Prioritise my wardrobe gaps [LIST GAPS] within a budget of [BUDGET] using [PASTE MY SEASON BLOCK]. Calculate target Cost-Per-Wear from [EXPECTED MONTHLY WEARS] and assign each item to a Power Neutral, Core Colour, or Accent Colour.",
+      "category": "Budget-conscious styling",
+      "purpose": "Prioritise optional shopping gaps calmly within your real budget using estimated cost-per-wear (`price / expected wears`).",
+      "instructions": "Enter your seasonal budget, currency, 1–3 candidate items, and realistic monthly wears alongside your season block.",
+      "required_inputs": "Quarterly budget, top 3 wardrobe gaps, expected wears per month, and your season block.",
+      "example_input": "Budget: GBP 160 for Q1. Candidates: (1) Camel wool coat GBP 130 (20 wears/mo), (2) Sequin top GBP 55 (1 wear/yr), (3) Warm teal merino knit GBP 45 (8 wears/mo). Palette: Warm Spring.",
+      "example_output": "Priority 1: Camel coat (est. GBP 1.08/wear over 6 cooler months) or Teal merino knit (est. GBP 0.94/wear); pause on the single-use sequin top and restyle an owned top with gold earrings instead.",
+      "how_to_use": "1. Copy your reusable Personal Style Profile block first (optional), then click Copy Prompt. 2. Paste into any free external AI chat assistant (ChatGPT, Gemini, Claude, or Copilot — no paid subscription required). 3. Replace bracketed placeholders with your text notes or sampled HEX codes.",
+      "limitations": "Estimated future wears are personal projections, not promised financial savings; buying nothing is always a valid budget choice.",
+      "privacy_reminder": "Privacy reminder: This kit has no built-in cloud AI and never transmits your data automatically. When pasting into an external AI tool, share text descriptions and sampled HEX codes rather than identifiable face photographs."
     }
   ]
 }

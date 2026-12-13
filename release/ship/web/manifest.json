@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "file_count": 73,
-  "total_bytes": 11133753,
+  "file_count": 75,
+  "total_bytes": 11727585,
   "files": [
     {
       "path": "app/icons/icon-192.png",
@@ -15,13 +15,13 @@
     },
     {
       "path": "app/index.html",
-      "size": 82053,
-      "sha256": "fb1457df3808f58fd78541ba90834d1828d63e3189fd44c9f1e02efbb9536563"
+      "size": 153360,
+      "sha256": "e65b9bc49410fbfff9a725100537356ebf59b05a92d04b304a2ddc86e34ad6dc"
     },
     {
       "path": "app/manifest.webmanifest",
-      "size": 700,
-      "sha256": "8445cd95d76f4a87bb23b8109fb44d693c25dcde011733cf86b4310da9215519"
+      "size": 724,
+      "sha256": "1e9ffe0ec4b57372dbf37c8a79b3e3bedf9ed18650568a77b2fa0a8917607264"
     },
     {
       "path": "assets/cards/01_True_Spring_Full_Card.png",
@@ -264,9 +264,14 @@
       "sha256": "b2fcc268d9ded2c3f27993356afefc8c1e7e7bda4f6b42f452047dd7db90c026"
     },
     {
+      "path": "blueprint/index.html",
+      "size": 250195,
+      "sha256": "00854aee8ac3a58b5a2bec12650f23098f503459601ffc71c9918a309fd61d5d"
+    },
+    {
       "path": "draping-studio/index.html",
-      "size": 225460,
-      "sha256": "878f053d7950567271a694c26cb528f4d8e6359e8015da71683c29cf533825f8"
+      "size": 248466,
+      "sha256": "06d70cc2b65d3118a4606b553635dadf6d71a4fdbe46abf93b2dd8192e0d603b"
     },
     {
       "path": "fonts/DMSans-Variable.woff2",
@@ -300,18 +305,18 @@
     },
     {
       "path": "gift-studio/index.html",
-      "size": 23548,
-      "sha256": "7cdc9deb77eb35e74ffdb7ddaed332cb52ffcf5b183743b00a2a2133169a5f4f"
+      "size": 25604,
+      "sha256": "af7325f05ea481e7c03e4a094df3c9437f503f7c06dac6769ce2361524fadb0e"
     },
     {
       "path": "help/index.html",
-      "size": 7427,
-      "sha256": "e6eb8e5f73519ee2d307a486458d0764ad92e2d6e2d89a4768f7736f2664f22b"
+      "size": 7869,
+      "sha256": "e788bdbd9e2df0c8b7e30a35dc192a848c57ed00a31622daf23e54b63f3e482d"
     },
     {
       "path": "index.html",
-      "size": 3462,
-      "sha256": "055808787d973ac5f1fbba734c1b824e7ba8e32ddfaa321f882baa6ea0661135"
+      "size": 3665,
+      "sha256": "e4e9fd82096d9166fe1184c10a7e0a1e07164ccf2d29a1157fd22e0e641d7fc7"
     },
     {
       "path": "js/closet_worker.js",
@@ -325,13 +330,13 @@
     },
     {
       "path": "js/shared_store.js",
-      "size": 28300,
-      "sha256": "575d7c95c330d40fd5b29a11d7199ddf9fd58b77332723e5494db2bde520dea3"
+      "size": 41679,
+      "sha256": "152884b1c886a2fc6c2f95362be8b14d0a4051c8bcab1f3ae3c4ba5e7ebe2fb7"
     },
     {
       "path": "js/studio_v2_tools.js",
-      "size": 13327,
-      "sha256": "69dbb148012d35a61a9890b345df8e4d1724b66cd7df668cfcbbdfd558cd1079"
+      "size": 26455,
+      "sha256": "f81c7416a70308618b4ec028cf5cacfc4c583b898b4b62528882b243c68af049"
     },
     {
       "path": "licence/index.html",
@@ -339,9 +344,14 @@
       "sha256": "2e8239cea75538a901257e52e84e0f4152152f3d4a3895ffabcdfb1ca9aaa340"
     },
     {
+      "path": "planner/index.html",
+      "size": 219225,
+      "sha256": "2fcd657b4688ba48d9829d486bf1875a7e52e10a1172821eabed73e89ae7858f"
+    },
+    {
       "path": "privacy/index.html",
-      "size": 5700,
-      "sha256": "b1269602899a7b471f0a7a698b8968e15c96e4f0ac3271aba57182c455a2193b"
+      "size": 6550,
+      "sha256": "14e3894a283a84c2e325a3e9bb87ace9ca76f7c100813b7f960bf74905946492"
     },
     {
       "path": "proof/index.html",
@@ -355,8 +365,8 @@
     },
     {
       "path": "sw.js",
-      "size": 2563,
-      "sha256": "5bdfc178be605eac353dfb37c8792852040e92c5f4133d670ea486a35ee818bf"
+      "size": 2580,
+      "sha256": "f76782d438287628b2e045830dbc19261e47fc959115a60aae45553df3f8970c"
     },
     {
       "path": "terms/index.html",

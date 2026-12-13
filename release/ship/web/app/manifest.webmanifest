@@ -1,7 +1,7 @@
 {
-  "name": "Capsule Glow Studio \u00b7 Personal Color & Capsule Styling Kit (v2)",
-  "short_name": "Glow Kit v2",
-  "description": "Self-guided 16-season draping studio, Colour Match, Closet Audit, 32 Pocket Cards, Lookbooks & Stylist Vault. 100% on-device.",
+  "name": "Capsule Glow Studio \u00b7 Personal Color & Capsule Styling Kit",
+  "short_name": "Glow Kit",
+  "description": "Self-guided 16-season colour discovery, Blueprint, Colour Match, Buy-or-Skip, Capsule Builder, Closet Audit, Occasion Planner & Prompt Vault. 100% on-device.",
   "start_url": "./",
   "scope": "../",
   "display": "standalone",

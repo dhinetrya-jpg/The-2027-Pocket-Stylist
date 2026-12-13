@@ -336,3 +336,163 @@ test('repeated actions are stable (idempotent updates, unique ids)', () => {
   for (let i = 0; i < 20; i++) ids.add(s.addItem({ name: 'n' + i, category: 'top' }).item.id);
   assert.equal(ids.size, 20);
 });
+
+test('shopping matches, shortlist, customer override & impulse shield persistence', () => {
+  const st = mockStorage();
+  const s = newStore(st);
+  const m1 = s.addShoppingMatch({
+    name: 'Silk rust blouse',
+    category: 'top',
+    hex: '#9c4a2d',
+    season: 'True Autumn',
+    classification: 'In your palette',
+    nearestName: 'Spiced Terracotta',
+    nearestHex: '#9c4a2d',
+    distance: 1.24,
+    shortlisted: false,
+    price: 68,
+    recommendation: 'Good potential purchase'
+  });
+  assert.equal(m1.ok, true);
+  assert.equal(m1.item.hex, '#9C4A2D');
+  assert.equal(m1.item.shortlisted, false);
+
+  const up = s.updateShoppingMatch(m1.item.id, { shortlisted: true, customerOverride: 'Buy after payday' });
+  assert.equal(up.ok, true);
+  const loaded = newStore(st).loadShopping();
+  assert.equal(loaded.status, 'ok');
+  assert.equal(loaded.shopping.matchItems.length, 1);
+  assert.equal(loaded.shopping.matchItems[0].shortlisted, true);
+  assert.equal(loaded.shopping.matchItems[0].customerOverride, 'Buy after payday');
+
+  // Impulse shield item
+  loaded.shopping.impulseItems.push({ id: 'imp-1', name: 'Sequin jacket', waitHours: 48, status: 'pausing' });
+  assert.equal(s.saveShopping(loaded.shopping).ok, true);
+  assert.equal(newStore(st).loadShopping().shopping.impulseItems.length, 1);
+
+  // Reject image data
+  assert.equal(s.addShoppingMatch({ name: 'bad', hex: '#112233', notes: 'data:image/png;base64,AAA' }).ok, false);
+
+  assert.equal(s.removeShoppingMatch(m1.item.id).ok, true);
+  assert.equal(newStore(st).loadShopping().shopping.matchItems.length, 0);
+});
+
+test('capsule, occasion plans, progress, full export/import & expanded report', () => {
+  const st = mockStorage({ initial: { [GS.RESULTS_KEY]: JSON.stringify([V2_RESULT]) } });
+  const s = newStore(st);
+  s.linkColourResult('res-1');
+  s.updateProfile({ fit: { notes: 'Breathable linen' }, wardrobe: { notes: 'Plenty of coats' } });
+  s.addShoppingMatch({ name: 'Camel trousers', category: 'bottom', hex: '#C8A97E', season: 'Soft Autumn', classification: 'In your palette', shortlisted: true, recommendation: 'Good potential purchase' });
+
+  const capRes = s.saveCapsule({
+    settings: { climate: 'temperate', lifestyle: 'hybrid' },
+    items: [
+      { id: 'c1', name: 'Cream blouse', category: 'top', qty: 2, owned: true, shoppingPriority: false },
+      { id: 'c2', name: 'Olive trousers', category: 'bottom', qty: 1, owned: false, shoppingPriority: true, shadeName: 'Soft Olive' }
+    ],
+    outfits: [{ name: 'Work Formula 1', pieces: ['Cream blouse', 'Olive trousers'] }]
+  });
+  assert.equal(capRes.ok, true);
+
+  const occRes = s.saveOccasionPlan({
+    occasion: 'Weddings',
+    formality: 'Formal',
+    summary: 'Soft sage silk midi dress + brushed gold earrings'
+  });
+  assert.equal(occRes.ok, true);
+  s.recordProgress('occasions', 'Occasion Planner', '../planner/?tab=occasions');
+  assert.equal(s.loadProgress().lastModule, 'occasions');
+
+  const rep = GS.buildReport({
+    profile: s.loadProfile().profile,
+    wardrobe: s.loadWardrobe().wardrobe,
+    shopping: s.loadShopping().shopping,
+    capsule: s.loadCapsule().capsule,
+    occasions: s.loadOccasions().occasions,
+    blueprintSummary: { lines: ['Signature colours: Sage, Warm Taupe', 'Jewellery metals: Brushed Gold'] }
+  });
+  const ids = rep.sections.map((x) => x.id);
+  assert.deepEqual(ids, ['colour', 'shopping', 'capsule', 'occasions', 'blueprint', 'notes']);
+
+  // Export & import round-trip with all extended keys
+  const exported = s.exportAll();
+  const st2 = mockStorage();
+  const s2 = newStore(st2);
+  const imp = s2.importAll(exported);
+  assert.equal(imp.ok, true);
+  assert.deepEqual(imp.imported, ['profile', 'wardrobe', 'shopping', 'capsule', 'occasions']);
+  assert.equal(s2.loadCapsule().capsule.items.length, 2);
+  assert.equal(s2.loadOccasions().occasions.plans.length, 1);
+  assert.equal(s2.loadShopping().shopping.matchItems.length, 1);
+
+  // Reset clears all v3 keys
+  const rst = s.reset();
+  assert.ok(rst.removed.includes(GS.SHOPPING_KEY));
+  assert.ok(rst.removed.includes(GS.CAPSULE_KEY));
+  assert.ok(rst.removed.includes(GS.OCCASIONS_KEY));
+  assert.ok(rst.removed.includes(GS.PROGRESS_KEY));
+  assert.equal(st.m.has(GS.RESULTS_KEY), true);
+});
+
+test('studio_v2_tools: assessFourDimensions, analyzeImagePatchQuality, styling & evaluateBuyOrSkip', () => {
+  global.GlowColor = require(path.join(ROOT, 'dist', 'deploy_web', 'js', 'color_science.js'));
+  const ST = require(path.join(ROOT, 'dist', 'deploy_web', 'js', 'studio_v2_tools.js'));
+  const seasons = JSON.parse(fs.readFileSync(path.join(ROOT, 'master_16_seasons.json'), 'utf8'));
+
+  // 1. Insufficient cues -> honest uncertainty, primarySeason === null
+  const rUncertain = ST.assessFourDimensions({ undertone: 'warm', depth: 'unsure', chroma: 'unsure', contrast: 'unsure' });
+  assert.equal(rUncertain.uncertain, true);
+  assert.equal(rUncertain.primarySeason, null);
+  assert.equal(rUncertain.confidence, 'Close call');
+
+  // 2. Olive undertone -> always treated honestly as Close call shortlist with olive explanation
+  const rOlive = ST.assessFourDimensions({ undertone: 'olive', depth: 'medium', chroma: 'soft', contrast: 'medium' });
+  assert.equal(rOlive.confidence, 'Close call');
+  assert.match(rOlive.explanation, /Olive overtones/);
+
+  // 3. Deep value + clear chroma + warm undertone -> can match Bright Spring (never forced exclusively to Deep seasons)
+  const rDeepBright = ST.assessFourDimensions({ undertone: 'warm', depth: 'deep', chroma: 'clear', contrast: 'high' });
+  assert.equal(rDeepBright.primarySeason, 'Bright Spring');
+
+  // 4. Patch quality detection: clean mid-tone vs dark shadow vs high-variance pattern
+  const cleanBuf = new Uint8ClampedArray(100 * 100 * 4);
+  for (let i = 0; i < cleanBuf.length; i += 4) {
+    cleanBuf[i] = 140; cleanBuf[i + 1] = 90; cleanBuf[i + 2] = 75; cleanBuf[i + 3] = 255;
+  }
+  const qClean = ST.analyzeImagePatchQuality(cleanBuf, 100, 100, 50, 50, 7);
+  assert.equal(qClean.warnings.length, 0);
+
+  const darkBuf = new Uint8ClampedArray(100 * 100 * 4);
+  for (let i = 0; i < darkBuf.length; i += 4) {
+    darkBuf[i] = 8; darkBuf[i + 1] = 8; darkBuf[i + 2] = 8; darkBuf[i + 3] = 255;
+  }
+  const qDark = ST.analyzeImagePatchQuality(darkBuf, 100, 100, 50, 50, 7);
+  assert.ok(qDark.warnings.some((w) => /very dark/.test(w)));
+
+  const stripeBuf = new Uint8ClampedArray(100 * 100 * 4);
+  for (let i = 0; i < stripeBuf.length; i += 4) {
+    const hi = ((i / 4) % 2 === 0);
+    stripeBuf[i] = hi ? 240 : 20; stripeBuf[i + 1] = hi ? 20 : 220; stripeBuf[i + 2] = 50; stripeBuf[i + 3] = 255;
+  }
+  const qStripe = ST.analyzeImagePatchQuality(stripeBuf, 100, 100, 50, 50, 7);
+  assert.ok(qStripe.warnings.some((w) => /High colour variation/.test(w)));
+
+  // 5. Category styling advice
+  assert.match(ST.getCategoryStylingAdvice('Outside', 'shoes', seasons[0]), /away from your face/);
+  assert.match(ST.getCategoryStylingAdvice('In your palette', 'top', seasons[0]), /face-framing/);
+
+  // 6. Buy-or-Skip decision outcomes
+  const buyGood = ST.evaluateBuyOrSkip({
+    classification: 'In your palette', category: 'top', hex: '#FF6F61',
+    outfits: '3plus', lifestyle: 'high', price: 45, budget: 150, wardrobeItems: []
+  });
+  assert.equal(buyGood.recommendation, 'Good potential purchase');
+
+  const buySkip = ST.evaluateBuyOrSkip({
+    classification: 'Style with caution', category: 'top', hex: '#FF6F61',
+    outfits: '0', lifestyle: 'rare', price: 220, budget: 100,
+    wardrobeItems: [{ id: 'w1', name: 'Coral Tee', category: 'top', colourHex: '#FF6F61', owned: true }]
+  });
+  assert.equal(buySkip.recommendation, 'Probably unnecessary right now');
+  assert.equal(buySkip.overlapItems.length, 1);
+});

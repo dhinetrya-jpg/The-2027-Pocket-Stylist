@@ -325,6 +325,256 @@
     });
   }
 
+  // ---------------------------------------------------------------------------
+  // Module 1: Guided 4-Dimension Assessment (Honest Uncertainty & Inclusive Rules)
+  // ---------------------------------------------------------------------------
+  const SEASON_PROFILES_16 = [
+    { name: 'True Spring', u: ['warm'], d: ['light', 'medium'], c: ['clear'], k: ['medium'] },
+    { name: 'Warm Spring', u: ['warm'], d: ['medium'], c: ['medium', 'clear'], k: ['medium'] },
+    { name: 'Light Spring', u: ['warm', 'neutral'], d: ['light'], c: ['medium', 'clear'], k: ['low'] },
+    { name: 'Bright Spring', u: ['warm', 'neutral', 'olive'], d: ['light', 'medium', 'deep'], c: ['clear'], k: ['high'] },
+    { name: 'True Summer', u: ['cool'], d: ['light', 'medium'], c: ['soft'], k: ['medium'] },
+    { name: 'Cool Summer', u: ['cool'], d: ['medium'], c: ['medium', 'soft'], k: ['medium'] },
+    { name: 'Light Summer', u: ['cool', 'neutral'], d: ['light'], c: ['soft', 'medium'], k: ['low'] },
+    { name: 'Soft Summer', u: ['cool', 'neutral', 'olive'], d: ['light', 'medium'], c: ['soft'], k: ['low', 'medium'] },
+    { name: 'True Autumn', u: ['warm'], d: ['medium', 'deep'], c: ['soft', 'medium'], k: ['medium'] },
+    { name: 'Warm Autumn', u: ['warm'], d: ['medium'], c: ['medium', 'soft'], k: ['medium'] },
+    { name: 'Soft Autumn', u: ['warm', 'neutral', 'olive'], d: ['light', 'medium'], c: ['soft'], k: ['low', 'medium'] },
+    { name: 'Deep Autumn', u: ['warm', 'neutral', 'olive'], d: ['deep', 'medium'], c: ['medium'], k: ['high', 'medium'] },
+    { name: 'True Winter', u: ['cool'], d: ['medium', 'deep'], c: ['clear'], k: ['high'] },
+    { name: 'Cool Winter', u: ['cool'], d: ['medium', 'deep'], c: ['clear', 'medium'], k: ['high', 'medium'] },
+    { name: 'Bright Winter', u: ['cool', 'neutral', 'olive'], d: ['light', 'medium', 'deep'], c: ['clear'], k: ['high'] },
+    { name: 'Deep Winter', u: ['cool', 'neutral', 'olive'], d: ['deep', 'medium'], c: ['medium', 'clear'], k: ['high', 'medium'] }
+  ];
+
+  function assessFourDimensions(inputs) {
+    const inp = inputs || {};
+    const u = inp.undertone || 'unsure';
+    const d = inp.depth || 'unsure';
+    const c = inp.chroma || 'unsure';
+    const k = inp.contrast || 'unsure';
+
+    const answered = [u, d, c, k].filter((v) => v && v !== 'unsure').length;
+    const scored = SEASON_PROFILES_16.map((sp) => {
+      let pts = 0;
+      if (u !== 'unsure') {
+        if (sp.u.indexOf(u) >= 0) pts += (sp.u[0] === u ? 3.5 : 2.5);
+        else if (u === 'olive' && sp.u.indexOf('neutral') >= 0) pts += 2.2;
+      }
+      if (d !== 'unsure' && sp.d.indexOf(d) >= 0) pts += (sp.d[0] === d ? 2.2 : 1.5);
+      if (c !== 'unsure' && sp.c.indexOf(c) >= 0) pts += (sp.c[0] === c ? 3.0 : 1.8);
+      if (k !== 'unsure' && sp.k.indexOf(k) >= 0) pts += (sp.k[0] === k ? 2.0 : 1.3);
+      return { name: sp.name, score: Number(pts.toFixed(2)) };
+    });
+    scored.sort((a, b) => b.score - a.score);
+
+    const top1 = scored[0];
+    const top2 = scored[1];
+    const top3 = scored[2];
+    const margin = Number((top1.score - top2.score).toFixed(2));
+
+    if (answered <= 1) {
+      return {
+        uncertain: true,
+        confidence: 'Close call',
+        primarySeason: null,
+        alternativeSeason: null,
+        candidates: [top1.name, top2.name],
+        rankedTop3: [top1.name, top2.name, top3.name],
+        explanation: 'Evidence is insufficient to suggest a single season because fewer than two visual traits were observed clearly.',
+        nextStep: 'Start with Tab 1 (Undertone & Metals) and Tab 2 (Inclusive Calibration) near indirect window daylight, then compare two candidates side by side in Tab 5 (Settle It).'
+      };
+    }
+
+    const isClose = answered === 2 || margin < 1.1 || u === 'olive';
+    const conf = (!isClose && answered === 4 && margin >= 1.8) ? 'Clear' : (isClose ? 'Close call' : 'Leaning');
+    const oliveNote = u === 'olive'
+      ? ' Olive overtones can harmonise with either warm-neutral or cool-neutral palettes depending on clarity and contrast, so comparing both candidates in daylight is essential.'
+      : '';
+
+    return {
+      uncertain: conf === 'Close call',
+      confidence: conf,
+      primarySeason: top1.name,
+      alternativeSeason: top2.name,
+      candidates: [top1.name, top2.name],
+      rankedTop3: [top1.name, top2.name, top3.name],
+      explanation: conf === 'Close call'
+        ? `Your selected cues sit right on the boundary between ${top1.name} and ${top2.name} (margin ${margin}). Rather than forcing one exact label, treat both as your working shortlist.${oliveNote}`
+        : `Your combination of ${u} undertone, ${d} value, ${c} clarity, and ${k} contrast aligns most closely with ${top1.name}, with ${top2.name} as your closest sister direction.${oliveNote}`,
+      nextStep: `Load ${top1.name} vs. ${top2.name} in Tab 5 (Settle It) and confirm with two real tops near an open daylight window.`
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Module 3: Garment Image Patch Quality & Buy-or-Skip Decision Support
+  // ---------------------------------------------------------------------------
+  function analyzeImagePatchQuality(rgbaData, width, height, cx, cy, patchPx) {
+    const warnings = [];
+    if (!rgbaData || !width || !height) {
+      return { sufficient: false, meanL: 0, spreadDe: 0, warnings: ['No image loaded yet.'] };
+    }
+    if (width < 80 || height < 80) {
+      warnings.push('Image resolution is very small; compression blocks may shift the sampled colour.');
+    }
+    const half = Math.floor((patchPx || 7) / 2);
+    const x0 = Math.max(0, Math.round(cx) - half);
+    const x1 = Math.min(width - 1, Math.round(cx) + half);
+    const y0 = Math.max(0, Math.round(cy) - half);
+    const y1 = Math.min(height - 1, Math.round(cy) + half);
+    const labs = [];
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const idx = (y * width + x) * 4;
+        if (rgbaData[idx + 3] < 32) continue;
+        labs.push(GC.rgbToLab([rgbaData[idx], rgbaData[idx + 1], rgbaData[idx + 2]]));
+      }
+    }
+    if (labs.length === 0) {
+      return { sufficient: false, meanL: 0, spreadDe: 0, warnings: ['Sampled area is transparent — tap a solid fabric area.'] };
+    }
+    let lSum = 0, aSum = 0, bSum = 0;
+    for (let i = 0; i < labs.length; i++) {
+      lSum += labs[i][0]; aSum += labs[i][1]; bSum += labs[i][2];
+    }
+    const meanLab = [lSum / labs.length, aSum / labs.length, bSum / labs.length];
+    let maxDe = 0;
+    for (let j = 0; j < labs.length; j++) {
+      const d = GC.ciede2000Lab(meanLab, labs[j]);
+      if (d > maxDe) maxDe = d;
+    }
+    if (meanLab[0] < 13) {
+      warnings.push('Sampled patch is very dark (L* < 13). Deep shadow folds can hide true navy, espresso, or black undertone.');
+    } else if (meanLab[0] > 95) {
+      warnings.push('Sampled patch is near pure white (L* > 95). Studio glare or background bleed can wash out subtle cream or icy tints.');
+    }
+    if (maxDe > 14) {
+      warnings.push('High colour variation inside patch (print, stripe, heavy weave, or shadow edge). Nudge crosshair onto a smooth mid-tone fabric area.');
+    }
+    return {
+      sufficient: warnings.length === 0 || (meanLab[0] >= 8 && meanLab[0] <= 98),
+      meanL: Number(meanLab[0].toFixed(1)),
+      spreadDe: Number(maxDe.toFixed(1)),
+      warnings
+    };
+  }
+
+  function getCategoryStylingAdvice(classification, category, seasonObj) {
+    const cat = category || 'top';
+    const nearFace = ['top', 'dress', 'outerwear', 'accessory', 'jewellery'].indexOf(cat) >= 0;
+    const n0 = (seasonObj && seasonObj.power_neutrals && seasonObj.power_neutrals[0]) ? seasonObj.power_neutrals[0].name : 'a power neutral';
+    const c0 = (seasonObj && seasonObj.core_colors && seasonObj.core_colors[0]) ? seasonObj.core_colors[0].name : 'a core shade';
+    if (classification === 'In your palette') {
+      return nearFace
+        ? `Great face-framing choice for ${cat}: wear right at the neckline or pair with ${n0} for an easy capsule outfit.`
+        : `Harmonious ${cat} colour: coordinates effortlessly with ${n0} layers and ${c0} tops.`;
+    }
+    if (classification === 'Close') {
+      return nearFace
+        ? `Workable near-palette ${cat}: soften any slight undertone difference with your best jewellery metal or a ${n0} layer.`
+        : `Very easy ${cat} match: sitting away from your face makes minor shade differences virtually unnoticeable.`;
+    }
+    return nearFace
+      ? `Test carefully for a ${cat} worn near your chin: open the neckline or add a scarf, collar, or layer in ${c0} or ${n0}.`
+      : `Low-risk placement for ${cat}: because bottoms, shoes, and bags sit away from your face, you can wear this easily below a ${c0} or ${n0} top.`;
+  }
+
+  function evaluateBuyOrSkip(params) {
+    const p = params || {};
+    const cls = p.classification || 'Close';
+    const cat = p.category || 'top';
+    const nearFace = ['top', 'dress', 'outerwear', 'jewellery'].indexOf(cat) >= 0;
+    const price = (typeof p.price === 'number' && isFinite(p.price) && p.price >= 0) ? p.price : null;
+    const budget = (typeof p.budget === 'number' && isFinite(p.budget) && p.budget > 0) ? p.budget : null;
+    const outfits = p.outfits || '1to2'; // '3plus' | '1to2' | '0'
+    const lifestyle = p.lifestyle || 'occasional'; // 'high' | 'occasional' | 'rare'
+    const hex = p.hex || '#808080';
+    const wardrobeItems = Array.isArray(p.wardrobeItems) ? p.wardrobeItems.filter((x) => x && x.owned !== false) : [];
+
+    let score = 0;
+    const factors = [];
+
+    // 1. Colour compatibility
+    if (cls === 'In your palette') {
+      score += 3;
+      factors.push('Colour fit: In your palette (+strong match for your saved direction).');
+    } else if (cls === 'Close') {
+      score += 2;
+      factors.push('Colour fit: Close neighbour shade (easy to pair, especially with your neutrals).');
+    } else if (!nearFace) {
+      score += 1;
+      factors.push(`Colour fit: Outside core palette, but low facial impact for ${cat} worn away from the collarbone.`);
+    } else {
+      score -= 2;
+      factors.push(`Colour fit: ${cls} on a face-framing ${cat} — requires a scarf or collar buffer.`);
+    }
+
+    // 2. Existing wardrobe overlap & gap check
+    const sampleLab = HEX6_RE.test(hex) ? GC.hexToLab(hex) : [50, 0, 0];
+    const sameCat = wardrobeItems.filter((w) => w.category === cat);
+    const overlaps = sameCat.filter((w) => w.colourHex && HEX6_RE.test(w.colourHex) && GC.ciede2000Lab(sampleLab, GC.hexToLab(w.colourHex)) <= 10.0);
+
+    if (overlaps.length > 0) {
+      score -= 2;
+      factors.push(`Wardrobe overlap: You already own ${overlaps.length} similar ${cat} item(s) (${overlaps.slice(0, 2).map((o) => o.name).join(', ')}).`);
+    } else if (sameCat.length === 0 && wardrobeItems.length > 0) {
+      score += 2;
+      factors.push(`Wardrobe gap: Fills an open ${cat} category in your recorded closet.`);
+    } else {
+      score += 1;
+      factors.push('Wardrobe overlap: No near-duplicate colour detected in your recorded items.');
+    }
+
+    // 3. Versatility / multiple outfits
+    if (outfits === '3plus') {
+      score += 2;
+      factors.push('Versatility: Pairs with at least 3 items you already own.');
+    } else if (outfits === '1to2') {
+      score += 0;
+      factors.push('Versatility: Forms 1–2 outfits right now; check if it needs extra purchases to wear.');
+    } else {
+      score -= 2;
+      factors.push('Versatility: Orphan item risk — cannot yet form a complete outfit with what you own.');
+    }
+
+    // 4. Lifestyle suitability
+    if (lifestyle === 'high') {
+      score += 2;
+      factors.push('Lifestyle: Fits your regular weekly routine and comfort needs.');
+    } else if (lifestyle === 'occasional') {
+      score += 0;
+      factors.push('Lifestyle: Occasional wear — best kept within a modest spend.');
+    } else {
+      score -= 2;
+      factors.push('Lifestyle: Rarely needed for your actual calendar.');
+    }
+
+    // 5. Budget fit
+    if (price !== null && budget !== null) {
+      if (price > budget) {
+        score -= 3;
+        factors.push(`Budget: Item price (${price.toFixed(2)}) exceeds your set budget (${budget.toFixed(2)}).`);
+      } else if (price <= budget * 0.5) {
+        score += 1;
+        factors.push(`Budget: Comfortably within your set budget (${price.toFixed(2)} of ${budget.toFixed(2)}).`);
+      } else {
+        factors.push(`Budget: Within your set budget (${price.toFixed(2)} of ${budget.toFixed(2)}), using a notable share.`);
+      }
+    }
+
+    const recommendation = score >= 4
+      ? 'Good potential purchase'
+      : (score >= 1 ? 'Consider before purchasing' : 'Probably unnecessary right now');
+
+    return {
+      recommendation,
+      score,
+      factors,
+      overlapItems: overlaps,
+      disclaimer: 'Decision-support guide based on the inputs you selected — not an objective purchase rule or financial promise. Your own preference always comes first.'
+    };
+  }
+
   return {
     STORAGE_KEY,
     APP_VERSION,
@@ -336,6 +586,10 @@
     rankSeasonsForColour,
     validateAndMigrateResults,
     createResultsStore,
-    computeClosetGaps
+    computeClosetGaps,
+    assessFourDimensions,
+    analyzeImagePatchQuality,
+    getCategoryStylingAdvice,
+    evaluateBuyOrSkip
   };
 });

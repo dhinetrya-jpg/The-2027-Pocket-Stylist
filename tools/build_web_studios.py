@@ -15,10 +15,13 @@ from __future__ import annotations
 import html as html_lib
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 TIE_BREAKERS_10 = [
     ["True Spring", "Warm Spring", "Fresh clear coral & bright aqua vs. rich spiced pumpkin & olive-lime"],
@@ -175,6 +178,8 @@ footer {{ max-width:560px; margin-top:16px; font-size:12px; color:var(--espresso
     <div class="links">
       {app_btn_html}
       <a class="btn {'secondary' if features.get('pwa') else 'primary'}" href="./draping-studio/">Open Digital Draping Studio &rarr;</a>
+      <a class="btn secondary" href="./blueprint/">Open Colour &amp; Beauty Blueprint &rarr;</a>
+      <a class="btn secondary" href="./planner/">Open Capsule, Closet &amp; Occasion Planner &rarr;</a>
       <a class="btn secondary" href="./gift-studio/">Open Gift Voucher Studio &rarr;</a>
       <a class="btn secondary" href="./whats-new/">What’s New in v2 &rarr;</a>
       <a class="btn secondary" href="./help/">Help &amp; Quick Troubleshooting &rarr;</a>
@@ -376,8 +381,8 @@ body {{ margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans',
 .upload-bar {{ background:var(--white); border:1px solid var(--sand); border-radius:var(--radius); padding:8px 10px; margin-bottom:6px; }}
 .upload-actions {{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; }}
 .photo-tools-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }}
-.photo-tools-grid details.photo-tool {{ margin-top:0; }}
-.photo-tools-grid details.photo-tool[open] {{ grid-column:1 / -1; }}
+.photo-tools-grid details.photo-tool, .photo-tools-grid details.golden-rule {{ margin-top:0; }}
+.photo-tools-grid details.photo-tool[open], .photo-tools-grid details.golden-rule[open] {{ grid-column:1 / -1; }}
 .btn {{ appearance:none; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg); font-family:inherit; font-size:13px; font-weight:600; padding:8px 13px; min-height:44px; min-width:44px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; }}
 .btn:disabled {{ opacity:0.5; cursor:not-allowed; }}
 .btn-secondary {{ background:var(--sand); color:var(--ink); border-color:var(--gold); }}
@@ -474,15 +479,63 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
       {human_review_btn_html}
     </div>
     {f'<div class="photo-tools-grid">{cast_tool_html}{sampler_tool_html}</div>' if (cast_tool_html or sampler_tool_html) else ''}
+    <div class="photo-tools-grid">
     <details class="golden-rule">
-      <summary>Golden Selfie Rule (4 quick checks)</summary>
+      <summary>Photo Prep &amp; Limits</summary>
       <ul style="margin:6px 0 4px;padding-left:18px;">
-        <li><strong>Same lighting &amp; locked exposure:</strong> Stand 2–3 feet from indirect daylight with overhead bulbs off; tap and hold your cheek on your phone camera to lock exposure.</li>
-        <li><strong>Screen check:</strong> Turn off True Tone, Night Shift, or Eye Comfort Shield and set screen brightness near 70%.</li>
-        <li><strong>Consistent crop &amp; reference card:</strong> Crop close to face and neck with minimal makeup. Optional: <a href="{drive_url}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">open the printable grey/white reference card</a> in your bundle.</li>
-        <li><strong>Shortlist mindset:</strong> Treat your digital result as a shortlist to confirm in natural daylight—any skin depth can suit any season.</li>
+        <li><strong>Natural daylight &amp; neutral background:</strong> Stand 2–3 feet facing indirect window light with indoor bulbs off against a plain neutral wall (white, grey, or beige) so coloured walls do not bounce colour onto your neck.</li>
+        <li><strong>No filters &amp; minimal makeup:</strong> Turn off beauty filters, portrait colour grading, and heavy lip/cheek makeup where practical; tap and hold your cheek on your phone camera to lock exposure.</li>
+        <li><strong>Camera &amp; screen limitations:</strong> Phone cameras auto-adjust white balance and uncalibrated screens vary—turn off True Tone, Night Shift, or Eye Comfort Shield and set screen brightness near 70%. Optional: <a href="{drive_url}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">open the printable grey/white reference card</a>.</li>
+        <li><strong>Important scope disclaimer:</strong> Photo-based colour assessment is a self-guided visual aid and is not a professional colour analysis; it does not guarantee accuracy. Confirm your shortlist in natural daylight—any skin depth can suit any season.</li>
       </ul>
     </details>
+    <details class="golden-rule" id="guidedAssessmentDetails">
+      <summary>4-Dimension Guide</summary>
+      <div class="tool-inner">
+        <p style="margin:0 0 8px;">Not sure which two palettes to compare first? Record what you observe in Tabs 1–3 below. Leave any trait on <em>Unsure / Mixed</em> if it looks ambiguous—we never force a single season when evidence is close.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr));gap:8px;">
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">1. Undertone
+            <select id="assessUndertone" class="export-select">
+              <option value="unsure">Unsure / Mixed</option>
+              <option value="warm">Warm (gold / cream glow)</option>
+              <option value="cool">Cool (silver / optic white)</option>
+              <option value="neutral">Balanced Warm-Cool Neutral</option>
+              <option value="olive">Olive Overtone (warm or cool)</option>
+            </select>
+          </label>
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">2. Depth / Value
+            <select id="assessDepth" class="export-select">
+              <option value="unsure">Unsure / Mixed</option>
+              <option value="light">Light &amp; Airy</option>
+              <option value="medium">Medium / Balanced</option>
+              <option value="deep">Rich &amp; Deep</option>
+            </select>
+          </label>
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">3. Chroma / Clarity
+            <select id="assessChroma" class="export-select">
+              <option value="unsure">Unsure / Mixed</option>
+              <option value="clear">Clear, Bright &amp; Vivid</option>
+              <option value="medium">Balanced Medium Saturation</option>
+              <option value="soft">Soft, Muted &amp; Velvety</option>
+            </select>
+          </label>
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">4. Feature Contrast
+            <select id="assessContrast" class="export-select">
+              <option value="unsure">Unsure / Mixed</option>
+              <option value="low">Low / Softly Blended</option>
+              <option value="medium">Medium Contrast</option>
+              <option value="high">High / Crisp Definition</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-gold btn-sm" id="runGuidedAssessBtn">Evaluate My Colour Direction</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetGuidedAssessBtn">Retake / Reset</button>
+        </div>
+        <div id="guidedAssessOut" style="margin-top:10px;display:none;" class="shortlist-box" role="status" aria-live="polite"></div>
+      </div>
+    </details>
+    </div>
   </section>
 
   <div class="steps-strip">1. Upload &nbsp;&middot;&nbsp; 2. Compare drapes &nbsp;&middot;&nbsp; 3. Save</div>
@@ -523,6 +576,8 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
   <p>{licence_line}<br>{refund_sentence}</p>
   <nav aria-label="Footer navigation">
     <a href="../app/">App Hub</a>
+    <a href="../blueprint/">Colour Blueprint</a>
+    <a href="../planner/">Wardrobe &amp; Occasions</a>
     <a href="../free-taster/">Free Taster</a>
     <a href="../help/">Help</a>
     <a href="../privacy/">Privacy</a>
@@ -543,6 +598,7 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
 
 <script src="../js/color_science.js"></script>
 <script src="../js/studio_v2_tools.js"></script>
+<script src="../js/shared_store.js"></script>
 <script>
 const FEATURES = {json.dumps(features)};
 const THRESHOLDS = {json.dumps(thresholds)};
@@ -576,6 +632,8 @@ const DEMO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="ht
 
 const SEASON_NAMES = SEASONS.map(s => s.season_name);
 const resultsStore = window.GlowStudioV2 ? window.GlowStudioV2.createResultsStore(SEASON_NAMES, THRESHOLDS.saved_results_max || 20) : null;
+const sharedStore = window.GlowShared ? window.GlowShared.createSharedStore() : null;
+if (sharedStore) {{ sharedStore.recordProgress('discovery', 'Colour Discovery Studio', '../draping-studio/'); }}
 
 let state = {{
   tab: 'undertone',
@@ -604,6 +662,14 @@ let state = {{
   matchHex: '#FF6F61',
   matchCross: {{ x: 110, y: 110 }},
   matchImgSrc: null,
+  matchQuality: null,
+  matchItemName: '',
+  matchCategory: 'top',
+  matchPrice: '',
+  matchOutfits: '3plus',
+  matchLifestyle: 'high',
+  matchOverride: '',
+  matchCompareOnlyShortlist: false,
   activeSavedId: null,
   includeThumbOnce: false,
   closetItems: [],
@@ -1040,7 +1106,10 @@ function saveResultRecord(partial) {{
   }};
   const list = resultsStore.addEntry(rec);
   state.activeSavedId = rec.id;
-  announce(`Saved ${{rec.season}} (${{rec.confidence}}) to My Palette.`);
+  if (sharedStore) {{
+    sharedStore.linkColourResult(rec.id);
+  }}
+  announce(`Saved ${{rec.season}} (${{rec.confidence}}) to My Palette and synced to Personal Style Profile.`);
   if (FEATURES.saved_results) activateTab('mypalette', false);
   return list;
 }}
@@ -1174,6 +1243,7 @@ function render() {{
             ${{FEATURES.settle_it ? `<button type="button" class="btn btn-gold btn-sm" id="jumpSettleSeasonBtn">Settle It Split-Drape &rarr;</button>` : ''}}<br>
             <span style="color:var(--espresso);">Confirm in daylight; your preference counts too.</span>
             <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-gold btn-sm" href="../blueprint/?season=${{encodeURIComponent(s.season_name)}}">Open Colour &amp; Beauty Blueprint &rarr;</a>
               <a class="btn btn-secondary btn-sm" href="${{DRIVE_URL}}" target="_blank" rel="noopener">Open Pocket Cards &amp; Lookbooks (Drive) &rarr;</a>
               {studio_gift_cta_tpl}
             </div>
@@ -1366,25 +1436,102 @@ function renderSettleIt() {{
 }}
 
 // ---------------------------------------------------------------------------
-// F3: Colour Match Tool
+// F3 & Module 3: Personal Shopping, Colour Match & Buy-or-Skip Assistant
 // ---------------------------------------------------------------------------
+const MATCH_CATEGORIES = [
+  ['top', 'Tops & Knitwear'],
+  ['bottom', 'Bottoms (Trousers / Skirts)'],
+  ['dress', 'Dresses & Jumpsuits'],
+  ['outerwear', 'Outerwear & Blazers'],
+  ['shoes', 'Shoes & Boots'],
+  ['bag', 'Bags & Totes'],
+  ['accessory', 'Accessories & Scarves'],
+  ['jewellery', 'Jewellery & Eyewear']
+];
+
 function renderColourMatch() {{
   const s = SEASONS[state.seasonIdx];
   const hexClean = /^#[0-9A-Fa-f]{{6}}$/.test(state.matchHex) ? state.matchHex.toUpperCase() : '#FF6F61';
   const sampleLab = GlowColor.hexToLab(hexClean);
   const res = GlowColor.classifyColourMatch(sampleLab, s, THRESHOLDS);
   const top3 = GlowStudioV2.rankSeasonsForColour(sampleLab, SEASONS);
+  const catAdvice = GlowStudioV2.getCategoryStylingAdvice(res.classification, state.matchCategory, s);
   const sOpts = SEASONS.map((x, idx) => `<option value="${{idx}}" ${{idx===state.seasonIdx?'selected':''}}>${{x.season_name}}</option>`).join('');
+  const catOpts = MATCH_CATEGORIES.map(([val, lbl]) => `<option value="${{val}}" ${{val===state.matchCategory?'selected':''}}>${{lbl}}</option>`).join('');
+
+  const prof = sharedStore ? sharedStore.loadProfile() : null;
+  const profBudget = (prof && prof.status === 'ok' && prof.profile && prof.profile.budget) ? prof.profile.budget.amount : null;
+  const profCur = (prof && prof.status === 'ok' && prof.profile && prof.profile.budget && prof.profile.budget.currency) ? prof.profile.budget.currency : '';
+  const wardItems = sharedStore ? sharedStore.loadWardrobe().wardrobe.items : [];
+  const numPrice = state.matchPrice !== '' && !isNaN(Number(state.matchPrice)) ? Number(state.matchPrice) : null;
+
+  const bos = GlowStudioV2.evaluateBuyOrSkip({{
+    classification: res.classification,
+    category: state.matchCategory,
+    price: numPrice,
+    budget: profBudget,
+    outfits: state.matchOutfits,
+    lifestyle: state.matchLifestyle,
+    hex: hexClean,
+    wardrobeItems: wardItems
+  }});
+  const effectiveRec = state.matchOverride || bos.recommendation;
+
+  const qualHtml = state.matchQuality && state.matchQuality.warnings && state.matchQuality.warnings.length > 0
+    ? `<div class="status-pill" style="border-color:#9E1B32;background:#FFF8F6;margin-top:8px;">
+        <strong>Image Quality Check (L*=${{state.matchQuality.meanL}}, patch spread ΔE00=${{state.matchQuality.spreadDe}}):</strong>
+        <ul style="margin:4px 0 0;padding-left:18px;font-weight:500;">${{state.matchQuality.warnings.map(w => `<li>${{w}}</li>`).join('')}}</ul>
+      </div>`
+    : (state.matchImgSrc ? `<div style="font-size:12px;color:var(--espresso);margin-top:6px;">Sampled patch quality OK (L*=${{state.matchQuality ? state.matchQuality.meanL : '—'}}, patch spread ΔE00=${{state.matchQuality ? state.matchQuality.spreadDe : '—'}}).</div>` : '');
+
+  const savedShop = sharedStore ? sharedStore.loadShopping().shopping.matchItems : [];
+  const visibleShop = state.matchCompareOnlyShortlist ? savedShop.filter(x => x.shortlisted) : savedShop;
+
+  const savedGridHtml = visibleShop.length === 0
+    ? `<div style="font-size:13px;color:var(--espresso);">No saved shopping items${{state.matchCompareOnlyShortlist ? ' in your shortlist' : ''}} yet. Test an item above and click <strong>Save Item to Compare</strong>.</div>`
+    : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:8px;">
+        ${{visibleShop.map(it => `
+          <div style="background:var(--white);border:1.5px solid ${{it.shortlisted ? 'var(--ink)' : 'var(--sand)'}};border-radius:10px;padding:10px;font-size:12.5px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="width:32px;height:32px;border-radius:6px;background:${{it.hex}};border:1px solid #1E1E1E;flex-shrink:0;"></span>
+                <div>
+                  <strong>${{it.name.replace(/</g,'&lt;')}}</strong><br>
+                  <span style="color:var(--espresso);">${{it.category}} · <code>${{it.hex}}</code></span>
+                </div>
+              </div>
+              <div><strong>Fit (${{it.season}}):</strong> ${{it.classification}} (ΔE00 ${{it.distance}} to ${{it.nearestName}})</div>
+              ${{it.price !== null ? `<div><strong>Price:</strong> ${{profCur ? profCur + ' ' : ''}}${{Number(it.price).toFixed(2)}}</div>` : ''}}
+              <div><strong>Verdict:</strong> ${{it.customerOverride ? `${{it.customerOverride}} <em>(Your override)</em>` : (it.recommendation || '—')}}</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn ${{it.shortlisted ? 'btn-gold' : 'btn-secondary'}} btn-sm" data-shortlist-match="${{it.id}}">${{it.shortlisted ? 'Shortlisted' : '+ Shortlist'}}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-del-match="${{it.id}}">Remove</button>
+            </div>
+          </div>`).join('')}}
+      </div>`;
 
   tabContent.innerHTML = `
-    <div id="mainStage" style="max-width:680px;margin:0 auto;">
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+    <div id="mainStage" style="max-width:740px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <label style="font-weight:600;">Checking against season: <select id="matchSeasonSel" class="export-select">${{sOpts}}</select></label>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <label style="font-weight:600;display:flex;align-items:center;gap:6px;">Picker <input type="color" id="matchColorPicker" value="${{hexClean}}" style="width:48px;height:44px;border:1px solid var(--ink);border-radius:6px;cursor:pointer;"></label>
           <label style="font-weight:600;">Hex <input type="text" id="matchHexInput" value="${{hexClean}}" maxlength="7" style="width:98px;min-height:44px;padding:8px;border:1px solid var(--ink);border-radius:6px;font-family:monospace;"></label>
           <button type="button" class="btn btn-sm" id="applyMatchHexBtn">Check</button>
         </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-bottom:10px;">
+        <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Item Name (optional)
+          <input type="text" id="matchItemNameInput" value="${{state.matchItemName.replace(/"/g,'&quot;')}}" maxlength="60" placeholder="e.g., Merino cardigan" class="export-select">
+        </label>
+        <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Item Category
+          <select id="matchCategorySel" class="export-select">${{catOpts}}</select>
+        </label>
+        <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Price${{profCur ? ' (' + profCur + ')' : ''}} (optional)
+          <input type="number" id="matchPriceInput" min="0" step="0.01" value="${{state.matchPrice}}" placeholder="e.g., 65" class="export-select">
+        </label>
       </div>
 
       <div style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--sand);margin-bottom:12px;">
@@ -1400,6 +1547,15 @@ function renderColourMatch() {{
           </div>
         </div>
         <canvas id="matchCanvas" width="240" height="180" tabindex="0" aria-label="Garment colour sampling canvas" style="border:1.5px solid var(--gold);border-radius:8px;cursor:crosshair;background:#EAE2D6;display:${{state.matchImgSrc ? 'block' : 'none'}};"></canvas>
+        ${{qualHtml}}
+        <details class="golden-rule" style="margin-top:8px;background:var(--white);">
+          <summary>Why garment photos can mislead (Lighting, Shadows, Patterns &amp; Screens)</summary>
+          <ul style="margin:6px 0 6px;padding-left:18px;font-size:12.5px;">
+            <li><strong>Store lighting &amp; camera processing:</strong> Retailer studio strobes, warm shop bulbs, and phone HDR filters frequently shift cool navy, olive, taupe, and coral.</li>
+            <li><strong>Shadows, background colours &amp; patterns:</strong> Sample a flat mid-tone fabric area away from dark folds, bright coloured backgrounds, or multi-colour print borders.</li>
+            <li><strong>Screen differences:</strong> Digital matches are a helpful shortlist guide, not a promise of an identical in-person dye match.</li>
+          </ul>
+        </details>
       </div>
 
       <div class="shortlist-box" role="status" aria-live="polite">
@@ -1412,7 +1568,7 @@ function renderColourMatch() {{
           <div style="flex:1;min-width:220px;">
             <div style="font-size:16px;font-weight:700;"><span>${{res.icon}}</span> ${{res.classification}} <span style="font-weight:400;font-size:13px;color:var(--espresso);">(Sample ${{hexClean}} · ΔE00 ${{res.distance}})</span></div>
             <div style="font-size:13.5px;margin-top:3px;"><strong>Nearest swatch in ${{s.season_name}}:</strong> ${{res.nearest.name}} (<code>${{res.nearest.hex}}</code>)</div>
-            <div style="font-size:13px;color:var(--espresso);margin-top:4px;">${{res.advice}}</div>
+            <div style="font-size:13px;color:var(--espresso);margin-top:4px;"><strong>Category styling (${{state.matchCategory}}):</strong> ${{catAdvice}}</div>
           </div>
         </div>
         <div style="margin-top:10px;border-top:1px solid var(--sand);padding-top:8px;font-size:12.5px;">
@@ -1422,22 +1578,116 @@ function renderColourMatch() {{
           </ol>
         </div>
       </div>
+
+      <div class="shortlist-box" style="background:var(--bg);">
+        <h3 style="margin:0 0 8px;font-size:16px;font-family:'Playfair Display',Georgia,serif;">Buy-or-Skip Decision Assistant</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-bottom:10px;">
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Outfits with items I own
+            <select id="bosOutfitsSel" class="export-select">
+              <option value="3plus" ${{state.matchOutfits==='3plus'?'selected':''}}>3+ complete outfits</option>
+              <option value="1to2" ${{state.matchOutfits==='1to2'?'selected':''}}>1–2 outfits right now</option>
+              <option value="0" ${{state.matchOutfits==='0'?'selected':''}}>0 (needs extra purchases)</option>
+            </select>
+          </label>
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Lifestyle suitability
+            <select id="bosLifestyleSel" class="export-select">
+              <option value="high" ${{state.matchLifestyle==='high'?'selected':''}}>Regular weekly routine</option>
+              <option value="occasional" ${{state.matchLifestyle==='occasional'?'selected':''}}>Occasional / seasonal</option>
+              <option value="rare" ${{state.matchLifestyle==='rare'?'selected':''}}>Rare / single event</option>
+            </select>
+          </label>
+          <label style="font-weight:600;display:flex;flex-direction:column;gap:4px;">Your Override (optional)
+            <select id="bosOverrideSel" class="export-select">
+              <option value="" ${{state.matchOverride===''?'selected':''}}>Use suggested verdict</option>
+              <option value="Good potential purchase" ${{state.matchOverride==='Good potential purchase'?'selected':''}}>Override: Good potential purchase</option>
+              <option value="Consider before purchasing" ${{state.matchOverride==='Consider before purchasing'?'selected':''}}>Override: Consider before purchasing</option>
+              <option value="Probably unnecessary right now" ${{state.matchOverride==='Probably unnecessary right now'?'selected':''}}>Override: Probably unnecessary right now</option>
+            </select>
+          </label>
+        </div>
+        <div style="background:var(--white);border:1.5px solid var(--gold);border-radius:10px;padding:10px;">
+          <div style="font-size:15px;"><strong>Recommendation:</strong> <span style="text-decoration:underline;">${{effectiveRec}}</span>${{state.matchOverride ? ` <span style="font-size:12px;color:var(--espresso);">(Customer override; suggested was ${{bos.recommendation}})</span>` : ''}}</div>
+          <ul style="margin:6px 0;padding-left:18px;font-size:12.5px;color:var(--espresso);">
+            ${{bos.factors.map(f => `<li>${{f}}</li>`).join('')}}
+          </ul>
+          <div style="font-size:12px;color:var(--espresso);">${{bos.disclaimer}}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" class="btn btn-gold btn-sm" id="saveMatchItemBtn">Save Item to Compare</button>
+            <button type="button" class="btn btn-sm" id="shortlistMatchItemBtn">Save Directly to Shopping Shortlist</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shortlist-box">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <strong>Saved Items &amp; Shopping Shortlist (${{savedShop.length}} saved · ${{savedShop.filter(x => x.shortlisted).length}} shortlisted)</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleShortlistFilterBtn">${{state.matchCompareOnlyShortlist ? 'Show All Saved Items' : 'Show Shortlist Only'}}</button>
+        </div>
+        ${{savedGridHtml}}
+      </div>
     </div>`;
 
   document.getElementById('matchSeasonSel').addEventListener('change', e => {{
     state.seasonIdx = +e.target.value; state.seasonChosenOnce = true; exportSelect.value = state.seasonIdx; updatePersistentBar(); render();
   }});
   document.getElementById('matchColorPicker').addEventListener('input', e => {{
-    state.matchHex = e.target.value.toUpperCase(); render();
+    state.matchHex = e.target.value.toUpperCase(); state.matchQuality = null; render();
   }});
   document.getElementById('applyMatchHexBtn').addEventListener('click', () => {{
     let v = document.getElementById('matchHexInput').value.trim();
     if (!v.startsWith('#')) v = '#' + v;
     if (/^#[0-9A-Fa-f]{{6}}$/.test(v)) {{
-      state.matchHex = v.toUpperCase(); render();
+      state.matchHex = v.toUpperCase(); state.matchQuality = null; render();
       announce(`Colour ${{state.matchHex}} classified as ${{GlowColor.classifyColourMatch(GlowColor.hexToLab(state.matchHex), SEASONS[state.seasonIdx], THRESHOLDS).classification}}`);
     }}
   }});
+  document.getElementById('matchItemNameInput').addEventListener('input', e => {{ state.matchItemName = e.target.value; }});
+  document.getElementById('matchCategorySel').addEventListener('change', e => {{ state.matchCategory = e.target.value; render(); }});
+  document.getElementById('matchPriceInput').addEventListener('change', e => {{ state.matchPrice = e.target.value; render(); }});
+  document.getElementById('bosOutfitsSel').addEventListener('change', e => {{ state.matchOutfits = e.target.value; render(); }});
+  document.getElementById('bosLifestyleSel').addEventListener('change', e => {{ state.matchLifestyle = e.target.value; render(); }});
+  document.getElementById('bosOverrideSel').addEventListener('change', e => {{ state.matchOverride = e.target.value; render(); }});
+
+  const doSaveMatchItem = (shortlistFlag) => {{
+    if (!sharedStore) return;
+    const nm = (document.getElementById('matchItemNameInput').value || '').trim() || `${{state.matchCategory.charAt(0).toUpperCase() + state.matchCategory.slice(1)}} (${{hexClean}})`;
+    const prRaw = document.getElementById('matchPriceInput').value;
+    const prVal = prRaw !== '' && !isNaN(Number(prRaw)) ? Number(prRaw) : null;
+    const saved = sharedStore.addShoppingMatch({{
+      name: nm,
+      category: state.matchCategory,
+      hex: hexClean,
+      season: s.season_name,
+      classification: res.classification,
+      nearestName: res.nearest.name,
+      nearestHex: res.nearest.hex,
+      distance: res.distance,
+      shortlisted: shortlistFlag,
+      price: prVal,
+      recommendation: bos.recommendation,
+      customerOverride: state.matchOverride
+    }});
+    if (saved.ok) {{
+      state.matchItemName = '';
+      render();
+      announce(`Saved ${{nm}} ${{shortlistFlag ? 'to your shopping shortlist' : 'for comparison'}}.`);
+    }}
+  }};
+  document.getElementById('saveMatchItemBtn').addEventListener('click', () => doSaveMatchItem(false));
+  document.getElementById('shortlistMatchItemBtn').addEventListener('click', () => doSaveMatchItem(true));
+  document.getElementById('toggleShortlistFilterBtn').addEventListener('click', () => {{
+    state.matchCompareOnlyShortlist = !state.matchCompareOnlyShortlist; render();
+  }});
+  tabContent.querySelectorAll('[data-shortlist-match]').forEach(btn => btn.addEventListener('click', () => {{
+    if (!sharedStore) return;
+    const list = sharedStore.loadShopping().shopping.matchItems;
+    const found = list.find(x => x.id === btn.dataset.shortlistMatch);
+    if (found) {{ sharedStore.updateShoppingMatch(found.id, {{ shortlisted: !found.shortlisted }}); render(); }}
+  }}));
+  tabContent.querySelectorAll('[data-del-match]').forEach(btn => btn.addEventListener('click', () => {{
+    if (!sharedStore) return;
+    sharedStore.removeShoppingMatch(btn.dataset.delMatch); render();
+  }}));
 
   const mCv = document.getElementById('matchCanvas');
   const paintMatchCv = (cbAfter) => {{
@@ -1458,7 +1708,10 @@ function renderColourMatch() {{
   const sampleFromMatchCv = () => {{
     if (!state.matchImgSrc) return;
     paintMatchCv(ctx => {{
-      const lin = GlowStudioV2.computePatchLinearMean(ctx.getImageData(0, 0, mCv.width, mCv.height).data, mCv.width, mCv.height, state.matchCross.x, state.matchCross.y, THRESHOLDS.sampler_match_patch_px || 7);
+      const imgData = ctx.getImageData(0, 0, mCv.width, mCv.height).data;
+      const patchPx = THRESHOLDS.sampler_match_patch_px || 7;
+      const lin = GlowStudioV2.computePatchLinearMean(imgData, mCv.width, mCv.height, state.matchCross.x, state.matchCross.y, patchPx);
+      state.matchQuality = GlowStudioV2.analyzeImagePatchQuality(imgData, mCv.width, mCv.height, state.matchCross.x, state.matchCross.y, patchPx);
       state.matchHex = GlowColor.rgbToHex(GlowColor.linearRgbToSrgb(lin));
       render();
     }});
@@ -1467,6 +1720,11 @@ function renderColourMatch() {{
   document.getElementById('matchPhotoInput').addEventListener('change', e => {{
     const f = e.target.files[0];
     if (!f) return;
+    if (/\\.heic$|\\.heif$/i.test(f.name)) {{
+      announce('HEIC photo detected. Please choose a JPEG or PNG image.');
+      alert('HEIC format is not supported directly by all browsers. Please choose a JPEG or PNG photo.');
+      return;
+    }}
     const r = new FileReader();
     r.onload = ev => {{ state.matchImgSrc = ev.target.result; state.matchCross = {{ x: 120, y: 90 }}; sampleFromMatchCv(); }};
     r.readAsDataURL(f);
@@ -1540,6 +1798,8 @@ function renderMyPalette() {{
             </label>
             <button type="button" class="btn btn-gold btn-sm" id="savePalettePdfBtn">Save as PDF</button>
             <button type="button" class="btn btn-sm" id="savePaletteImgBtn">Save as Image (PNG)</button>
+            <a class="btn btn-secondary btn-sm" href="../blueprint/?season=${{encodeURIComponent(activeSeason.season_name)}}">Open Colour &amp; Beauty Blueprint &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="../app/#reportSection">Personal Report &rarr;</a>
           </div>
         </div>
         <h3 style="font-size:14px;margin:10px 0 4px;">Core Colours (12)</h3>
@@ -1690,6 +1950,7 @@ function renderClosetAudit() {{
           <input type="file" id="closetFilesInput" accept="image/*" multiple hidden>
           <button type="button" class="btn btn-secondary btn-sm" id="cancelClosetBtn" ${{state.closetRunning ? '' : 'disabled'}}>Cancel</button>
           <button type="button" class="btn btn-sm" id="exportClosetCardBtn" ${{classified.length === 0 ? 'disabled' : ''}}>Export Closet Score Card (PNG)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="sendClosetToInventoryBtn" ${{classified.length === 0 ? 'disabled' : ''}}>Send to Closet &amp; CPW Tracker &rarr;</button>
         </div>
       </div>
       <div id="closetProgressWrap" style="display:${{state.closetRunning ? 'block' : 'none'}};margin-bottom:10px;">
@@ -1782,6 +2043,24 @@ function renderClosetAudit() {{
       a.download = `${{s.season_id}}_closet_score_card.png`;
       a.href = cv.toDataURL('image/png');
       a.click();
+    }});
+  }}
+  if (document.getElementById('sendClosetToInventoryBtn')) {{
+    document.getElementById('sendClosetToInventoryBtn').addEventListener('click', () => {{
+      if (!sharedStore || classified.length === 0) return;
+      classified.forEach(it => {{
+        sharedStore.addItem({{
+          name: it.label,
+          category: 'top',
+          colourHex: it.hex,
+          colourName: it.match.nearest.name,
+          owned: true,
+          decision: it.match.classification === 'In your palette' || it.match.classification === 'Close' ? 'keep' : 'restyle',
+          notes: `Scanned in Closet Audit (${{it.match.classification}})`
+        }});
+      }});
+      announce(`Added ${{classified.length}} scanned garments to your persistent Closet & Cost-Per-Wear inventory.`);
+      window.location.href = '../planner/?tab=closet';
     }});
   }}
 }}
@@ -1962,6 +2241,65 @@ document.addEventListener('keydown', e => {{
 
 drawPhotoToolsCanvases();
 activateTab(state.tab, false);
+
+// Guided 4-Dimension Assessment Handlers (Module 1)
+if (document.getElementById('runGuidedAssessBtn')) {{
+  document.getElementById('runGuidedAssessBtn').addEventListener('click', () => {{
+    const u = document.getElementById('assessUndertone').value;
+    const d = document.getElementById('assessDepth').value;
+    const c = document.getElementById('assessChroma').value;
+    const k = document.getElementById('assessContrast').value;
+    const ev = GlowStudioV2.assessFourDimensions({{ undertone: u, depth: d, chroma: c, contrast: k }});
+    const out = document.getElementById('guidedAssessOut');
+    out.style.display = 'block';
+    const candA = ev.candidates[0];
+    const candB = ev.candidates[1];
+    out.innerHTML = `
+      <div style="font-size:14.5px;"><strong>Assessment Outcome (${{ev.confidence}}):</strong> ${{ev.primarySeason ? `Primary direction <strong>${{ev.primarySeason}}</strong> · Alternative / close sister <strong>${{ev.alternativeSeason}}</strong>` : `Insufficient cues for a single season — starting candidates: <strong>${{candA}}</strong> &amp; <strong>${{candB}}</strong>`}}</div>
+      <p style="margin:6px 0;font-size:13px;color:var(--espresso);">${{ev.explanation}}</p>
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--ink);"><strong>Recommended next step:</strong> ${{ev.nextStep}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn btn-gold btn-sm" id="loadAssessSettleBtn">Compare ${{candA}} vs. ${{candB}} in Settle-It &rarr;</button>
+        ${{ev.primarySeason ? `<button type="button" class="btn btn-sm" id="saveAssessProfileBtn">Save ${{ev.primarySeason}} to My Profile</button><a class="btn btn-secondary btn-sm" href="../blueprint/?season=${{encodeURIComponent(ev.primarySeason)}}">Open Blueprint &rarr;</a>` : ''}}
+      </div>`;
+    document.getElementById('loadAssessSettleBtn').addEventListener('click', () => {{
+      state.settleA = candA; state.settleB = candB; state.settleVotes = ['tie', 'tie', 'tie'];
+      activateTab('settle', true);
+    }});
+    if (document.getElementById('saveAssessProfileBtn')) {{
+      document.getElementById('saveAssessProfileBtn').addEventListener('click', () => {{
+        const idx = SEASONS.findIndex(s => s.season_name === ev.primarySeason);
+        if (idx >= 0) {{ state.seasonIdx = idx; state.seasonChosenOnce = true; updatePersistentBar(); }}
+        saveResultRecord({{
+          season: ev.primarySeason,
+          runnerUp: ev.alternativeSeason || candB,
+          confidence: ev.confidence,
+          method: 'manual',
+          candidates: [candA, candB],
+          votes: {{ A: 1, B: 0, tie: 0 }},
+          note: `4-Dimension Assessment (${{u}}/${{d}}/${{c}}/${{k}})`
+        }});
+        if (sharedStore) {{
+          sharedStore.updateProfile({{
+            colour: {{
+              undertone: ['warm','cool','neutral','olive','unsure'].includes(u) ? u : 'unsure',
+              depth: ['light','medium','deep','unsure'].includes(d) ? d : 'unsure',
+              chroma: ['soft','medium','clear','unsure'].includes(c) ? c : 'unsure',
+              contrast: ['low','medium','high','unsure'].includes(k) ? k : 'unsure'
+            }}
+          }});
+        }}
+      }});
+    }}
+    announce(`Assessment complete: ${{ev.confidence}}`);
+  }});
+  document.getElementById('resetGuidedAssessBtn').addEventListener('click', () => {{
+    ['assessUndertone', 'assessDepth', 'assessChroma', 'assessContrast'].forEach(id => {{ document.getElementById(id).value = 'unsure'; }});
+    const out = document.getElementById('guidedAssessOut');
+    out.style.display = 'none'; out.innerHTML = '';
+    announce('Guided assessment reset.');
+  }});
+}}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {{
   navigator.serviceWorker.register('../sw.js', {{ scope: '../' }}).catch(() => {{}});
 }}
@@ -2139,12 +2477,24 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
     <summary>Ready-to-Send Gift Messages (1-Click Copy)</summary>
     <div class="wa-grid" id="waGrid"></div>
   </details>
+
+  <details class="accordion" open>
+    <summary>Gift Purchase, Recipient Redemption, Onboarding &amp; Terms</summary>
+    <div style="margin-top:12px;font-size:13.5px;color:var(--espresso);display:grid;gap:8px;">
+      <div><strong>1. Gift purchase link:</strong> Use the <em>Buy Separate Gift Copy</em> button at the top of this page (active once Gift Checkout is configured on Gumroad). Each gift order supplies one single-recipient licence and delivers the recipient’s own Start Here PDF and full kit files.</div>
+      <div><strong>2. Creating &amp; sending the greeting voucher:</strong> Enter your recipient’s name, note, and optional gift link above, then download the 4:5 PNG greeting image (for WhatsApp, iMessage, or email) or print the 5&times;7&quot; card. Send the greeting card together with their gift Start Here PDF or Gumroad gift receipt.</div>
+      <div><strong>3. Recipient redemption, activation &amp; onboarding:</strong> Your recipient opens their Start Here PDF (or the All-in-One App Hub at <code>/app/</code>) on their own phone or computer. No account registration or password is required—tools run on-device in their browser, and they can follow the guided Start Here steps at their own pace.</div>
+      <div><strong>4. Voucher validity, support &amp; refund terms:</strong> The greeting card image created here has no countdown timer or expiry date of its own. {licence_line} {refund_sentence} Need help activating a gift? Visit our <a href="../help/" style="color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 8px;">Help Centre</a>.</div>
+    </div>
+  </details>
 </main>
 <footer class="site-foot">
   <p>The giver buys a separate gift copy for each recipient; the voucher makes the greeting. · {licence_line}</p>
   <nav aria-label="Footer navigation">
     {('<a href="../app/">App Hub</a>' if features.get('pwa') else '<a href="../">Hub</a>')}
     <a href="../draping-studio/">Draping Studio</a>
+    <a href="../blueprint/">Blueprint</a>
+    <a href="../planner/">Capsule &amp; Planner</a>
     <a href="../help/">Help</a>
     <a href="../privacy/">Privacy</a>
     <a href="../terms/">Terms</a>
@@ -2628,6 +2978,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </html>
 """
     (web_dir / "free-taster" / "index.html").write_text(taster_html, encoding="utf-8")
+
+    # 6. Build Module 2 Personal Colour & Beauty Blueprint (/blueprint/) & Modules 4–7 Planner Studio (/planner/)
+    if (root / "data" / "season_guides.json").exists():
+        from build_blueprint_page import build_blueprint_page
+        build_blueprint_page(root)
+    if (root / "data" / "season_guides.json").exists() and (root / "prompts" / "prompts_v2.json").exists():
+        from build_planner_page import build_planner_page
+        build_planner_page(root)
 
 
 if __name__ == "__main__":

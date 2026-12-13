@@ -1,7 +1,7 @@
 /* F10 Versioned Offline Service Worker — Same-Origin Only, <= 12 MB Core Shell */
 'use strict';
 
-const CACHE_VERSION = "glowup-v3-a27fa93724";
+const CACHE_VERSION = "glowup-v3-e50e7b26dc";
 const LAZY_CACHE = CACHE_VERSION + '-assets';
 const PRECACHE_URLS = [
   "./",
@@ -28,7 +28,11 @@ const PRECACHE_URLS = [
   "./js/color_science.js",
   "./js/studio_v2_tools.js",
   "./js/closet_worker.js",
-  "./js/shared_store.js"
+  "./js/shared_store.js",
+  "./blueprint/",
+  "./blueprint/index.html",
+  "./planner/",
+  "./planner/index.html"
 ];
 
 self.addEventListener('install', (event) => {
@@ -55,7 +59,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Strict same-origin guard: never cache or proxy cross-origin requests
   if (url.origin !== self.location.origin) return;
 
   const isLazyAsset = url.pathname.includes('/assets/cards/') || url.pathname.includes('/assets/lookbooks/');

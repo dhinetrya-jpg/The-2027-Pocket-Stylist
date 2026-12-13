@@ -484,8 +484,12 @@ class GlowUpV2Suite(unittest.TestCase):
                 for c in s1.findall(".//s:c", ns)
             }
             self.assertEqual(cells["B12"], ("B6-B11", "911"))
-            self.assertEqual(cells["B13"], ("AVERAGE('CLOSET AUDIT'!G2:G6)", "14.65"))
+            self.assertEqual(cells["B13"], ("IFERROR(AVERAGE('CLOSET AUDIT'!G2:G500),0)", "14.65"))
             self.assertEqual(cells["B14"], ("'IMPULSE SHIELD'!G2", "129"))
+            self.assertIn("xl/styles.xml", zf.namelist())
+            s2 = ET.fromstring(zf.read("xl/worksheets/sheet2.xml"))
+            self.assertGreaterEqual(len(s2.findall(".//s:dataValidation", ns)), 3)
+            self.assertGreaterEqual(len(s2.findall(".//s:f", ns)), 195)
 
     # ------------------------------------------------------------------
     # 9B. v3 Stage B, C, D, E & Amendment 1 (G0–G6) Gates
