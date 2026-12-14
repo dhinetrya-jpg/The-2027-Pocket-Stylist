@@ -6,7 +6,7 @@ Hi {{first_name}},
 Looking for a practical holiday gift for a sister, mum, or friend without worrying about postal cut-offs?
 
 You can gift a separate single-recipient copy of the Personal Color & Capsule Styling Kit (2027 edition) (One payment, no subscription, no auto-renew.):
-- Order a gift copy: [GUMROAD_GIFT_PRODUCT_URL]
+- Order a gift copy: https://glowup-studio-2027.dhinetrya.workers.dev/checkout/?sku=gift_2027
 - Personalise a 4:5 WhatsApp card or printable 5x7" card in the Gift Voucher Studio: https://glowup-studio-2027.dhinetrya.workers.dev/gift-studio/
 
 One copy per recipient. Covered by our 7-Day Fix-or-Refund Promise.

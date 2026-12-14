@@ -1,8 +1,13 @@
 {
   "schema_version": 1,
-  "file_count": 75,
-  "total_bytes": 11727585,
+  "file_count": 81,
+  "total_bytes": 11986196,
   "files": [
+    {
+      "path": "admin/index.html",
+      "size": 82410,
+      "sha256": "82cee0043f7ef98faf076730277a460038cfc3041030223037597dfa19f6e8a9"
+    },
     {
       "path": "app/icons/icon-192.png",
       "size": 3191,
@@ -15,8 +20,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 153360,
-      "sha256": "e65b9bc49410fbfff9a725100537356ebf59b05a92d04b304a2ddc86e34ad6dc"
+      "size": 153521,
+      "sha256": "cc17fd7657d71d91dd43a38051670b798c6a79af496a1082a1a1a965e30342a6"
     },
     {
       "path": "app/manifest.webmanifest",
@@ -269,9 +274,14 @@
       "sha256": "00854aee8ac3a58b5a2bec12650f23098f503459601ffc71c9918a309fd61d5d"
     },
     {
+      "path": "checkout/index.html",
+      "size": 89997,
+      "sha256": "ddb06aa48682371b0396754a6650acbc0d48e3174b0d9dbc7f274c77b3e1e398"
+    },
+    {
       "path": "draping-studio/index.html",
-      "size": 248466,
-      "sha256": "06d70cc2b65d3118a4606b553635dadf6d71a4fdbe46abf93b2dd8192e0d603b"
+      "size": 248457,
+      "sha256": "2fef122daae8b04118d56c2429dd2c6c06ce06c0affc7ef20cf1e2bc00998dae"
     },
     {
       "path": "fonts/DMSans-Variable.woff2",
@@ -300,18 +310,18 @@
     },
     {
       "path": "free-taster/index.html",
-      "size": 69472,
-      "sha256": "214ce6455cf9ba396be90565824541cd54baa12bd3a4e2b7f7e06d58d020dffb"
+      "size": 69408,
+      "sha256": "3c733d9b99965fc9c819b01a7351b46f02c15551317587b1a5721b2884170f6a"
     },
     {
       "path": "gift-studio/index.html",
-      "size": 25604,
-      "sha256": "af7325f05ea481e7c03e4a094df3c9437f503f7c06dac6769ce2361524fadb0e"
+      "size": 25613,
+      "sha256": "383eb55ee9a37d48cfd145cfebd1eaf8b64da22ac361cc9a715bee41aac27043"
     },
     {
       "path": "help/index.html",
-      "size": 7869,
-      "sha256": "e788bdbd9e2df0c8b7e30a35dc192a848c57ed00a31622daf23e54b63f3e482d"
+      "size": 12040,
+      "sha256": "bc2c112e108de59a06fbe3ddd6d42e33c1047ded6a4c5ad27486445c3ad0abbe"
     },
     {
       "path": "index.html",
@@ -339,9 +349,19 @@
       "sha256": "f81c7416a70308618b4ec028cf5cacfc4c583b898b4b62528882b243c68af049"
     },
     {
+      "path": "legal/index.html",
+      "size": 39039,
+      "sha256": "4af1ca37faf60b5c050d33c36938bcae45dcece44574bc8f80f48602d5bfcd82"
+    },
+    {
       "path": "licence/index.html",
       "size": 4743,
       "sha256": "2e8239cea75538a901257e52e84e0f4152152f3d4a3895ffabcdfb1ca9aaa340"
+    },
+    {
+      "path": "order/index.html",
+      "size": 9202,
+      "sha256": "79ec2452bbc871f353085a2afdde1a9734389ebcf2e89f473b9308a3ad7d33e7"
     },
     {
       "path": "planner/index.html",
@@ -350,8 +370,8 @@
     },
     {
       "path": "privacy/index.html",
-      "size": 6550,
-      "sha256": "14e3894a283a84c2e325a3e9bb87ace9ca76f7c100813b7f960bf74905946492"
+      "size": 7111,
+      "sha256": "e570232476ed1938ed96570e011e1eecba24ff0d6441284b20f2c73a4bcc6e93"
     },
     {
       "path": "proof/index.html",
@@ -359,19 +379,29 @@
       "sha256": "8d53e2b2b5cb2d77ff50e808be31b1d8eb22ce70a3edcc14c7d6b3839f8e8ee1"
     },
     {
+      "path": "refunds/index.html",
+      "size": 14886,
+      "sha256": "f32f8d911055e047ef878d307c9c3cf8e638b547b3219fbec120a2aa7d972d65"
+    },
+    {
       "path": "sales/index.html",
-      "size": 16746,
-      "sha256": "385b5769573bfd36f4defeed758f3247b580c690f71c74c18358f0ab81d0b341"
+      "size": 19612,
+      "sha256": "22825b24be8247303c93c54b2c4cfcce72a5bae6e57ca043a13f224642f24d54"
+    },
+    {
+      "path": "support/index.html",
+      "size": 14263,
+      "sha256": "f1fc6074171549195c01e1a7d34ac4cb07dffe9b06da41d3b025344cff1a4de4"
     },
     {
       "path": "sw.js",
-      "size": 2580,
-      "sha256": "f76782d438287628b2e045830dbc19261e47fc959115a60aae45553df3f8970c"
+      "size": 2668,
+      "sha256": "76907ee45ab9614241acfdae2624ab2c299663f55f60eaf465e27fdb20a399e4"
     },
     {
       "path": "terms/index.html",
-      "size": 5407,
-      "sha256": "8e5739377b2ef1a5ccbef2dffbcc08b9eb743bbb3c8c30cc6ea0bdd7cca889c2"
+      "size": 6438,
+      "sha256": "0a422eabe70172cf4eab293a135226dcca3a4ecacf629f576409af946e60c55b"
     },
     {
       "path": "whats-new/index.html",

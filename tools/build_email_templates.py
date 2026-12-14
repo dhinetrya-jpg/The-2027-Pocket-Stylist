@@ -20,7 +20,7 @@ def build_emails(root: Path = ROOT) -> Path:
     prod = f"{cfg['product_name']} ({cfg['edition_label']})"
     web = cfg["web_base_url"].rstrip("/")
     help_u = cfg["help_url"]
-    gift_u = cfg.get("checkout_url_gift", "").strip() or "[GUMROAD_GIFT_PRODUCT_URL]"
+    gift_u = cfg.get("checkout_url_gift", "").strip() or f"{web}/checkout/?sku=gift_2027"
     taster_u = cfg["free_taster_url"]
     sup = cfg["support_email"]
     ref = pol["REFUND_SENTENCE"]

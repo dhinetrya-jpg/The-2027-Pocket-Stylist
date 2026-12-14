@@ -115,8 +115,11 @@ def validate_links(cfg: dict, allow_placeholder: bool = False, strict: bool = Fa
         if k not in cfg or not isinstance(cfg[k], str) or not cfg[k].strip():
             raise ValueError(f"Missing or empty required string key '{k}' in links.config.json")
 
-    if cfg["checkout_provider"].strip().lower() != "gumroad":
-        raise ValueError(f"checkout_provider must be 'gumroad' per Amendment 1 G0, got {cfg['checkout_provider']!r}")
+    prov = cfg["checkout_provider"].strip().lower()
+    if prov == "gumroad":
+        raise ValueError("Gumroad is excluded; checkout_provider must be 'direct_gateway' (or an approved direct gateway ID)")
+    if prov not in ("direct_gateway", "razorpay_direct", "stripe_direct", "cashfree_pacb", "payu_india"):
+        raise ValueError(f"Unsupported direct checkout_provider: {cfg['checkout_provider']!r}")
 
     mode = cfg.get("sales_page_mode", "landing")
     if mode not in ("landing", "off"):
@@ -124,7 +127,9 @@ def validate_links(cfg: dict, allow_placeholder: bool = False, strict: bool = Fa
 
     allowed_hosts = cfg.get("checkout_allowed_hosts")
     if not isinstance(allowed_hosts, list) or not allowed_hosts or not all(isinstance(x, str) and x.strip() for x in allowed_hosts):
-        raise ValueError("Missing or invalid non-empty list 'checkout_allowed_hosts' in links.config.json (G0)")
+        raise ValueError("Missing or invalid non-empty list 'checkout_allowed_hosts' in links.config.json")
+    if any("gumroad" in str(h).lower() for h in allowed_hosts):
+        raise ValueError("Gumroad hosts are excluded from checkout_allowed_hosts under the direct-selling architecture")
 
     if "refund_days" not in cfg or not isinstance(cfg["refund_days"], int) or cfg["refund_days"] < 1:
         raise ValueError("Missing or invalid integer 'refund_days' in links.config.json")
@@ -158,6 +163,10 @@ def validate_links(cfg: dict, allow_placeholder: bool = False, strict: bool = Fa
             raw_c = cfg[ck].strip()
             if raw_c:
                 cu = urlparse(raw_c)
+                if "gumroad" in cu.netloc.lower():
+                    raise ValueError(
+                        f"links.config.json['{ck}'] ('{raw_c}') uses excluded Gumroad host '{cu.netloc}'; configure an approved direct payment gateway."
+                    )
                 if cu.netloc.lower() == base_host:
                     raise ValueError(
                         f"links.config.json['{ck}'] ('{raw_c}') has the same host ('{cu.netloc}') as web_base_url (G4a)"

@@ -412,11 +412,11 @@ class GlowUpV2Suite(unittest.TestCase):
     # 9. C7–C10, Gate 8 Claim/Brand Linter, PWA (/app/) & Performance Budget
     # ------------------------------------------------------------------
     def test_c8_c10_f10_pwa_claim_linter_and_js_budget(self) -> None:
-        # C10 config validation (launch-ready strict config with branded support mailbox & external Gumroad checkout URLs)
+        # C10 config validation (launch-ready strict config with branded support mailbox & approved direct-gateway checkout URLs; Gumroad excluded)
         branded = copy.deepcopy(self.cfg)
         branded["support_email"] = "support@capsuleglowstudio.com"
-        branded["checkout_url_global"] = "https://dhinetrya.gumroad.com/l/capsule-glow-kit"
-        branded["checkout_url_gift"] = "https://dhinetrya.gumroad.com/l/capsule-glow-gift"
+        branded["checkout_url_global"] = "https://checkout.stripe.com/c/pay/capsule-glow-kit"
+        branded["checkout_url_gift"] = "https://checkout.razorpay.com/v1/capsule-glow-gift"
         self.assertEqual(validate_links(branded, strict=True), [])
         with self.assertRaises(ValueError):
             bad = copy.deepcopy(branded)
@@ -502,56 +502,69 @@ class GlowUpV2Suite(unittest.TestCase):
 
         counts = get_product_counts(ROOT)
 
-        # G0: checkout_ready is removed; adding it back must fail validate_links
+        # G0: checkout_ready is removed; Gumroad is explicitly excluded; direct_gateway is active
         self.assertNotIn("checkout_ready", self.cfg)
-        self.assertEqual(self.cfg["checkout_provider"], "gumroad")
-        self.assertIn("gumroad.com", self.cfg["checkout_allowed_hosts"])
-        self.assertIn("*.gumroad.com", self.cfg["checkout_allowed_hosts"])
+        self.assertEqual(self.cfg["checkout_provider"], "direct_gateway")
+        self.assertNotIn("gumroad.com", self.cfg["checkout_allowed_hosts"])
+        self.assertNotIn("*.gumroad.com", self.cfg["checkout_allowed_hosts"])
+        self.assertIn("checkout.stripe.com", self.cfg["checkout_allowed_hosts"])
+        self.assertIn("checkout.razorpay.com", self.cfg["checkout_allowed_hosts"])
         self.assertIn(self.cfg.get("sales_page_mode"), ("landing", "off"))
         cfg_legacy = copy.deepcopy(self.cfg)
         cfg_legacy["checkout_ready"] = False
         with self.assertRaises(ValueError):
             validate_links(cfg_legacy)
 
-        # G1 & G2: Missing URLs -> disabled 'Opening soon' buttons (zero active Buy links, zero #checkout, zero checkboxes)
-        cfg_missing = copy.deepcopy(self.cfg)
-        cfg_missing["checkout_url_global"] = ""
-        cfg_missing["checkout_url_gift"] = ""
-        html_missing = render_sales_page_html(cfg_missing, self.pol, counts)
-        self.assertEqual(re.findall(r'<a[^>]+data-buy-slot=', html_missing), [])
-        self.assertEqual(len(re.findall(r'<button[^>]+data-buy-slot="[^"]+"[^>]+disabled[^>]*>Opening soon</button>', html_missing)), 5)
-        self.assertNotIn("#checkout", html_missing)
-        self.assertNotIn("#gift-checkout", html_missing)
-        self.assertNotIn('type="checkbox"', html_missing)
-        self.assertIn(cfg_missing["free_taster_url"], html_missing)
+        # Gumroad provider or Gumroad checkout URLs MUST FAIL validate_links (Gumroad exclusion rule)
+        cfg_gum_prov = copy.deepcopy(self.cfg)
+        cfg_gum_prov["checkout_provider"] = "gumroad"
+        with self.assertRaises(ValueError):
+            validate_links(cfg_gum_prov)
+        cfg_gum_url = copy.deepcopy(self.cfg)
+        cfg_gum_url["checkout_url_global"] = "https://dhinetrya.gumroad.com/l/capsule-glow-kit"
+        with self.assertRaises(ValueError):
+            validate_links(cfg_gum_url)
 
-        # G2 & G4(b): Disallowed host -> renders disabled 'Opening soon' (no href), and Gate G4(b) flags config host
+        # G1 & G2: Empty external URLs -> routes to built-in direct country-aware checkout (../checkout/?sku=global & gift), zero #checkout, zero checkboxes on /sales/
+        cfg_direct = copy.deepcopy(self.cfg)
+        cfg_direct["checkout_url_global"] = ""
+        cfg_direct["checkout_url_gift"] = ""
+        html_direct = render_sales_page_html(cfg_direct, self.pol, counts)
+        direct_hrefs = re.findall(r'<a[^>]+data-buy-slot="[^"]+"[^>]+href="([^"]+)"', html_direct)
+        self.assertEqual(len(direct_hrefs), 5)
+        self.assertEqual(set(direct_hrefs), {"../checkout/?sku=kit_2027", "../checkout/?sku=gift_2027"})
+        self.assertNotIn("#checkout", html_direct)
+        self.assertNotIn("#gift-checkout", html_direct)
+        self.assertNotIn('type="checkbox"', html_direct)
+        self.assertIn(cfg_direct["free_taster_url"], html_direct)
+
+        # G2 & G4(b): Disallowed external host -> renders disabled 'Opening soon' (no href), and Gate G4(b) flags config host
         cfg_disallowed = copy.deepcopy(self.cfg)
         cfg_disallowed["checkout_url_global"] = "https://other-checkout.org/l/item"
-        cfg_disallowed["checkout_url_gift"] = "https://evilgumroad.com/l/gift"
+        cfg_disallowed["checkout_url_gift"] = "https://evilstripe.com/l/gift"
         html_disallowed = render_sales_page_html(cfg_disallowed, self.pol, counts)
         self.assertEqual(re.findall(r'<a[^>]+data-buy-slot=', html_disallowed), [])
         self.assertEqual(len(re.findall(r'<button[^>]+data-buy-slot="[^"]+"[^>]+disabled[^>]*>Opening soon</button>', html_disallowed)), 5)
         g4_dis = verify_gumroad_checkout_and_mode_gates(self.rel / "ship" / "web", cfg_disallowed, pwa_enabled=True)
         self.assertTrue(any("G4b:" in x for x in g4_dis), f"Expected G4b failure on disallowed host, got {g4_dis}")
 
-        # G2: Allowed Gumroad hosts (gumroad.com and *.gumroad.com) -> renders exact plain links + query passthrough script
-        cfg_gum = copy.deepcopy(self.cfg)
-        ext_global = "https://gumroad.com/l/capsule-glow-global"
-        ext_gift = "https://dhinetrya.gumroad.com/l/capsule-glow-gift"
-        cfg_gum["checkout_url_global"] = ext_global
-        cfg_gum["checkout_url_gift"] = ext_gift
-        html_gum = render_sales_page_html(cfg_gum, self.pol, counts)
-        buy_hrefs = re.findall(r'<a[^>]+data-buy-slot="[^"]+"[^>]+href="([^"]+)"', html_gum)
+        # G2: Approved direct gateway hosts (checkout.stripe.com and checkout.razorpay.com) -> renders exact plain links + query passthrough script
+        cfg_gw = copy.deepcopy(self.cfg)
+        ext_global = "https://checkout.stripe.com/c/pay/capsule-glow-global"
+        ext_gift = "https://checkout.razorpay.com/v1/capsule-glow-gift"
+        cfg_gw["checkout_url_global"] = ext_global
+        cfg_gw["checkout_url_gift"] = ext_gift
+        html_gw = render_sales_page_html(cfg_gw, self.pol, counts)
+        buy_hrefs = re.findall(r'<a[^>]+data-buy-slot="[^"]+"[^>]+href="([^"]+)"', html_gw)
         self.assertEqual(len(buy_hrefs), 5)
         self.assertEqual(set(buy_hrefs), {ext_global, ext_gift})
-        self.assertIn("window.location.search", html_gum)
+        self.assertIn("window.location.search", html_gw)
 
         # Verify query-string passthrough leaves query parameters unchanged (G2)
         node_bin = shutil.which("node")
         if node_bin:
             js_probe = (
-                "const anchors = [{href: 'https://gumroad.com/l/kit'}, {href: 'https://dhinetrya.gumroad.com/l/gift?wanted=true'}];"
+                "const anchors = [{href: 'https://checkout.stripe.com/c/pay/kit'}, {href: 'https://checkout.razorpay.com/v1/gift?wanted=true'}];"
                 "const window = {location: {search: '?src=reel&lang=en'}};"
                 "const document = {querySelectorAll: () => anchors.map(o => ({getAttribute: () => o.href, setAttribute: (_, v) => { o.href = v; }}))};"
                 "var qs = window.location.search; var raw = qs.slice(1);"
@@ -564,18 +577,18 @@ class GlowUpV2Suite(unittest.TestCase):
             self.assertEqual(
                 json.loads(p_node.stdout.strip()),
                 [
-                    "https://gumroad.com/l/kit?src=reel&lang=en",
-                    "https://dhinetrya.gumroad.com/l/gift?wanted=true&src=reel&lang=en",
+                    "https://checkout.stripe.com/c/pay/kit?src=reel&lang=en",
+                    "https://checkout.razorpay.com/v1/gift?wanted=true&src=reel&lang=en",
                 ],
             )
 
-        # G4(a): Same-host URL or #anchor in config -> MUST FAIL validate_links
+        # G4(a): Same-host external URL or #anchor in config -> MUST FAIL validate_links
         for bad_u in [
             f"{self.cfg['web_base_url']}/pay",
             f"{self.cfg['web_base_url']}/sales/#checkout",
-            "https://gumroad.com/l/item#checkout",
+            "https://checkout.stripe.com/c/pay/item#checkout",
         ]:
-            cfg_bad = copy.deepcopy(cfg_gum)
+            cfg_bad = copy.deepcopy(cfg_gw)
             cfg_bad["checkout_url_global"] = bad_u
             with self.assertRaises(ValueError, msg=f"Expected failure for checkout URL: {bad_u!r}"):
                 validate_links(cfg_bad)

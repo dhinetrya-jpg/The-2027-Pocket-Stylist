@@ -39,26 +39,52 @@ footer a { color:var(--ink); padding:10px 14px; display:inline-flex; align-items
 <body>
 <header>
   <a class="brand" href="../">Capsule Glow Studio · Help Centre</a>
-  <a class="btn btn-secondary" href="mailto:dhinetrya@gmail.com">Email Support</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-secondary" href="../support/">Submit Ticket</a>
+    <a class="btn btn-secondary" href="../refunds/">Refunds &amp; Withdrawal</a>
+  </div>
 </header>
 <main class="wrap">
-  <div class="kicker">Customer Support · We reply within 1 business day.</div>
+  <div class="kicker">Customer Onboarding &amp; Self-Service Help · We reply within 1 business day.</div>
   <h1>Quick Troubleshooting &amp; Guide</h1>
   <div class="callout"><strong>Opening from Instagram or TikTok?</strong> In-app browsers often block file downloads and Google Sheets copies. Tap the <strong>three dots (&bull;&bull;&bull;)</strong> at the top corner and choose <strong>Open in Browser</strong> (Safari or Chrome).</div>
 
-  <details class="faq" open><summary>1. I haven’t received my download or access link</summary><p>Check Spam/Promotions for your receipt email. If you still cannot open your files, email <a href="mailto:dhinetrya@gmail.com">dhinetrya@gmail.com</a> with your order email—we reply within 1 business day. and we will resend or fix it right away under our 7-Day Fix-or-Refund Promise.</p></details>
-  <details class="faq"><summary>2. I am torn between two close seasons</summary><p>Open <strong>Tab 4 (Sister Tie-Breakers)</strong> or <strong>Tab 5 (Settle It)</strong> in the Draping Studio using a daylight window selfie with exposure locked, then hold two similar real tops near your collarbone in daylight. Confirm in daylight; your preference counts too.</p></details>
-  <details class="faq"><summary>3. My selfie looks too yellow or too blue in the studio</summary><p>Indoor bulbs and phone auto-white-balance shift skin tone. Retake 2–3 feet facing an open window with indoor lights off, tap-and-hold on your cheek to lock exposure, and turn off True Tone / Night Shift / Eye Comfort Shield.</p></details>
-  <details class="faq"><summary>4. PNG card will not save on iPhone</summary><p>When the preview modal opens after tapping Download PNG Card, <strong>tap and hold the card image</strong> and choose <strong>Save to Photos</strong>, or open the page in Safari outside Instagram/TikTok.</p></details>
-  <details class="faq"><summary>5. Google Sheets asks me to sign in or won’t copy</summary><p>Open the <code>/copy</code> link in Safari or Chrome where you are signed into Google. Prefer not to use Google? Download <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> from the Drive bundle or offline backup ZIP for Microsoft Excel, Apple Numbers, or LibreOffice.</p></details>
-  <details class="faq"><summary>6. How do I send this kit as a gift?</summary><p>Purchase a separate gift copy via Gift Checkout so your recipient receives their own Start Here PDF, then create a greeting card in the Gift Voucher Studio. One copy per recipient. Covered by our 7-Day Fix-or-Refund Promise.</p></details>
-  <details class="faq"><summary>7. Refund or broken-file request</summary><p>7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does not work as described, email within 7 days for a fix or full refund.</p></details>
-  <details class="faq"><summary>8. Privacy, local device storage &amp; backups</summary><p>Photos stay on your device; no upload, no third-party fonts or trackers, and analytics are off by default. Your saved shortlist (<code>glowup.v2.results</code>), Personal Style Profile, capsule plan, closet inventory, shopping checks, and occasion plans (<code>glowup.v3.*</code>) live only in your browser’s <code>localStorage</code> on that device—there is no cloud account sync. Use <strong>Export Full Backup (.json)</strong> or <strong>Safe Reset</strong> inside the <a href="../app/">App Hub (/app/)</a> at any time.</p></details>
+  <section class="card" aria-labelledby="onboardHeading">
+    <h2 id="onboardHeading" style="margin-top:0;">9-Step Guided Customer Onboarding</h2>
+    <ol style="margin:0;padding-left:20px;font-size:14px;">
+      <li><strong>Welcome:</strong> Your kit is a 100% self-guided, on-device styling system—use any module in any order without pressure.</li>
+      <li><strong>How to access the app:</strong> Open <a href="../app/">/app/</a> in Safari or Chrome and optionally tap <em>Install App to Phone</em>.</li>
+      <li><strong>How to use the colour studio:</strong> Take an unfiltered indirect-window selfie against a neutral wall, lock exposure on your cheek, and test Undertone, Inclusive Drapes, 16 Seasons, and Settle-It in <a href="../draping-studio/">/draping-studio/</a>.</li>
+      <li><strong>How to understand your colour results:</strong> Screen draping creates a practical 1–2 season shortlist (<code>Clear</code>, <code>Leaning</code>, or <code>Close call</code>). Confirm in natural daylight with real fabrics, then open <a href="../blueprint/">/blueprint/</a>.</li>
+      <li><strong>How to download included content:</strong> Save Quick &amp; Full PNG cards and 2-page PDF lookbooks from <a href="../app/">/app/</a>, your verified <a href="../order/">/order/</a> receipt, or the offline backup ZIP.</li>
+      <li><strong>How to use the spreadsheet:</strong> Open <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> in Excel/Numbers/LibreOffice (no Google account needed) or use the 1-click Google Sheets <code>/copy</code> link.</li>
+      <li><strong>How to use AI prompts:</strong> Copy prompts and your editable Style Profile from <a href="../planner/?tab=prompts">/planner/?tab=prompts</a> into any external AI chat assistant (share HEX codes and text, never identifiable face photos).</li>
+      <li><strong>How to resolve common technical problems:</strong> Check the 12 self-service help topics below or request an instant replacement download on <a href="../refunds/">/refunds/</a>.</li>
+      <li><strong>How to contact support or exercise legal rights:</strong> Open <a href="../support/">/support/</a> (ticket ID &amp; country SLA deadline), <a href="../refunds/#withdraw">/refunds/#withdraw</a> (statutory withdrawal &amp; refund portal), or email <a href="mailto:dhinetrya@gmail.com">dhinetrya@gmail.com</a>.</li>
+    </ol>
+  </section>
+
+  <h2>12-Topic Self-Service Help Centre</h2>
+  <details class="faq" open><summary>1. Download instructions &amp; missing confirmation</summary><p>Verify your Order ID and Delivery Token on <a href="../order/">/order/</a> or check Spam/Promotions. Still stuck? Submit a ticket on <a href="../support/">/support/</a> or <a href="../refunds/">/refunds/</a> for an immediate replacement link under our 7-Day Fix-or-Refund Promise.</p></details>
+  <details class="faq"><summary>2. Browser support &amp; social in-app browsers</summary><p>Use current Chrome, Safari (iOS 15.4+ / macOS), Edge, or Firefox with JavaScript and localStorage enabled. Always choose <em>Open in Browser</em> when starting from Instagram, TikTok, or email previewers.</p></details>
+  <details class="faq"><summary>3. Mobile usage &amp; saving PNG swatch cards on iPhone</summary><p>When the preview modal opens after tapping Download PNG Card, <strong>tap and hold the card image</strong> and choose <strong>Save to Photos</strong>, then add it to your phone Favourites album.</p></details>
+  <details class="faq"><summary>4. PWA installation (Add to Home Screen)</summary><p>Open <a href="../app/">/app/</a> in Chrome/Edge (tap <em>Install App to Phone</em>) or iOS Safari (tap <em>Share &rarr; Add to Home Screen</em>).</p></details>
+  <details class="faq"><summary>5. Offline usage &amp; boundaries</summary><p>Visiting <a href="../app/">/app/</a> once online precaches the core studios (<code>~1.19 MB</code>), and swatch cards/lookbooks cache as you open them. Checkout, order verification, support/refund forms, Google Drive/Sheets, Notion, and external AI tools require internet connectivity.</p></details>
+  <details class="faq"><summary>6. Colour exploration &amp; close sister seasons</summary><p>Use the 4-Dimension Guide, Tab 4 (Sister Tie-Breakers), and Tab 5 (Settle It) in <a href="../draping-studio/">/draping-studio/</a>, then hold two real tops near an open window. Photo tools are a visual aid and not a professional colour analysis; it does not guarantee accuracy.</p></details>
+  <details class="faq"><summary>7. Local image processing &amp; lighting casts</summary><p>Photos stay on your device; no upload, no third-party fonts or trackers, and analytics are off by default. If indoor bulbs shifted your photo yellow or blue, retake 2–3 feet from an open window with room bulbs off, or tap a white/grey collar in the Linear-RGB Lighting Fix tool.</p></details>
+  <details class="faq"><summary>8. Local data storage &amp; JSON backups</summary><p>Your shortlist (<code>glowup.v2.results</code>) and v3 workspace (<code>glowup.v3.*</code>) live only in your browser’s <code>localStorage</code> on that device (no cloud sync). Use <strong>Export Full Backup (.json)</strong> in <a href="../app/">/app/</a> Section 4 to keep a portable copy.</p></details>
+  <details class="faq"><summary>9. Spreadsheet copying (Excel .xlsx vs. Google Sheets)</summary><p>Open <code>/copy</code> in a browser signed into a free Google account, or open <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> offline in Microsoft Excel, Apple Numbers, or LibreOffice without any Google login.</p></details>
+  <details class="faq"><summary>10. PDF viewing &amp; printing</summary><p>All 23 PDFs use selectable vector text at A4 (plus 9:16 mobile Start Here). Every lookbook, palette, and prompt is also readable directly in accessible HTML views inside <a href="../app/">/app/</a>, <a href="../blueprint/">/blueprint/</a>, and <a href="../planner/">/planner/</a>.</p></details>
+  <details class="faq"><summary>11. External AI prompt usage &amp; subscriptions</summary><p>Prompts are manually copied by you into independent external AI services (ChatGPT, Gemini, Claude). External providers apply their own privacy policies and may require an account or paid subscription (not included in this purchase).</p></details>
+  <details class="faq"><summary>12. Data deletion, refunds &amp; statutory withdrawal</summary><p>Clear on-device browser storage anytime via <strong>Safe Reset</strong> in <a href="../app/">/app/</a>. For server-side privacy erasure, unsubscribe, refunds, or two-step statutory withdrawal, use <a href="../support/">/support/</a> or <a href="../refunds/#withdraw">/refunds/#withdraw</a>. 7-Day Fix-or-Refund Promise (in addition to your legal rights): no change-of-mind refund after files are accessed; if a link fails or a file does not work as described, email within 7 days for a fix or full refund.</p></details>
 </main>
 <footer>
   <p>Personal-use licence for one buyer or one gift-copy recipient. No resale, redistribution, or commercial training use.</p>
   <nav aria-label="Footer navigation">
     <a href="../free-taster/">Free Taster</a>
+    <a href="../refunds/#withdraw">Withdraw from contract here</a>
+    <a href="../support/">Support &amp; Privacy</a>
+    <a href="../legal/">Legal Pack</a>
     <a href="../privacy/">Privacy</a>
     <a href="../terms/">Terms</a>
     <a href="../licence/">Licence</a>

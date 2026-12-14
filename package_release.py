@@ -254,22 +254,25 @@ def measure_studio_js_gzip_bytes(root: Path = ROOT) -> int:
 
 def verify_gumroad_checkout_and_mode_gates(ship_web: Path, cfg: dict, pwa_enabled: bool = True) -> List[str]:
     """
-    Amendment 1 Gates G0–G4:
-      - G0: checkout_ready absent; checkout_provider == 'gumroad'; sales_page_mode in {'landing', 'off'}
-      - G4(a): no Buy link whose host equals web_base_url (in config or rendered HTML)
-      - G4(b): every Buy link host is in checkout_allowed_hosts
-      - G4(c): no page text says payment is taken on this site (and no #checkout/#gift-checkout or on-site consent checkboxes)
-      - G4(d): legal pages (/terms/, /privacy/, /licence/) exist and contain no draft markers (B2)
-      - G3: when sales_page_mode == 'off', /sales/ is absent from ship/web, sw.js, internal/footer links, and any sitemap;
-            all core pages (/app/, /help/, /terms/, /privacy/, /licence/, /proof/, /whats-new/, /free-taster/) exist.
+    Direct-Selling & Compliance Checkout Gates (superseding Gumroad MoR while keeping `sales_page_mode` G3):
+      - Verifies Gumroad is completely excluded from config and all shipped customer HTML pages.
+      - Verifies `/checkout/`, `/order/`, `/refunds/`, `/support/`, `/legal/`, and `/admin/` are present & draft-free.
+      - Verifies zero raw card-number / CVV inputs appear on seller HTML pages (PCI-DSS SAQ-A).
+      - Verifies external hosted gateway URLs (if configured in `checkout_url_*`) belong to `checkout_allowed_hosts` and != `web_base_url`.
+      - Verifies `[data-buy-slot]` buttons route to `../checkout/` (country-gated direct checkout) or approved hosted gateway URLs.
+      - G3: when `sales_page_mode == 'off'`, `/sales/` is absent from `ship/web`, `sw.js`, and all internal/footer links.
     """
     issues: List[str] = []
     if "checkout_ready" in cfg:
         issues.append("G0:checkout_ready_must_be_removed")
+    if str(cfg.get("checkout_provider", "")).strip().lower() == "gumroad":
+        issues.append("G0_DIRECT:gumroad_provider_excluded")
     sales_mode = cfg.get("sales_page_mode", "landing")
     if sales_mode not in ("landing", "off"):
         issues.append(f"G0:invalid_sales_page_mode:{sales_mode}")
     allowed_hosts = list(cfg.get("checkout_allowed_hosts") or [])
+    if any("gumroad" in str(h).lower() for h in allowed_hosts):
+        issues.append("G0_DIRECT:gumroad_host_excluded")
     base_host = urlparse(str(cfg.get("web_base_url", "")).strip()).netloc.lower()
 
     for ck in ("checkout_url_global", "checkout_url_gift"):
@@ -281,15 +284,17 @@ def verify_gumroad_checkout_and_mode_gates(ship_web: Path, cfg: dict, pwa_enable
             elif cu.scheme != "https" or not host_matches_allowed(cu.netloc.lower(), allowed_hosts):
                 issues.append(f"G4b:config_{ck}_not_in_checkout_allowed_hosts:{raw_c}")
 
-    # G3 & G4(d): Required pages + legal draft-free check
-    always_routes = ["help", "terms", "privacy", "licence", "proof", "whats-new", "free-taster"]
+    always_routes = [
+        "help", "terms", "privacy", "licence", "proof", "whats-new", "free-taster",
+        "checkout", "order", "refunds", "support", "legal", "admin",
+    ]
     if pwa_enabled:
         always_routes.append("app")
     for rt in always_routes:
         if not (ship_web / rt / "index.html").is_file():
             issues.append(f"G3_G4d:missing_required_route:{rt}/index.html")
 
-    legal_leaks = scan_draft_leaks([ship_web / "terms", ship_web / "privacy", ship_web / "licence"])
+    legal_leaks = scan_draft_leaks([ship_web / "terms", ship_web / "privacy", ship_web / "licence", ship_web / "legal"])
     if legal_leaks:
         issues.extend(f"G4d:legal_draft_leak:{lk}" for lk in legal_leaks)
 
@@ -316,40 +321,39 @@ def verify_gumroad_checkout_and_mode_gates(ship_web: Path, cfg: dict, pwa_enable
             if len(slots_found) != 5:
                 issues.append(f"G2:expected_5_buy_slots_on_sales_got_{len(slots_found)}")
 
-    # G4(a), G4(b), G4(c), G2 across all built HTML files
     for hp in sorted(ship_web.rglob("*.html")):
         rel_lbl = hp.relative_to(ship_web).as_posix()
         htxt = hp.read_text(encoding="utf-8", errors="replace")
-        m_ban = ONSITE_PAYMENT_BANNED_RE.search(htxt)
-        if m_ban:
-            issues.append(f"G4c:{rel_lbl}:onsite_payment_text:{m_ban.group(0)}")
+        if re.search(r"\bgumroad\b", htxt, flags=re.IGNORECASE):
+            issues.append(f"G0_DIRECT:{rel_lbl}:gumroad_reference_found")
+        if re.search(r'name=["\'](?:card_?number|cc_?num|cvv|cvc)["\']', htxt, flags=re.IGNORECASE):
+            issues.append(f"PCI:{rel_lbl}:raw_card_or_cvv_field_prohibited")
+        if re.search(r"#checkout\b|#gift-checkout\b", htxt, flags=re.IGNORECASE):
+            issues.append(f"G4c:{rel_lbl}:legacy_hash_checkout_anchor")
 
         dom_only_htxt = re.sub(r"<script\b[^>]*>.*?</script>", "", htxt, flags=re.IGNORECASE | re.DOTALL)
         for tag_m in re.finditer(r'<(a|button)\b([^>]*\bdata-buy-slot="[^"]+"[^>]*)>(.*?)</\1>', dom_only_htxt, flags=re.IGNORECASE | re.DOTALL):
             tag_name = tag_m.group(1).lower()
             attrs = tag_m.group(2)
-            inner_txt = re.sub(r"<[^>]+>", "", tag_m.group(3)).strip()
             if tag_name == "a":
                 hm = re.search(r'\bhref="([^"]*)"', attrs, flags=re.IGNORECASE)
                 if not hm:
                     issues.append(f"G2:{rel_lbl}:active_buy_anchor_missing_href")
                     continue
                 bu = hm.group(1).strip()
+                if bu.startswith(("../checkout/", "./checkout/", "/checkout/")):
+                    continue
                 pu = urlparse(bu)
                 h_low = pu.netloc.lower()
                 if h_low == base_host or not h_low:
                     issues.append(f"G4a:{rel_lbl}:buy_link_same_host:{bu}")
                 elif pu.scheme != "https" or not host_matches_allowed(h_low, allowed_hosts):
                     issues.append(f"G4b:{rel_lbl}:buy_link_disallowed_host:{bu}")
-            else:
-                if re.search(r"\bhref=", attrs, flags=re.IGNORECASE):
-                    issues.append(f"G2:{rel_lbl}:disabled_buy_button_has_href")
-                if not re.search(r"\bdisabled\b", attrs, flags=re.IGNORECASE):
-                    issues.append(f"G2:{rel_lbl}:buy_button_not_disabled")
-                if inner_txt != "Opening soon":
-                    issues.append(f"G2:{rel_lbl}:expected_Opening_soon_got_{inner_txt!r}")
 
     return issues
+
+
+verify_direct_checkout_and_mode_gates = verify_gumroad_checkout_and_mode_gates
 
 
 def scan_draft_leaks(folders: List[Path]) -> List[str]:
@@ -628,15 +632,13 @@ def run_qa_gates(check_live: bool = False, strict: bool = False, root: Path = RO
         "0 'DRAFT'/'Internal Status'/'lawyer review' in web, bundle & ship" if not priv_and_draft_leaks else f"Leaks: {priv_and_draft_leaks[:3]}",
     )
 
-    # Gate 5B (Amendment 1 G0–G4): Gumroad Checkout, Allowed Hosts, Off/Landing Mode & Legal Pages
+    # Gate 5B: Direct Checkout, Gumroad Exclusion, Compliance Pages & Sales Mode Gate
     g4_issues = verify_gumroad_checkout_and_mode_gates(rel_ship / "web", cfg, pwa_enabled=bool(features.get("pwa")))
     sales_mode = cfg.get("sales_page_mode", "landing")
-    global_live = is_valid_checkout_url(cfg.get("checkout_url_global", ""), cfg)
-    gift_live = is_valid_checkout_url(cfg.get("checkout_url_gift", ""), cfg)
     record(
-        "5B. Gumroad Checkout & Mode Gate (G0–G4)",
+        "5B. Direct Checkout & Compliance Gate",
         len(g4_issues) == 0,
-        f"mode={sales_mode}, global={'gumroad' if global_live else 'Opening soon'}, gift={'gumroad' if gift_live else 'Opening soon'} (0 self-links)"
+        f"mode={sales_mode}, provider={cfg.get('checkout_provider')}, 0 Gumroad refs, 6 compliance routes present"
         if not g4_issues
         else f"Issues: {g4_issues[:3]}",
     )

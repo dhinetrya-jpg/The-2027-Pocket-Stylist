@@ -7,12 +7,14 @@
   "help_url": "https://glowup-studio-2027.dhinetrya.workers.dev/help/",
   "free_taster_url": "https://glowup-studio-2027.dhinetrya.workers.dev/free-taster/",
   "sales_page_url": "https://glowup-studio-2027.dhinetrya.workers.dev/sales/",
-  "checkout_provider": "gumroad",
+  "checkout_provider": "direct_gateway",
   "checkout_url_global": "",
   "checkout_url_gift": "",
   "checkout_allowed_hosts": [
-    "gumroad.com",
-    "*.gumroad.com"
+    "checkout.razorpay.com",
+    "checkout.stripe.com",
+    "payments.cashfree.com",
+    "secure.payu.in"
   ],
   "sales_page_mode": "landing",
   "google_drive_bundle_url": "https://drive.google.com/drive/folders/1P4RG4SZ_0eh9qgqTKuR5tL6oohq1PGVB?usp=sharing",
@@ -29,6 +31,8 @@
     "CHF_display": "CHF 17",
     "CAD_display": "CA$25",
     "AUD_display": "A$29",
+    "NOK_display": "NOK 210",
+    "INR_display": "₹1,599",
     "bump_USD": 9,
     "tier2_review_USD": 49
   },
@@ -44,6 +48,10 @@
     "/privacy/": "Privacy Notice",
     "/terms/": "Terms of Supply & Refund Policy",
     "/licence/": "Personal-Use Licence",
-    "/proof/": "Consented Real-Person Shortlist Gallery"
+    "/proof/": "Consented Real-Person Shortlist Gallery",
+    "/checkout/": "Review Disclosures, Confirm Your Country",
+    "/refunds/": "Two-Step Online Statutory Withdrawal Function",
+    "/support/": "Submit a Support Ticket, Complaint, or Privacy Request",
+    "/legal/": "Legal Documents, Statutory Notices & Country Supplements"
   }
 }

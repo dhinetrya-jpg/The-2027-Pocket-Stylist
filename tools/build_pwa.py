@@ -533,6 +533,9 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
     <a href="../planner/">Capsule &amp; Planner</a>
     <a href="../gift-studio/">Gift Studio</a>
     <a href="../free-taster/">Free Taster</a>
+    <a href="../refunds/#withdraw">Withdraw from contract here</a>
+    <a href="../support/">Support &amp; Privacy</a>
+    <a href="../legal/">Legal Pack</a>
     <a href="../help/">Help</a>
     <a href="../privacy/">Privacy</a>
     <a href="../terms/">Terms</a>
@@ -1017,6 +1020,7 @@ self.addEventListener('fetch', (event) => {{
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\\/(api|checkout|order|refunds|support|admin)(\\/|$)/.test(url.pathname)) return;
 
   const isLazyAsset = url.pathname.includes('/assets/cards/') || url.pathname.includes('/assets/lookbooks/');
   if (isLazyAsset) {{

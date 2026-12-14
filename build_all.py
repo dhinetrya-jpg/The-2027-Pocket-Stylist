@@ -241,6 +241,9 @@ def main() -> None:
             print("\n[Tests E] Running Full 14-Step Upgrade E2E, Blueprint, Prompt & XLSX Suite (tests/test_v3_upgrade_e2e.py)...")
             _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_v3_upgrade_e2e.py", "-v"], evidence_log)
 
+            print("\n[Tests F] Running 11-Country International Legal Compliance, Checkout, Refund, Tax, Privacy, Security & UI Suite (tests/test_international_compliance.py)...")
+            _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_international_compliance.py", "-v"], evidence_log)
+
         if args.require_review:
             _run_logged([sys.executable, str(ROOT / "tools" / "apply_review.py"), "--require-review"], evidence_log)
 

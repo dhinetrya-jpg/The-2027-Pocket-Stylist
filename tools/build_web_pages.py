@@ -60,10 +60,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 def _render_buy_control(raw_url: str, cfg: dict, slot: str, css_classes: str, active_html_label: str) -> str:
     """
-    G2: Plain link to Gumroad checkout URL when valid & host in checkout_allowed_hosts;
-    otherwise disabled button with exact text 'Opening soon' (no href).
+    Direct-Selling Checkout Control:
+      - If raw_url is empty under 'direct_gateway', routes to our first-party country-gated `/checkout/` flow.
+      - If raw_url is non-empty and matches `checkout_allowed_hosts`, links to that approved hosted gateway URL.
+      - If raw_url is non-empty and fails host validation, renders disabled 'Opening soon' (no href).
     """
     clean_u = str(raw_url or "").strip()
+    if not clean_u and str(cfg.get("checkout_provider", "")).strip().lower() != "gumroad":
+        sku = "gift_2027" if "gift" in slot else "kit_2027"
+        return f'<a class="{css_classes}" data-buy-slot="{slot}" href="../checkout/?sku={sku}">{active_html_label}</a>'
     if is_valid_checkout_url(clean_u, cfg):
         return f'<a class="{css_classes}" data-buy-slot="{slot}" href="{html_lib.escape(clean_u)}">{active_html_label}</a>'
     return f'<button type="button" class="{css_classes}" data-buy-slot="{slot}" disabled aria-disabled="true">Opening soon</button>'
@@ -239,12 +244,34 @@ def render_sales_page_html(cfg: dict, pol: dict, counts: dict) -> str:
     </div>
   </section>
 
+  <section id="pre-purchase-clarity" aria-labelledby="clarityHeading">
+    <h2 id="clarityHeading">Pre-Purchase Clarity: Formats, Compatibility &amp; What Is Excluded</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Included Formats &amp; Continued Access</h3>
+        <ul style="margin:4px 0 0;padding-left:18px;font-size:14px;">
+          <li><strong>Browser Studios:</strong> Draping Studio, Colour &amp; Beauty Blueprint, Colour Match &amp; Buy-or-Skip, Capsule Builder, Closet Audit, Impulse Shield, 13-Occasion Planner, and Central Hub (<code>/app/</code>).</li>
+          <li><strong>Downloadable Files (Yours Permanently Once Saved):</strong> 32 PNG cards (<code>1080&times;1920</code>), 23 vector PDFs (A4 &amp; Mobile 9:16), standalone 6-tab Excel (<code>.xlsx</code>) tracker, optional Google Sheets template, and complete <code>OPTIONAL_OFFLINE_BACKUP.zip</code>.</li>
+          <li><strong>One-Time Purchase:</strong> {one_payment}</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What Is Excluded &amp; Technical Requirements</h3>
+        <ul style="margin:4px 0 0;padding-left:18px;font-size:14px;">
+          <li><strong>Self-Guided System Only:</strong> Not an in-person or human consultant service and not a professional colour analysis; it does not guarantee accuracy on uncalibrated cameras or displays.</li>
+          <li><strong>External Software &amp; Optional AI Tools:</strong> Modern Chrome, Safari (iOS 15.4+/macOS), Edge, or Firefox required (open outside Instagram/TikTok in-app webviews). Standalone <code>.xlsx</code> needs no Google account; Google Sheets <code>/copy</code> needs a free Google account. External AI chat assistants operate independently under their own privacy terms and may require a third-party account or paid subscription (not included).</li>
+          <li><strong>Offline Scope:</strong> Core studios (<code>~1.19 MB</code>) work offline after opening <code>/app/</code> once online; checkout, order verification, Google Drive/Sheets, Notion, and external AI tools require internet access.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="pricing-summary" aria-labelledby="priceHeading">
     <h2 id="priceHeading">Simple One-Time Pricing</h2>
     <div class="card" style="border:2px solid var(--gold);">
       <div class="kicker">Complete Self-Guided Digital Bundle</div>
-      <p style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:600;margin:6px 0;">US${usd} <span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--espresso);">({local_prices} · tax shown at checkout)</span></p>
-      <p style="margin:6px 0 14px;"><strong>{one_payment}</strong> Instant digital access to all 6 modules (US, UK, Canada, Australia, Italy, Switzerland &amp; Georgia).</p>
+      <p style="font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:600;margin:6px 0;">US${usd} <span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--espresso);">({local_prices} · applicable tax shown in country checkout)</span></p>
+      <p style="margin:6px 0 14px;"><strong>{one_payment}</strong> Country-aware disclosures &amp; statutory consumer protections for US, UK, Germany, Italy, Switzerland, France, Norway, Canada, Australia, Georgia &amp; India.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         {pricing_buy_html}
       </div>
@@ -257,15 +284,15 @@ def render_sales_page_html(cfg: dict, pol: dict, counts: dict) -> str:
     <details class="faq"><summary>Does it work for olive, warm brown, and deep skin tones?</summary><p>Yes. Olive is calibrated independently of warm/cool undertone, we never default brown or deep skin to Deep seasons, and any skin depth can suit any season.</p></details>
     <details class="faq"><summary>Is there any subscription or recurring charge?</summary><p>Never. {one_payment}</p></details>
     <details class="faq"><summary>Do my selfies get uploaded anywhere?</summary><p>No. {privacy_line}</p></details>
-    <details class="faq"><summary>Do I need a Google account or paid apps?</summary><p>No paid apps are required. Both studios run in your mobile or desktop browser, and the wardrobe tracker comes in both Google Sheets and standalone Microsoft Excel (<code>.xlsx</code>) formats.</p></details>
-    <details class="faq"><summary>How does gifting work?</summary><p>Purchase one separate gift copy per recipient on Gumroad once live. Gumroad delivers their Start Here PDF and files directly, and you can create a personalised greeting image or 5&times;7&quot; print in the Gift Voucher Studio. {gift_footer}</p></details>
+    <details class="faq"><summary>Do I need a Google account or paid apps?</summary><p>No paid apps are required for the kit tools or Excel workbook. Both studios run in your mobile or desktop browser, and the wardrobe tracker comes in both Google Sheets (free Google account) and standalone Microsoft Excel (<code>.xlsx</code>) formats. Optional external AI chat assistants may have their own account or paid-tier rules.</p></details>
+    <details class="faq"><summary>How does gifting work?</summary><p>Order one separate gift copy per recipient via our direct Gift Checkout once your country gate is active. Your recipient receives their own verified Start Here PDF and kit access, and you can create a personalised greeting image or 5&times;7&quot; print in the Gift Voucher Studio. {gift_footer}</p></details>
   </section>
 
   <section class="callout" aria-labelledby="policyHeading">
-    <h2 id="policyHeading" style="margin-top:0;font-size:20px;">Refund Promise &amp; Terms</h2>
-    <p style="margin:0 0 8px;"><strong>{refund_sentence}</strong></p>
-    <p style="margin:0 0 8px;font-size:13.5px;"><strong>{one_payment}</strong> Purchases, applicable tax collection, and file delivery are handled externally on Gumroad.</p>
-    <p style="margin:0;font-size:13.5px;">{aus_notice} · Support: <a href="mailto:{support_email}">{support_email}</a> ({sla_line}).</p>
+    <h2 id="policyHeading" style="margin-top:0;font-size:20px;">Statutory Consumer Rights, 7-Day Promise &amp; Direct Terms</h2>
+    <p style="margin:0 0 8px;"><strong>{refund_sentence}</strong> Mandatory statutory consumer rights (including 14-day distance withdrawal where unwaived and digital-content conformity remedies) always take priority.</p>
+    <p style="margin:0 0 8px;font-size:13.5px;"><strong>{one_payment}</strong> Direct checkout uses country-confirmed legal disclosures and a PCI-DSS hosted payment gateway with server-verified delivery.</p>
+    <p style="margin:0;font-size:13.5px;">{aus_notice} · Support &amp; Grievance Redressal: <a href="mailto:{support_email}">{support_email}</a> ({sla_line}).</p>
   </section>
 </main>
 
@@ -273,6 +300,9 @@ def render_sales_page_html(cfg: dict, pol: dict, counts: dict) -> str:
   <p>{licence_line}</p>
   <nav aria-label="Footer navigation">
     <a href="../free-taster/">Free Taster</a>
+    <a href="../refunds/#withdraw">Withdraw from contract here</a>
+    <a href="../support/">Support &amp; Privacy</a>
+    <a href="../legal/">Legal Pack</a>
     <a href="../help/">Help Centre</a>
     <a href="../privacy/">Privacy</a>
     <a href="../terms/">Terms</a>
@@ -334,26 +364,52 @@ def build_pages(root: Path = ROOT, cfg_override: dict | None = None) -> None:
 <body>
 <header>
   <a class="brand" href="../">{brand} · Help Centre</a>
-  <a class="btn btn-secondary" href="mailto:{support_email}">Email Support</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a class="btn btn-secondary" href="../support/">Submit Ticket</a>
+    <a class="btn btn-secondary" href="../refunds/">Refunds &amp; Withdrawal</a>
+  </div>
 </header>
 <main class="wrap">
-  <div class="kicker">Customer Support · {sla_line}</div>
+  <div class="kicker">Customer Onboarding &amp; Self-Service Help · {sla_line}</div>
   <h1>Quick Troubleshooting &amp; Guide</h1>
   <div class="callout"><strong>Opening from Instagram or TikTok?</strong> In-app browsers often block file downloads and Google Sheets copies. Tap the <strong>three dots (&bull;&bull;&bull;)</strong> at the top corner and choose <strong>Open in Browser</strong> (Safari or Chrome).</div>
 
-  <details class="faq" open><summary>1. I haven’t received my download or access link</summary><p>Check Spam/Promotions for your receipt email. If you still cannot open your files, email <a href="mailto:{support_email}">{support_email}</a> with your order email—{sla_line.lower()} and we will resend or fix it right away under our 7-Day Fix-or-Refund Promise.</p></details>
-  <details class="faq"><summary>2. I am torn between two close seasons</summary><p>Open <strong>Tab 4 (Sister Tie-Breakers)</strong> or <strong>Tab 5 (Settle It)</strong> in the Draping Studio using a daylight window selfie with exposure locked, then hold two similar real tops near your collarbone in daylight. Confirm in daylight; your preference counts too.</p></details>
-  <details class="faq"><summary>3. My selfie looks too yellow or too blue in the studio</summary><p>Indoor bulbs and phone auto-white-balance shift skin tone. Retake 2–3 feet facing an open window with indoor lights off, tap-and-hold on your cheek to lock exposure, and turn off True Tone / Night Shift / Eye Comfort Shield.</p></details>
-  <details class="faq"><summary>4. PNG card will not save on iPhone</summary><p>When the preview modal opens after tapping Download PNG Card, <strong>tap and hold the card image</strong> and choose <strong>Save to Photos</strong>, or open the page in Safari outside Instagram/TikTok.</p></details>
-  <details class="faq"><summary>5. Google Sheets asks me to sign in or won’t copy</summary><p>Open the <code>/copy</code> link in Safari or Chrome where you are signed into Google. Prefer not to use Google? Download <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> from the Drive bundle or offline backup ZIP for Microsoft Excel, Apple Numbers, or LibreOffice.</p></details>
-  <details class="faq"><summary>6. How do I send this kit as a gift?</summary><p>Purchase a separate gift copy via Gift Checkout so your recipient receives their own Start Here PDF, then create a greeting card in the Gift Voucher Studio. {gift_footer}</p></details>
-  <details class="faq"><summary>7. Refund or broken-file request</summary><p>{refund_sentence}</p></details>
-  <details class="faq"><summary>8. Privacy, local device storage &amp; backups</summary><p>{privacy_line} Your saved shortlist (<code>glowup.v2.results</code>), Personal Style Profile, capsule plan, closet inventory, shopping checks, and occasion plans (<code>glowup.v3.*</code>) live only in your browser’s <code>localStorage</code> on that device—there is no cloud account sync. Use <strong>Export Full Backup (.json)</strong> or <strong>Safe Reset</strong> inside the <a href="../app/">App Hub (/app/)</a> at any time.</p></details>
+  <section class="card" aria-labelledby="onboardHeading">
+    <h2 id="onboardHeading" style="margin-top:0;">9-Step Guided Customer Onboarding</h2>
+    <ol style="margin:0;padding-left:20px;font-size:14px;">
+      <li><strong>Welcome:</strong> Your kit is a 100% self-guided, on-device styling system—use any module in any order without pressure.</li>
+      <li><strong>How to access the app:</strong> Open <a href="../app/">/app/</a> in Safari or Chrome and optionally tap <em>Install App to Phone</em>.</li>
+      <li><strong>How to use the colour studio:</strong> Take an unfiltered indirect-window selfie against a neutral wall, lock exposure on your cheek, and test Undertone, Inclusive Drapes, 16 Seasons, and Settle-It in <a href="../draping-studio/">/draping-studio/</a>.</li>
+      <li><strong>How to understand your colour results:</strong> Screen draping creates a practical 1–2 season shortlist (<code>Clear</code>, <code>Leaning</code>, or <code>Close call</code>). Confirm in natural daylight with real fabrics, then open <a href="../blueprint/">/blueprint/</a>.</li>
+      <li><strong>How to download included content:</strong> Save Quick &amp; Full PNG cards and 2-page PDF lookbooks from <a href="../app/">/app/</a>, your verified <a href="../order/">/order/</a> receipt, or the offline backup ZIP.</li>
+      <li><strong>How to use the spreadsheet:</strong> Open <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> in Excel/Numbers/LibreOffice (no Google account needed) or use the 1-click Google Sheets <code>/copy</code> link.</li>
+      <li><strong>How to use AI prompts:</strong> Copy prompts and your editable Style Profile from <a href="../planner/?tab=prompts">/planner/?tab=prompts</a> into any external AI chat assistant (share HEX codes and text, never identifiable face photos).</li>
+      <li><strong>How to resolve common technical problems:</strong> Check the 12 self-service help topics below or request an instant replacement download on <a href="../refunds/">/refunds/</a>.</li>
+      <li><strong>How to contact support or exercise legal rights:</strong> Open <a href="../support/">/support/</a> (ticket ID &amp; country SLA deadline), <a href="../refunds/#withdraw">/refunds/#withdraw</a> (statutory withdrawal &amp; refund portal), or email <a href="mailto:{support_email}">{support_email}</a>.</li>
+    </ol>
+  </section>
+
+  <h2>12-Topic Self-Service Help Centre</h2>
+  <details class="faq" open><summary>1. Download instructions &amp; missing confirmation</summary><p>Verify your Order ID and Delivery Token on <a href="../order/">/order/</a> or check Spam/Promotions. Still stuck? Submit a ticket on <a href="../support/">/support/</a> or <a href="../refunds/">/refunds/</a> for an immediate replacement link under our 7-Day Fix-or-Refund Promise.</p></details>
+  <details class="faq"><summary>2. Browser support &amp; social in-app browsers</summary><p>Use current Chrome, Safari (iOS 15.4+ / macOS), Edge, or Firefox with JavaScript and localStorage enabled. Always choose <em>Open in Browser</em> when starting from Instagram, TikTok, or email previewers.</p></details>
+  <details class="faq"><summary>3. Mobile usage &amp; saving PNG swatch cards on iPhone</summary><p>When the preview modal opens after tapping Download PNG Card, <strong>tap and hold the card image</strong> and choose <strong>Save to Photos</strong>, then add it to your phone Favourites album.</p></details>
+  <details class="faq"><summary>4. PWA installation (Add to Home Screen)</summary><p>Open <a href="../app/">/app/</a> in Chrome/Edge (tap <em>Install App to Phone</em>) or iOS Safari (tap <em>Share &rarr; Add to Home Screen</em>).</p></details>
+  <details class="faq"><summary>5. Offline usage &amp; boundaries</summary><p>Visiting <a href="../app/">/app/</a> once online precaches the core studios (<code>~1.19 MB</code>), and swatch cards/lookbooks cache as you open them. Checkout, order verification, support/refund forms, Google Drive/Sheets, Notion, and external AI tools require internet connectivity.</p></details>
+  <details class="faq"><summary>6. Colour exploration &amp; close sister seasons</summary><p>Use the 4-Dimension Guide, Tab 4 (Sister Tie-Breakers), and Tab 5 (Settle It) in <a href="../draping-studio/">/draping-studio/</a>, then hold two real tops near an open window. Photo tools are a visual aid and not a professional colour analysis; it does not guarantee accuracy.</p></details>
+  <details class="faq"><summary>7. Local image processing &amp; lighting casts</summary><p>{privacy_line} If indoor bulbs shifted your photo yellow or blue, retake 2–3 feet from an open window with room bulbs off, or tap a white/grey collar in the Linear-RGB Lighting Fix tool.</p></details>
+  <details class="faq"><summary>8. Local data storage &amp; JSON backups</summary><p>Your shortlist (<code>glowup.v2.results</code>) and v3 workspace (<code>glowup.v3.*</code>) live only in your browser’s <code>localStorage</code> on that device (no cloud sync). Use <strong>Export Full Backup (.json)</strong> in <a href="../app/">/app/</a> Section 4 to keep a portable copy.</p></details>
+  <details class="faq"><summary>9. Spreadsheet copying (Excel .xlsx vs. Google Sheets)</summary><p>Open <code>/copy</code> in a browser signed into a free Google account, or open <code>07_Wardrobe_And_Cost_Per_Wear_Tracker.xlsx</code> offline in Microsoft Excel, Apple Numbers, or LibreOffice without any Google login.</p></details>
+  <details class="faq"><summary>10. PDF viewing &amp; printing</summary><p>All 23 PDFs use selectable vector text at A4 (plus 9:16 mobile Start Here). Every lookbook, palette, and prompt is also readable directly in accessible HTML views inside <a href="../app/">/app/</a>, <a href="../blueprint/">/blueprint/</a>, and <a href="../planner/">/planner/</a>.</p></details>
+  <details class="faq"><summary>11. External AI prompt usage &amp; subscriptions</summary><p>Prompts are manually copied by you into independent external AI services (ChatGPT, Gemini, Claude). External providers apply their own privacy policies and may require an account or paid subscription (not included in this purchase).</p></details>
+  <details class="faq"><summary>12. Data deletion, refunds &amp; statutory withdrawal</summary><p>Clear on-device browser storage anytime via <strong>Safe Reset</strong> in <a href="../app/">/app/</a>. For server-side privacy erasure, unsubscribe, refunds, or two-step statutory withdrawal, use <a href="../support/">/support/</a> or <a href="../refunds/#withdraw">/refunds/#withdraw</a>. {refund_sentence}</p></details>
 </main>
 <footer>
   <p>{licence_line}</p>
   <nav aria-label="Footer navigation">
     <a href="../free-taster/">Free Taster</a>
+    <a href="../refunds/#withdraw">Withdraw from contract here</a>
+    <a href="../support/">Support &amp; Privacy</a>
+    <a href="../legal/">Legal Pack</a>
     <a href="../privacy/">Privacy</a>
     <a href="../terms/">Terms</a>
     <a href="../licence/">Licence</a>
@@ -373,17 +429,18 @@ def build_pages(root: Path = ROOT, cfg_override: dict | None = None) -> None:
             "Privacy Notice",
             f"""<div class="card"><h2>1. On-Device Photo Processing</h2><p>{privacy_line} When you select a selfie or clothing photo in the Digital Draping Studio, it is read locally via your browser’s <code>FileReader</code> API and rendered onto an HTML5 canvas on your device. No image bytes are ever transmitted to our servers.</p>
             <h2>2. Fonts, Local Storage &amp; Analytics</h2><p>All stylesheets and fonts are self-hosted on the same origin. Your browser’s <code>localStorage</code> stores only non-image text records on your own device: saved palette shortlists (<code>glowup.v2.results</code>), your optional Personal Style Profile (<code>glowup.v3.profile</code>), wardrobe inventory (<code>glowup.v3.wardrobe</code>), shopping &amp; reflection notes (<code>glowup.v3.shopping</code>), capsule plan (<code>glowup.v3.capsule</code>), occasion plans (<code>glowup.v3.occasions</code>), and last-visited module progress (<code>glowup.v3.progress</code>). Because there is no server database or cloud account sync, clearing browser site data removes local records unless you export a backup JSON file in <code>/app/</code>. You can delete all local records at any time using the confirmed <strong>Safe Reset</strong> control in <code>/app/</code>. We set zero advertising cookies and load zero third-party tracking pixels on customer studio pages.</p>
-            <h2>3. Checkout &amp; Optional Email Updates</h2><p>Order processing and tax invoicing are handled by our external payment provider (Gumroad), which collects your billing email and payment details to deliver your receipt and files. Optional product updates are sent only with explicit opt-in consent and include one-click unsubscribe.</p>
-            <h2>4. External AI Chat Tools</h2><p>This product does not embed an external AI API or transmit your profile automatically. If you choose to copy prompts or your reusable style profile from the AI Prompt Vault into third-party services (ChatGPT, Gemini, Claude), that action is initiated manually by you—share sampled hex codes or text descriptions rather than identifiable face photos, and review that provider’s privacy settings.</p>
-            <h2>5. Contact</h2><p>For privacy questions or data deletion requests, email <a href="mailto:{support_email}">{support_email}</a> ({sla_line}).</p></div>""",
+            <h2>3. Direct Checkout, Payment Processing &amp; Optional Email Updates</h2><p>Direct checkout orders are processed by our India-based seller entity using a configurable PCI-DSS Level 1 payment gateway (card numbers and CVV are never entered or stored on our servers), collecting your email, billing country, and habitual-residence confirmation solely for contract delivery, statutory consumer-rights compliance, and tax/export accounting. Optional marketing updates require separate unticked opt-in consent and include immediate one-click unsubscribe on <a href="../support/">/support/</a>.</p>
+            <h2>4. External AI Chat Services</h2><p>This product does not embed an external AI API or transmit your profile automatically. If you choose to copy prompts from the AI Prompt Vault into independent external services (ChatGPT, Gemini, Claude), their own terms, privacy notices, and account or paid-subscription requirements (not included in this purchase) apply—share sampled hex codes or text descriptions rather than identifiable face photos.</p>
+            <h2>5. Data Rights, Country Supplements &amp; Contact</h2><p>Version 3.1.0 (Effective 2026-12-14 · Status: <code>pending_qualified_legal_signoff</code>). Read your country-specific privacy supplement in our <a href="../legal/">Complete Legal Pack (/legal/)</a> or submit an access, correction, deletion, or unsubscribe request on <a href="../support/">/support/</a> or <a href="mailto:{support_email}">{support_email}</a> ({sla_line}).</p></div>""",
         ),
         (
             "terms",
             "Terms of Supply & Refund Policy",
-            f"""<div class="card"><h2>1. Nature of the Product</h2><p>{brand}’s {prod} ({edition}) is a <strong>self-guided styling kit</strong> for personal wardrobe planning. It is not an in-person consultant service, certification, or colour measurement instrument.</p>
-            <h2>2. Pricing &amp; Payment</h2><p>{one_payment} Applicable local taxes (VAT/GST/sales tax) are displayed at checkout.</p>
-            <h2>3. Refund Promise &amp; Statutory Rights</h2><p><strong>{refund_sentence}</strong></p><p>{uk_eu_notice}</p><p>{aus_notice}</p>
-            <h2>4. Support</h2><p>Contact <a href="mailto:{support_email}">{support_email}</a>. {sla_line}</p></div>""",
+            f"""<div class="card"><p style="font-size:12.5px;color:var(--espresso);margin-top:0;">Version 3.1.0 · Effective 2026-12-14 · Status: <code>pending_qualified_legal_signoff</code> · <a href="../legal/">View All 10 Global Documents &amp; 9 Country Supplements (/legal/)</a></p>
+            <h2>1. Nature of the Product &amp; Direct Seller</h2><p>{brand}’s {prod} ({edition}) is a <strong>self-guided styling kit</strong> sold directly from India for personal wardrobe planning across US, UK, Germany, Italy, Switzerland, France, Norway, Canada, Australia, Georgia, and India. It is not an in-person consultant service, certification, or colour measurement instrument, and is not a professional colour analysis.</p>
+            <h2>2. Pricing, Taxes &amp; One-Time Payment</h2><p>{one_payment} Applicable indirect taxes are calculated strictly from verified country registrations and shown transparently in <a href="../checkout/">/checkout/</a>.</p>
+            <h2>3. Mandatory Statutory Rights, Withdrawal &amp; 7-Day Promise</h2><p>Mandatory statutory consumer rights always override voluntary refund rules.<strong> {refund_sentence}</strong></p><p>{uk_eu_notice} Where your statutory 14-day withdrawal right applies and remains unwaived, exercise it directly in two clicks on <a href="../refunds/#withdraw">/refunds/#withdraw</a>.</p><p>{aus_notice}</p>
+            <h2>4. Support &amp; Grievance Redressal</h2><p>Submit requests via <a href="../support/">/support/</a>, <a href="../refunds/">/refunds/</a>, or <a href="mailto:{support_email}">{support_email}</a>. {sla_line} (India E-Commerce Rules 2020 Grievance Officer SLA: 48-hour acknowledgement, 1-month resolution).</p></div>""",
         ),
         (
             "licence",
@@ -504,6 +561,10 @@ Find colours that work for you in natural daylight, save your {counts['pocket_ca
 """
     (root / "internal_qa").mkdir(parents=True, exist_ok=True)
     (root / "internal_qa" / "india_not_in_scope.md").write_text(india_md, encoding="utf-8")
+
+    # 6. Build International Direct-Checkout, Withdrawal/Refunds, Support/DSR, Versioned Legal Pack & Admin Dashboard
+    from build_compliance_pages import build_compliance_pages
+    build_compliance_pages(root, cfg_override=cfg)
 
 
 if __name__ == "__main__":

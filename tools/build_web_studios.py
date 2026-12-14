@@ -111,15 +111,18 @@ def build_studios(root: Path = ROOT) -> None:
     sales_mode = cfg.get("sales_page_mode", "landing")
     raw_gift_url = str(cfg.get("checkout_url_gift", "")).strip()
     raw_global_url = str(cfg.get("checkout_url_global", "")).strip()
+    direct_mode = str(cfg.get("checkout_provider", "")).strip().lower() != "gumroad"
     gift_valid = is_valid_checkout_url(raw_gift_url, cfg)
     global_valid = is_valid_checkout_url(raw_global_url, cfg)
-    gift_checkout = html_lib.escape(raw_gift_url)
+    gift_checkout = html_lib.escape(raw_gift_url) if gift_valid else ("../checkout/?sku=gift_2027" if (direct_mode and not raw_gift_url) else "")
+    global_checkout = html_lib.escape(raw_global_url) if global_valid else ("../checkout/?sku=kit_2027" if (direct_mode and not raw_global_url) else "")
+    gift_active = bool(gift_checkout)
+    global_active = bool(global_checkout)
     studio_gift_cta_tpl = (
-        f'<a class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" href="{gift_checkout}" target="_blank" rel="noopener">Send a Gift Copy &rarr;</a>'
-        if gift_valid
+        f'<a class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" href="{gift_checkout}">Send a Gift Copy &rarr;</a>'
+        if gift_active
         else '<button type="button" class="btn btn-secondary btn-sm" data-buy-slot="studio-gift" disabled aria-disabled="true">Opening soon</button>'
     )
-    global_checkout = html_lib.escape(raw_global_url)
     refund_sentence = html_lib.escape(pol["REFUND_SENTENCE"])
     licence_line = html_lib.escape(pol["LICENCE_LINE"])
     gift_footer = html_lib.escape(pol["GIFT_FOOTER_LINE"])
@@ -2390,7 +2393,7 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
 <body>
 <header class="topbar">
   <a class="brand" href="{'../app/' if features.get('pwa') else '../'}">Gift Voucher Studio · {edition}</a>
-  {(f'<a class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" href="{gift_checkout}" target="_blank" rel="noopener">Buy Separate Gift Copy &rarr;</a>' if gift_valid else '<button type="button" class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" disabled aria-disabled="true">Opening soon</button>')}
+  {(f'<a class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" href="{gift_checkout}">Buy Separate Gift Copy &rarr;</a>' if gift_active else '<button type="button" class="btn btn-gold" data-buy-slot="gift-studio-top" style="flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 14px;" disabled aria-disabled="true">Opening soon</button>')}
 </header>
 <main class="wrap">
   <section class="hero">
@@ -2481,8 +2484,8 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
   <details class="accordion" open>
     <summary>Gift Purchase, Recipient Redemption, Onboarding &amp; Terms</summary>
     <div style="margin-top:12px;font-size:13.5px;color:var(--espresso);display:grid;gap:8px;">
-      <div><strong>1. Gift purchase link:</strong> Use the <em>Buy Separate Gift Copy</em> button at the top of this page (active once Gift Checkout is configured on Gumroad). Each gift order supplies one single-recipient licence and delivers the recipient’s own Start Here PDF and full kit files.</div>
-      <div><strong>2. Creating &amp; sending the greeting voucher:</strong> Enter your recipient’s name, note, and optional gift link above, then download the 4:5 PNG greeting image (for WhatsApp, iMessage, or email) or print the 5&times;7&quot; card. Send the greeting card together with their gift Start Here PDF or Gumroad gift receipt.</div>
+      <div><strong>1. Gift purchase link:</strong> Use the <em>Buy Separate Gift Copy</em> button at the top of this page (routed through our country-confirmed Gift Checkout). Each gift order supplies one single-recipient licence and delivers the recipient’s own Start Here PDF and full kit files.</div>
+      <div><strong>2. Creating &amp; sending the greeting voucher:</strong> Enter your recipient’s name, note, and optional gift link above, then download the 4:5 PNG greeting image (for WhatsApp, iMessage, or email) or print the 5&times;7&quot; card. Send the greeting card together with their gift Start Here PDF or verified gift order confirmation.</div>
       <div><strong>3. Recipient redemption, activation &amp; onboarding:</strong> Your recipient opens their Start Here PDF (or the All-in-One App Hub at <code>/app/</code>) on their own phone or computer. No account registration or password is required—tools run on-device in their browser, and they can follow the guided Start Here steps at their own pace.</div>
       <div><strong>4. Voucher validity, support &amp; refund terms:</strong> The greeting card image created here has no countdown timer or expiry date of its own. {licence_line} {refund_sentence} Need help activating a gift? Visit our <a href="../help/" style="color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 8px;">Help Centre</a>.</div>
     </div>
@@ -2818,7 +2821,7 @@ footer a {{ color:var(--ink); font-weight:600; display:inline-flex; align-items:
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
       <button type="button" class="btn" id="sharePngBtn">Download Share Card (PNG)</button>
-      {(f'<a class="btn btn-gold" id="fullKitCta" data-buy-slot="taster-global" href="{global_checkout}">Explore the Full $19 Kit ({one_payment}) &rarr;</a>' if global_valid else '<button type="button" class="btn btn-gold" id="fullKitCta" data-buy-slot="taster-global" disabled aria-disabled="true">Opening soon</button>')}{('<a class="btn" href="../sales/" style="background:var(--sand);color:var(--ink);border-color:var(--gold);">View Kit Details &rarr;</a>' if (not global_valid and sales_mode == "landing") else '')}
+      {(f'<a class="btn btn-gold" id="fullKitCta" data-buy-slot="taster-global" href="{global_checkout}">Explore the Full $19 Kit ({one_payment}) &rarr;</a>' if global_active else '<button type="button" class="btn btn-gold" id="fullKitCta" data-buy-slot="taster-global" disabled aria-disabled="true">Opening soon</button>')}{('<a class="btn" href="../sales/" style="background:var(--sand);color:var(--ink);border-color:var(--gold);">View Kit Details &rarr;</a>' if (not global_active and sales_mode == "landing") else '')}
     </div>
   </section>
 </main>
@@ -2836,8 +2839,8 @@ footer a {{ color:var(--ink); font-weight:600; display:inline-flex; align-items:
 
 <script>
 const SEASONS = {json.dumps(clean_seasons, ensure_ascii=False)};
-const CHECKOUT_URL = {json.dumps(raw_global_url)};
-const CHECKOUT_VALID = {json.dumps(global_valid)};
+const CHECKOUT_URL = {json.dumps(global_checkout)};
+const CHECKOUT_VALID = {json.dumps(global_active)};
 
 function formatTasterSeason(name) {{
   const obj = SEASONS.find(s => s.season_name === name);
