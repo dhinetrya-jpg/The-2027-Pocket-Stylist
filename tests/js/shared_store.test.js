@@ -496,3 +496,58 @@ test('studio_v2_tools: assessFourDimensions, analyzeImagePatchQuality, styling &
   assert.equal(buySkip.recommendation, 'Probably unnecessary right now');
   assert.equal(buySkip.overlapItems.length, 1);
 });
+
+test('consistency key: backup export/import round-trip, Safe Reset removal, and corrupt backup handling', () => {
+  assert.equal(GS.CONSISTENCY_KEY, 'glowup.v3.consistency');
+
+  // Corrupt JSON is backed up and ignored
+  const stCorrupt = mockStorage({ initial: { [GS.CONSISTENCY_KEY]: '{broken_json' } });
+  const sCorrupt = newStore(stCorrupt);
+  assert.equal(sCorrupt.loadConsistency().status, 'corrupt');
+  assert.equal(stCorrupt.m.get(GS.CONSISTENCY_KEY + '.corrupt-backup'), '{broken_json');
+
+  // Valid consistency save -> exportAll -> Safe Reset -> importAll round-trip
+  const st = mockStorage();
+  const s = newStore(st);
+  const validRec = {
+    schemaVersion: 1,
+    createdAt: '2026-12-16T10:00:00Z',
+    slots: [
+      { label: '1. Window daylight', season: 'Soft Autumn', family: 'Autumn', lab: [62.1, 12.4, 18.9], castLevel: 'low', castFixApplied: true },
+      { label: '2. Room light', season: 'Soft Autumn', family: 'Autumn', lab: [63.0, 12.1, 18.4], castLevel: 'low', castFixApplied: false },
+      { label: '3. Outdoor shade', season: 'Warm Autumn', family: 'Autumn', lab: [61.8, 12.9, 19.2], castLevel: 'low', castFixApplied: true }
+    ],
+    n: 3,
+    familyAgreement: 1,
+    seasonAgreement: 0.667,
+    spreadDe2000: 1.4,
+    trustScore: 87,
+    label: 'Stable',
+    stableSeason: 'Soft Autumn'
+  };
+  const saved = s.saveConsistency(validRec);
+  assert.equal(saved.ok, true);
+  assert.equal(s.loadConsistency().consistency.trustScore, 87);
+
+  // Unified report includes Consistency check only when present
+  const repWith = GS.buildReport({ consistency: saved.consistency });
+  assert.ok(repWith.sections.some((sec) => sec.id === 'consistency'));
+  const repWithout = GS.buildReport({});
+  assert.ok(!repWithout.sections.some((sec) => sec.id === 'consistency'));
+
+  const backupJson = s.exportAll();
+  assert.ok(JSON.parse(backupJson).consistency);
+
+  // Safe Reset clears consistency and its corrupt backup
+  st.m.set(GS.CONSISTENCY_KEY + '.corrupt-backup', 'old');
+  const rst = s.reset();
+  assert.ok(rst.removed.includes(GS.CONSISTENCY_KEY));
+  assert.ok(rst.removed.includes(GS.CONSISTENCY_KEY + '.corrupt-backup'));
+  assert.equal(s.loadConsistency().status, 'empty');
+
+  // Restore via importAll
+  const imp = s.importAll(backupJson, { replace: false });
+  assert.equal(imp.ok, true);
+  assert.ok(imp.imported.includes('consistency'));
+  assert.equal(s.loadConsistency().consistency.stableSeason, 'Soft Autumn');
+});

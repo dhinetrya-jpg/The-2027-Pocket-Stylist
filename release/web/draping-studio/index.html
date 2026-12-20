@@ -255,7 +255,7 @@ footer.site-foot a { color:var(--ink); font-weight:600; padding:10px 14px; min-h
     <button type="button" class="tab-btn" role="tab" id="tabBtn-inclusive" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="inclusive">2. Inclusive Calibration</button>
     <button type="button" class="tab-btn" role="tab" id="tabBtn-seasons" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="seasons">3. All 16 Seasons</button>
     <button type="button" class="tab-btn" role="tab" id="tabBtn-tiebreakers" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="tiebreakers">4. Sister Tie-Breakers</button>
-    <button type="button" class="tab-btn" role="tab" id="tabBtn-settle" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="settle">5. Settle It</button><button type="button" class="tab-btn" role="tab" id="tabBtn-match" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="match">6. Colour Match</button><button type="button" class="tab-btn" role="tab" id="tabBtn-mypalette" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="mypalette">7. My Palette</button><button type="button" class="tab-btn" role="tab" id="tabBtn-closet" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="closet">8. Closet Audit</button>
+    <button type="button" class="tab-btn" role="tab" id="tabBtn-settle" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="settle">5. Settle It</button><button type="button" class="tab-btn" role="tab" id="tabBtn-consistency" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="consistency">&#10003; Consistency Check</button><button type="button" class="tab-btn" role="tab" id="tabBtn-match" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="match">6. Colour Match</button><button type="button" class="tab-btn" role="tab" id="tabBtn-mypalette" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="mypalette">7. My Palette</button><button type="button" class="tab-btn" role="tab" id="tabBtn-closet" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="closet">8. Closet Audit</button>
   </div>
 
   <section class="studio-card" id="studioMain">
@@ -312,12 +312,63 @@ footer.site-foot a { color:var(--ink); font-weight:600; padding:10px 14px; min-h
 </div>
 <canvas id="exportCanvas" width="1080" height="1350" hidden></canvas>
 
+<div class="save-modal-backdrop" id="passportModal" role="dialog" aria-modal="true" aria-labelledby="passportModalTitle">
+  <div class="save-modal" style="max-width:460px;max-height:92vh;overflow-y:auto;">
+    <h2 id="passportModalTitle" style="font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 8px;">Your Colour Passport</h2>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;" role="group" aria-label="Choose Colour Passport size">
+      <button type="button" class="pill active" id="passSize4x5Btn" data-pass-size="1080x1350">1080&times;1350 (Feed 4:5)</button>
+      <button type="button" class="pill" id="passSize9x16Btn" data-pass-size="1080x1920">1080&times;1920 (Story 9:16)</button>
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;font-weight:600;margin-bottom:8px;">
+      <input type="checkbox" id="passIncludePhotoChk"> Include my photo
+    </label>
+    <img id="passportPreviewImg" alt="Colour Passport preview" style="width:100%;max-height:46vh;object-fit:contain;border-radius:8px;border:1px solid #EAE2D6;margin-bottom:10px;">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-gold" id="sharePassportBtn" style="display:none;">Share Passport</button>
+      <a class="btn btn-gold" id="downloadPassportLink" href="#" download="capsule-glow-passport.png">Download PNG</a>
+      <button type="button" class="btn btn-secondary" id="closePassportModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="save-modal-backdrop" id="revealModal" role="dialog" aria-modal="true" aria-labelledby="revealModalTitle">
+  <div class="save-modal" style="max-width:490px;max-height:92vh;overflow-y:auto;text-align:left;">
+    <h2 id="revealModalTitle" style="font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px;text-align:center;">9:16 Drape Reveal Video</h2>
+    <div style="display:grid;gap:6px;margin-bottom:8px;">
+      <label style="font-size:12.5px;font-weight:600;display:flex;flex-direction:column;gap:4px;">Compare season:
+        <select id="revealCompareSelect" class="export-select"></select>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealShowNameChk" checked> Show season name</label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealPrivacyCropChk"> Privacy crop (lower face &amp; neck only)</label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealShowSwatchesChk"> Add my 6 signature colours at the end</label>
+    </div>
+    <div id="revealProgressWrap" style="display:none;margin:8px 0;">
+      <div role="progressbar" id="revealProgressBar" aria-label="Drape Reveal encoding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:14px;background:#EAE2D6;border-radius:999px;overflow:hidden;">
+        <div id="revealProgressFill" style="width:0%;height:100%;background:#C8A97E;"></div>
+      </div>
+      <div id="revealProgressText" style="font-size:12px;color:#4A423B;margin-top:4px;text-align:center;">Rendering 9:16 reveal on your device...</div>
+    </div>
+    <div id="revealOutputMount" style="text-align:center;"></div>
+    <p style="font-size:12px;color:#4A423B;margin:8px 0;text-align:center;">This video contains your photo. Nothing is uploaded &mdash; you choose where to share it.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary btn-sm" id="regenRevealBtn">Regenerate</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="cancelRevealBtn" disabled>Cancel</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="closeRevealModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
 <script src="../js/color_science.js"></script>
 <script src="../js/studio_v2_tools.js"></script>
 <script src="../js/shared_store.js"></script>
+<script src="../js/viral_tools.js"></script>
 <script>
-const FEATURES = {"deep_palette": true, "settle_it": true, "cast_fix": true, "sampler": true, "colour_match": true, "saved_results": true, "guides": true, "closet_audit": true, "pwa": true, "human_review": false, "drape_duel": false, "palette_twins": false};
+const FEATURES = {"deep_palette": true, "settle_it": true, "cast_fix": true, "sampler": true, "colour_match": true, "saved_results": true, "guides": true, "closet_audit": true, "pwa": true, "human_review": false, "drape_duel": false, "palette_twins": false, "drape_reveal": true, "consistency_check": true, "colour_passport": true};
 const THRESHOLDS = {"match_in_de2000": 6.0, "match_close_de2000": 12.0, "caution_de2000": 8.0, "cast_low_max_chroma": 8.0, "cast_medium_max_chroma": 16.0, "cast_patch_px": 9, "cast_gain_min": 0.75, "cast_gain_max": 1.33, "cast_skip_below_chroma": 3.0, "cast_stable_spread_de2000": 4.0, "reference_min_l": 35.0, "reference_max_l": 97.0, "reference_max_chroma": 25.0, "sampler_match_patch_px": 7, "kmeans_k": 3, "kmeans_seed": 20270512, "closet_max_items": 30, "closet_downscale_px": 256, "closet_center_fraction": 0.4, "closet_near_white_l": 95.0, "saved_results_max": 20};
+const PASSPORT_ARCHETYPES = {"True Spring": {"title": "The Sunlit Optimist", "line": "Fresh golden warmth with lively, sunlit clarity."}, "Warm Spring": {"title": "The Honeyed Radiance", "line": "Rich golden undertones with effortless tropical glow."}, "Light Spring": {"title": "The Morning Blossom", "line": "Delicate, airy warmth like early spring sunshine."}, "Bright Spring": {"title": "The Vivid Spark", "line": "High-clarity warmth that shines in crisp jewel brights."}, "True Summer": {"title": "The Coastal Breeze", "line": "Serene, cool harmony in sea-glass and rose tones."}, "Cool Summer": {"title": "The Velvet Mist", "line": "Poised cool berry and slate tones with gentle grace."}, "Light Summer": {"title": "The Pearl Horizon", "line": "Luminous, Weightless cool pastels and soft silver light."}, "Soft Summer": {"title": "The Cashmere Dusk", "line": "Subtle twilight neutrals and quietly magnetic cool hues."}, "True Autumn": {"title": "The Harvest Ember", "line": "Grounded terracotta, spice, and burnished forest warmth."}, "Warm Autumn": {"title": "The Amber Tapestry", "line": "Sun-baked bronze, saffron, and rich earthy harmony."}, "Soft Autumn": {"title": "The Golden Hour Muse", "line": "Warm, softly blended, and quietly magnetic in olive and sand."}, "Deep Autumn": {"title": "The Midnight Spice", "line": "Velvety espresso depth paired with molten gold warmth."}, "True Winter": {"title": "The Crystal Contrast", "line": "Pure, high-definition cool jewel shades and icy poise."}, "Cool Winter": {"title": "The Sapphire Frost", "line": "Regal cool sapphire, silver, and crisp nocturnal polish."}, "Bright Winter": {"title": "The Prism Luminary", "line": "Electric clarity and striking high-contrast brilliance."}, "Deep Winter": {"title": "The Obsidian Jewel", "line": "Dramatic midnight depth illuminated by rich ruby and emerald."}};
+const BRAND_NAME = "Capsule Glow Studio";
+const BRAND_UPPER = "CAPSULE GLOW STUDIO";
+const EDITION_UPPER = "2027 EDITION";
 const I18N = {"title": "Digital Draping Studio", "kicker": "Module 01 · Interactive Color Calibration", "hero_heading": "Find the colors that work for you", "hero_sub": "Upload a natural-light selfie, center your face, and explore undertones, inclusive calibration, and all 16 seasons.", "upload_btn": "Upload Natural-Light Selfie", "reset_btn": "Reset Position", "steps_strip": "1. Upload · 2. Compare drapes · 3. Save shortlist", "tab_1": "1. Undertone & Metals", "tab_2": "2. Inclusive Calibration", "tab_3": "3. All 16 Seasons", "tab_4": "4. Sister-Season Tie-Breakers", "pan_hint": "Drag or use arrow keys to center face · +/- to zoom", "shortlist_heading": "Your Shortlist", "shortlist_note": "Confirm in daylight; your preference counts too.", "any_skin_depth": "Any skin depth can suit any season.", "caution_label": "Style with caution (buffer near face)", "gift_cta": "Send a gift copy to a friend"};
 const SEASONS = [{"season_id": "true-spring", "season_name": "True Spring", "tagline": "Fresh warm clarity", "undertone": "Warm", "value": "Light-Medium", "chroma": "Clear/Luminous", "core_colors": [{"name": "Fresh Coral", "hex": "#FF6F61"}, {"name": "Clear Aqua", "hex": "#2EC4B6"}, {"name": "Bright Buttercup", "hex": "#FFD13B"}, {"name": "Spring Leaf", "hex": "#6ECB63"}, {"name": "Sunlit Cobalt", "hex": "#7B8CDE"}, {"name": "Peach Blossom", "hex": "#FFAB91"}, {"name": "Lagoon Teal", "hex": "#17A2B8"}, {"name": "Crisp Watermelon", "hex": "#FF597B"}, {"name": "Daffodil Yellow", "hex": "#FFE047"}, {"name": "Mint Meadow", "hex": "#4CD99B"}, {"name": "Clear Flamingo", "hex": "#FF85A1"}, {"name": "Sky Turquoise", "hex": "#48CAE4"}], "power_neutrals": [{"name": "Ivory", "hex": "#FBF0D6"}, {"name": "Honey", "hex": "#E3B975"}, {"name": "Canvas", "hex": "#D7BA8D"}, {"name": "Wheat", "hex": "#EAD2A4"}, {"name": "Caramel", "hex": "#B17843"}, {"name": "Sunlit Slate", "hex": "#344E57"}, {"name": "Fresh Slate", "hex": "#251E18", "review_status": "pending"}, {"name": "Sunlit Camel", "hex": "#685A46", "review_status": "pending"}], "best_metals": ["Polished Yellow Gold", "Light Brushed Gold"], "makeup_guide": {"foundation": "Golden peach", "lip": {"everyday": "Peach coral", "bold": "Tomato red"}, "blush": "Fresh apricot", "eyeshadow": "Golden tan"}, "hair_directions": {"flattering": ["Golden honey", "Light copper"], "caution": "Icy ash"}, "inclusive_skin_note": "Compare Fresh Coral and Clear Aqua against deeper spiced pumpkin at equal lighting and crop. On fair skin compare cheek and lip brightness near Fresh Coral. On medium and olive skin compare jaw clarity near Clear Aqua, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial glow near Bright Buttercup at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Spring (12-Season Core)", "schema_version": 2, "family": "Spring", "extended_core_colors": [{"name": "Sunlit Cherry", "hex": "#FF6E74", "review_status": "pending"}, {"name": "Sunlit Teal", "hex": "#00B1AE", "review_status": "pending"}, {"name": "Sunlit Mint", "hex": "#6DCA7E", "review_status": "pending"}, {"name": "Fresh Crimson", "hex": "#FF917F", "review_status": "pending"}, {"name": "Sunlit Pool", "hex": "#1FB3C2", "review_status": "pending"}, {"name": "Sunlit Ruby", "hex": "#FF7F8A", "review_status": "pending"}, {"name": "Sunlit Seafoam", "hex": "#00CE7A", "review_status": "pending"}, {"name": "Sunlit Rose", "hex": "#EF778A", "review_status": "pending"}], "accent_colors": [{"name": "Sunlit Turquoise", "hex": "#00B3CF", "review_status": "pending"}, {"name": "Sunlit Poppy", "hex": "#FF585D", "review_status": "pending"}, {"name": "Sunlit Jade", "hex": "#00C8AB", "review_status": "pending"}, {"name": "Sunlit Juniper", "hex": "#3DC75A", "review_status": "pending"}, {"name": "Fresh Poppy", "hex": "#EE806E", "review_status": "pending"}, {"name": "Sunlit Aqua", "hex": "#4DA8B4", "review_status": "pending"}, {"name": "Sunlit Garnet", "hex": "#E47277", "review_status": "pending"}, {"name": "Sunlit Basil", "hex": "#53C78B", "review_status": "pending"}], "caution_colors": [{"name": "Icy Lilac", "hex": "#DDD5F8"}, {"name": "Sunlit Mulberry", "hex": "#BD237D"}, {"name": "Ash Gray", "hex": "#85868D"}, {"name": "Blue Black", "hex": "#151C31"}], "runner_up": "Warm Spring"}, {"season_id": "warm-spring", "season_name": "Warm Spring", "tagline": "Sunlit golden energy", "undertone": "Warm", "value": "Medium-Deep", "chroma": "Rich/Sun-Baked", "core_colors": [{"name": "Spiced Pumpkin", "hex": "#CF4B17"}, {"name": "Deep Marigold", "hex": "#CC8408"}, {"name": "Warm Olive-Lime", "hex": "#5C8F1A"}, {"name": "Deep Warm Turquoise", "hex": "#0E7D6F"}, {"name": "Burnt Terracotta-Coral", "hex": "#C23B1E"}, {"name": "Golden Amber", "hex": "#CC7900"}, {"name": "Toasted Apricot", "hex": "#C96220"}, {"name": "Mossy Chartreuse", "hex": "#70961C"}, {"name": "Copper Persimmon", "hex": "#B94414"}, {"name": "Sunlit Ochre", "hex": "#BB7A02"}, {"name": "Warm Jade-Teal", "hex": "#146F5D"}, {"name": "Roasted Papaya", "hex": "#D75930"}], "power_neutrals": [{"name": "Vanilla", "hex": "#F9EBCB"}, {"name": "Biscuit", "hex": "#E5C69A"}, {"name": "Camel", "hex": "#C99356"}, {"name": "Butterscotch", "hex": "#B88142"}, {"name": "Toast", "hex": "#A36D43"}, {"name": "Warm Ink", "hex": "#385456"}, {"name": "Fresh Pewter", "hex": "#2F1B00", "review_status": "pending"}, {"name": "Sunlit Ash", "hex": "#625548", "review_status": "pending"}], "best_metals": ["Brushed Yellow Gold", "Satin Champagne Gold"], "makeup_guide": {"foundation": "Golden yellow", "lip": {"everyday": "Golden peach", "bold": "Warm poppy"}, "blush": "Peach orange", "eyeshadow": "Honey bronze"}, "hair_directions": {"flattering": ["Butterscotch brown", "Golden copper"], "caution": "Cool violet black"}, "inclusive_skin_note": "Compare Spiced Pumpkin and Deep Marigold against lighter clear coral at equal lighting and crop. On fair skin compare warmth and cheek harmony near Spiced Pumpkin. On medium and olive skin compare jaw continuity near Deep Marigold, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Warm Olive-Lime at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Spring / Warm Spring", "schema_version": 2, "family": "Spring", "extended_core_colors": [{"name": "Sunlit Vermilion", "hex": "#E15A15", "review_status": "pending"}, {"name": "Sunlit Copper", "hex": "#B46E00", "review_status": "pending"}, {"name": "Sunlit Matcha", "hex": "#4D9B00", "review_status": "pending"}, {"name": "Sunlit Coral", "hex": "#EF5626", "review_status": "pending"}, {"name": "Fresh Copper", "hex": "#CA6D00", "review_status": "pending"}, {"name": "Sunlit Rust", "hex": "#DA6500", "review_status": "pending"}, {"name": "Sunlit Chartreuse", "hex": "#60AB14", "review_status": "pending"}, {"name": "Sunlit Cardinal", "hex": "#E4492D", "review_status": "pending"}], "accent_colors": [{"name": "Sunlit Buttercup", "hex": "#BD8500", "review_status": "pending"}, {"name": "Sunlit Verdigris", "hex": "#00795C", "review_status": "pending"}, {"name": "Sunlit Salmon", "hex": "#D66936", "review_status": "pending"}, {"name": "Fresh Vermilion", "hex": "#C95204", "review_status": "pending"}, {"name": "Sunlit Apricot", "hex": "#E08600", "review_status": "pending"}, {"name": "Sunlit Pine", "hex": "#5D9836", "review_status": "pending"}, {"name": "Sunlit Tomato", "hex": "#F66725", "review_status": "pending"}, {"name": "Clear Copper", "hex": "#AA7412", "review_status": "pending"}], "caution_colors": [{"name": "Powder Blue", "hex": "#C5D8ED"}, {"name": "Plum Smoke", "hex": "#795D79"}, {"name": "Paper White", "hex": "#FFFFFF"}, {"name": "Blue Gray", "hex": "#6D788A"}], "runner_up": "True Spring"}, {"season_id": "light-spring", "season_name": "Light Spring", "tagline": "Airy peach warmth", "undertone": "Warm-Neutral", "value": "Light", "chroma": "Medium-Light", "core_colors": [{"name": "Pastel Peach", "hex": "#FBC8B2"}, {"name": "Apricot Sorbet", "hex": "#F9B8A0"}, {"name": "Sunlit Straw", "hex": "#F9E686"}, {"name": "Spring Mint", "hex": "#B2E4B8"}, {"name": "Sunlit Terracotta", "hex": "#FBD0C4"}, {"name": "Pale Aqua", "hex": "#A4E4DD"}, {"name": "Soft Coral-Peach", "hex": "#F8A294"}, {"name": "Light Pistachio", "hex": "#D2E49B"}, {"name": "Lemon Chiffon", "hex": "#FCF0B2"}, {"name": "Breeze Turquoise", "hex": "#9ADAE2"}, {"name": "Sunlit Crimson", "hex": "#F9BCB0"}, {"name": "Pale Melon", "hex": "#FCE0BE"}], "power_neutrals": [{"name": "Cream", "hex": "#FBF3DD"}, {"name": "Oat", "hex": "#EBD8B5"}, {"name": "Sunlit Pewter", "hex": "#D6B68D"}, {"name": "Sunlit Cream", "hex": "#E3CAB2"}, {"name": "Light Cocoa", "hex": "#B18A70"}, {"name": "Soft Ink", "hex": "#56727C"}, {"name": "Clear Pewter", "hex": "#271E19", "review_status": "pending"}, {"name": "Fresh Ash", "hex": "#7A5248", "review_status": "pending"}], "best_metals": ["Pale Champagne Gold", "Polished Light Rose Gold"], "makeup_guide": {"foundation": "Warm peach", "lip": {"everyday": "Melon pink", "bold": "Clear light coral"}, "blush": "Peach pink", "eyeshadow": "Light golden beige"}, "hair_directions": {"flattering": ["Light honey brown", "Peach gold highlights"], "caution": "Blue black"}, "inclusive_skin_note": "Compare peach mist against cool powder pink at equal lighting and crop. On fair skin compare cheek and lip definition near Peach. On medium and olive skin compare jaw continuity near Sorbet, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Jonquil at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Light Spring", "schema_version": 2, "family": "Spring", "extended_core_colors": [{"name": "Clear Vermilion", "hex": "#FFE4D1", "review_status": "pending"}, {"name": "Pale Vermilion", "hex": "#FFD8C1", "review_status": "pending"}, {"name": "Sunlit Honey", "hex": "#E3DFA4", "review_status": "pending"}, {"name": "Fresh Mint", "hex": "#CCF2C4", "review_status": "pending"}, {"name": "Sunlit Flame", "hex": "#FFDFD3", "review_status": "pending"}, {"name": "Sunlit Lagoon", "hex": "#C2FBF1", "review_status": "pending"}, {"name": "Fresh Cardinal", "hex": "#FFCBC7", "review_status": "pending"}, {"name": "Sunlit Olive", "hex": "#E9F0C2", "review_status": "pending"}], "accent_colors": [{"name": "Sunlit Goldenrod", "hex": "#FDEEC9", "review_status": "pending"}, {"name": "Sunlit Capri", "hex": "#B2F3F5", "review_status": "pending"}, {"name": "Clear Crimson", "hex": "#E9C1BB", "review_status": "pending"}, {"name": "Sunlit Pumpkin", "hex": "#FCEAD5", "review_status": "pending"}, {"name": "Fresh Salmon", "hex": "#ECCDBE", "review_status": "pending"}, {"name": "Fresh Rust", "hex": "#FFD6B2", "review_status": "pending"}, {"name": "Sunlit Butterscotch", "hex": "#ECE99A", "review_status": "pending"}, {"name": "Fresh Pine", "hex": "#A4D59B", "review_status": "pending"}], "caution_colors": [{"name": "Aubergine", "hex": "#482C50"}, {"name": "Heavy Rust", "hex": "#943E27"}, {"name": "Pitch Black", "hex": "#000000"}, {"name": "Dark Olive", "hex": "#48482D"}], "runner_up": "Light Summer"}, {"season_id": "bright-spring", "season_name": "Bright Spring", "tagline": "Clear playful warmth", "undertone": "Warm-Neutral", "value": "Medium", "chroma": "Bright/Clear", "core_colors": [{"name": "Clear Coral", "hex": "#FF6458"}, {"name": "Tangerine", "hex": "#FF8C39"}, {"name": "Daffodil", "hex": "#FADD37"}, {"name": "Apple", "hex": "#87C541"}, {"name": "Lagoon", "hex": "#00B6AC"}, {"name": "Flamingo", "hex": "#FF6E83"}, {"name": "Clear Turquoise", "hex": "#0ABDD0"}, {"name": "Scarlet", "hex": "#F33E37"}, {"name": "Zest", "hex": "#ECA522"}, {"name": "Bright Kiwi", "hex": "#A9D338"}, {"name": "Watermelon", "hex": "#F95063"}, {"name": "Vivid Jade", "hex": "#12AD76"}], "power_neutrals": [{"name": "Cream White", "hex": "#FFF5DF"}, {"name": "Sunlit Amber", "hex": "#DCB986"}, {"name": "Light Tan", "hex": "#C79C71"}, {"name": "Espresso", "hex": "#4A3831"}, {"name": "Clear Navy", "hex": "#233F60"}, {"name": "Warm Stone", "hex": "#A49583"}, {"name": "Sunlit Caramel", "hex": "#71573E", "review_status": "pending"}, {"name": "Muted Pewter", "hex": "#7A736B", "review_status": "pending"}], "best_metals": ["Polished Champagne Gold", "High-Shine Yellow Gold"], "makeup_guide": {"foundation": "Neutral golden", "lip": {"everyday": "Clear coral pink", "bold": "Bright warm scarlet"}, "blush": "Clear coral", "eyeshadow": "Bright champagne"}, "hair_directions": {"flattering": ["Clear golden brown", "Vivid copper accents"], "caution": "Flat ash brown"}, "inclusive_skin_note": "Compare coral clarity against icy magenta at equal lighting and crop. On fair skin compare cheek and lip definition near Clear Coral. On medium and olive skin compare jaw continuity near Tangerine, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Daffodil at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Bright Spring", "schema_version": 2, "family": "Spring", "extended_core_colors": [{"name": "Clear Poppy", "hex": "#FF4B4F", "review_status": "pending"}, {"name": "Sunlit Persimmon", "hex": "#F05802", "review_status": "pending"}, {"name": "Sunlit Fern", "hex": "#5ACC31", "review_status": "pending"}, {"name": "Fresh Turquoise", "hex": "#00AEAE", "review_status": "pending"}, {"name": "Fresh Cherry", "hex": "#FF6770", "review_status": "pending"}, {"name": "Fresh Capri", "hex": "#00B1BC", "review_status": "pending"}, {"name": "Sunlit Cranberry", "hex": "#FF4D37", "review_status": "pending"}, {"name": "Fresh Matcha", "hex": "#ADFC51", "review_status": "pending"}], "accent_colors": [{"name": "Sunlit Peony", "hex": "#FF5676", "review_status": "pending"}, {"name": "Sunlit Leaf", "hex": "#39DE84", "review_status": "pending"}, {"name": "Fresh Garnet", "hex": "#E75B50", "review_status": "pending"}, {"name": "Vivid Coral", "hex": "#FF6A1C", "review_status": "pending"}, {"name": "Clear Mint", "hex": "#48BC1E", "review_status": "pending"}, {"name": "Clear Capri", "hex": "#00BEBE", "review_status": "pending"}, {"name": "Clear Cherry", "hex": "#E76572", "review_status": "pending"}, {"name": "Fresh Aqua", "hex": "#00B0C9", "review_status": "pending"}], "caution_colors": [{"name": "Dusty Rose", "hex": "#AF7E87"}, {"name": "Muted Sage", "hex": "#899783"}, {"name": "Earth Brown", "hex": "#795742"}, {"name": "Fog Gray", "hex": "#A0A2AA"}], "runner_up": "Bright Winter"}, {"season_id": "true-summer", "season_name": "True Summer", "tagline": "Soft cool refinement", "undertone": "Cool", "value": "Light-Medium", "chroma": "Soft/Powdery", "core_colors": [{"name": "Dusty Rose", "hex": "#CE94A8"}, {"name": "Misty Sky Blue", "hex": "#96BCE0"}, {"name": "Pale Lilac-Gray", "hex": "#BDB4D1"}, {"name": "Soft Seafoam", "hex": "#96CEC7"}, {"name": "Misty Navy", "hex": "#A2B0DD"}, {"name": "Watercolor Pink", "hex": "#DDACC0"}, {"name": "Misty Lagoon", "hex": "#9AC0B8"}, {"name": "Soft Heather", "hex": "#C1A4C1"}, {"name": "Cloud Blue", "hex": "#A7BDDC"}, {"name": "Blush Mauve", "hex": "#C59DAB"}, {"name": "Faded Wisteria", "hex": "#B4AAD3"}, {"name": "Misty Peacock", "hex": "#B1DBD4"}], "power_neutrals": [{"name": "Cool Pearl", "hex": "#EDEAF1"}, {"name": "Dove", "hex": "#BAC0CF"}, {"name": "Soft Navy", "hex": "#3C4D67"}, {"name": "Misty Dove", "hex": "#94818C"}, {"name": "Blue Charcoal", "hex": "#485364"}, {"name": "Mushroom", "hex": "#A99DA6"}, {"name": "Soft Ash", "hex": "#1E1F27", "review_status": "pending"}, {"name": "Dusty Dove", "hex": "#597E9A", "review_status": "pending"}], "best_metals": ["Satin Silver", "Brushed White Gold"], "makeup_guide": {"foundation": "Cool rose", "lip": {"everyday": "Muted rose", "bold": "Cool raspberry"}, "blush": "Dusty rose", "eyeshadow": "Cool mauve taupe"}, "hair_directions": {"flattering": ["Cool mushroom brown", "Soft ash highlights"], "caution": "Orange copper"}, "inclusive_skin_note": "Compare powdery Dusty Rose and Misty Sky Blue against deeper berry-plum at equal lighting and crop. On fair skin compare soft cheek and lip harmony near Dusty Rose. On medium and olive skin compare jaw smoothness near Misty Sky Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial balance and clarity near Pale Lilac-Gray at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Summer (12-Season Core)", "schema_version": 2, "family": "Summer", "extended_core_colors": [{"name": "Misty Carnation", "hex": "#BC869F", "review_status": "pending"}, {"name": "Misty Cornflower", "hex": "#94ABCA", "review_status": "pending"}, {"name": "Misty Heather", "hex": "#9788A4", "review_status": "pending"}, {"name": "Misty Spruce", "hex": "#8CB4B2", "review_status": "pending"}, {"name": "Soft Cornflower", "hex": "#90B2EB", "review_status": "pending"}, {"name": "Misty Rose", "hex": "#B38FA2", "review_status": "pending"}, {"name": "Misty Verdigris", "hex": "#A6BDB8", "review_status": "pending"}, {"name": "Misty Plum", "hex": "#B589AB", "review_status": "pending"}], "accent_colors": [{"name": "Misty Sky", "hex": "#9EAEC0", "review_status": "pending"}, {"name": "Misty Cerise", "hex": "#B498A3", "review_status": "pending"}, {"name": "Misty Periwinkle", "hex": "#918BB5", "review_status": "pending"}, {"name": "Misty Teal", "hex": "#84BCB5", "review_status": "pending"}, {"name": "Soft Peony", "hex": "#E3A0B7", "review_status": "pending"}, {"name": "Soft Sky", "hex": "#9BCCF9", "review_status": "pending"}, {"name": "Misty Twilight", "hex": "#8F8BA5", "review_status": "pending"}, {"name": "Misty Jade", "hex": "#A8CAC8", "review_status": "pending"}], "caution_colors": [{"name": "Marigold", "hex": "#EDA816"}, {"name": "Tomato", "hex": "#E4492E"}, {"name": "Orange Copper", "hex": "#B46237"}, {"name": "Warm Khaki", "hex": "#A09665"}], "runner_up": "Cool Summer"}, {"season_id": "cool-summer", "season_name": "Cool Summer", "tagline": "Cool balanced softness", "undertone": "Cool", "value": "Medium", "chroma": "Crisp/Cool", "core_colors": [{"name": "Cool Rose-Berry", "hex": "#B8457D"}, {"name": "Cornflower Sapphire", "hex": "#3570C2"}, {"name": "Crisp Sea-Teal", "hex": "#1F8594"}, {"name": "Vivid Wisteria", "hex": "#686FC7"}, {"name": "Misty Cerulean", "hex": "#4A7CB7"}, {"name": "Raspberry Rose", "hex": "#C24271"}, {"name": "Atlantic Blue", "hex": "#2165A8"}, {"name": "Cool Verdigris", "hex": "#248C8A"}, {"name": "Orchid Mauve-Rose", "hex": "#AD5094"}, {"name": "Cool Cerise", "hex": "#CE4D8E"}, {"name": "Misty Sapphire", "hex": "#5866B5"}, {"name": "Steel Azure", "hex": "#397AA6"}], "power_neutrals": [{"name": "Blue White", "hex": "#EFF1F7"}, {"name": "Silver Mist", "hex": "#B4BBCB"}, {"name": "Cool Slate", "hex": "#5F6680"}, {"name": "Blue Navy", "hex": "#39476A"}, {"name": "Misty Silver", "hex": "#998C9F"}, {"name": "Soft Graphite", "hex": "#52536A"}, {"name": "Misty Graphite", "hex": "#182027", "review_status": "pending"}, {"name": "Misty Mist-Grey", "hex": "#6D8DA7", "review_status": "pending"}], "best_metals": ["Brushed Silver", "Satin Platinum"], "makeup_guide": {"foundation": "Cool pink", "lip": {"everyday": "Blue rose", "bold": "Cool berry"}, "blush": "Blue pink rose", "eyeshadow": "Slate lavender"}, "hair_directions": {"flattering": ["Soft ash brown", "Cool beige highlights"], "caution": "Golden caramel"}, "inclusive_skin_note": "Compare Cool Plum-Berry and Deep Sapphire-Denim against powdery light rose at equal lighting and crop. On fair skin compare crisp cheek and lip definition near Cool Plum-Berry. On medium and olive skin compare jaw clarity near Deep Sapphire-Denim, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial depth near Crisp Cool Spruce at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Summer / Cool Summer", "schema_version": 2, "family": "Summer", "extended_core_colors": [{"name": "Soft Cerise", "hex": "#B05A8C", "review_status": "pending"}, {"name": "Misty Denim", "hex": "#0074C3", "review_status": "pending"}, {"name": "Misty Cyan", "hex": "#007F9B", "review_status": "pending"}, {"name": "Dusty Sapphire", "hex": "#6775AB", "review_status": "pending"}, {"name": "Soft Cerulean", "hex": "#0F7FC5", "review_status": "pending"}, {"name": "Soft Carnation", "hex": "#AC5577", "review_status": "pending"}, {"name": "Dusty Navy", "hex": "#5A77B8", "review_status": "pending"}, {"name": "Soft Cyan", "hex": "#00858B", "review_status": "pending"}], "accent_colors": [{"name": "Soft Rose", "hex": "#A56688", "review_status": "pending"}, {"name": "Misty Berry", "hex": "#C34495", "review_status": "pending"}, {"name": "Misty Ultramarine", "hex": "#496ED0", "review_status": "pending"}, {"name": "Misty Pool", "hex": "#0D759F", "review_status": "pending"}, {"name": "Dusty Carnation", "hex": "#BD5E85", "review_status": "pending"}, {"name": "Dusty Cerulean", "hex": "#0080E5", "review_status": "pending"}, {"name": "Misty Aqua", "hex": "#488190", "review_status": "pending"}, {"name": "Soft Ultramarine", "hex": "#7678C1", "review_status": "pending"}], "caution_colors": [{"name": "Golden Camel", "hex": "#BF945E"}, {"name": "Warm Coral", "hex": "#F5836A"}, {"name": "Misty Buttercup", "hex": "#736239"}, {"name": "Strong Apricot", "hex": "#F3A16D"}], "runner_up": "True Summer"}, {"season_id": "light-summer", "season_name": "Light Summer", "tagline": "Cool airy delicacy", "undertone": "Cool-Neutral", "value": "Light", "chroma": "Soft-Light/Airy", "core_colors": [{"name": "Chiffon Rose", "hex": "#FDE2F0"}, {"name": "Whisper Lilac", "hex": "#EEE8FD"}, {"name": "Baby Sky", "hex": "#DEF1FF"}, {"name": "Frosted Seafoam", "hex": "#DEFAF6"}, {"name": "Ballet Pink", "hex": "#FBE6E9"}, {"name": "Cool Mist Mint", "hex": "#D7F1E3"}, {"name": "Misty Grape", "hex": "#E2D6F0"}, {"name": "Soft Sapphire", "hex": "#E2EAFF"}, {"name": "Hydrangea Mist", "hex": "#D5D7F2"}, {"name": "Pastel Peony", "hex": "#F6D0E1"}, {"name": "Misty Fuchsia", "hex": "#ECDFEC"}, {"name": "Cloud Aqua", "hex": "#D9EFF3"}], "power_neutrals": [{"name": "Porcelain", "hex": "#F4F2F8"}, {"name": "Pearl", "hex": "#E0DEEB"}, {"name": "Misty Platinum", "hex": "#C3B3BE"}, {"name": "Light Slate", "hex": "#9CA6BC"}, {"name": "Misty Ash", "hex": "#AFA0AB"}, {"name": "Airy Navy", "hex": "#667C9A"}, {"name": "Misty Charcoal", "hex": "#271D19", "review_status": "pending"}, {"name": "Misty Taupe", "hex": "#865F51", "review_status": "pending"}], "best_metals": ["Light Satin Silver", "Polished White Gold"], "makeup_guide": {"foundation": "Neutral cool pink", "lip": {"everyday": "Petal pink", "bold": "Light raspberry"}, "blush": "Sheer cool pink", "eyeshadow": "Pearl lilac"}, "hair_directions": {"flattering": ["Cool beige brown", "Ash beige highlights"], "caution": "Deep orange red"}, "inclusive_skin_note": "Compare light blue-pink against peach mist at equal lighting and crop. On fair skin compare cheek and lip definition near Petal. On medium and olive skin compare jaw continuity near Lavender, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Powder Blue at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Light Summer", "schema_version": 2, "family": "Summer", "extended_core_colors": [{"name": "Light Carnation", "hex": "#DFCDD3", "review_status": "pending"}, {"name": "Misty Iris", "hex": "#D7D0E1", "review_status": "pending"}, {"name": "Dusty Cornflower", "hex": "#D4E1E8", "review_status": "pending"}, {"name": "Soft Lagoon", "hex": "#D6E9E4", "review_status": "pending"}, {"name": "Misty Cardinal", "hex": "#DEC3C4", "review_status": "pending"}, {"name": "Misty Mint", "hex": "#C7D7CE", "review_status": "pending"}, {"name": "Misty Lavender", "hex": "#F7E4FF", "review_status": "pending"}, {"name": "Misty Azure", "hex": "#EBF3FF", "review_status": "pending"}], "accent_colors": [{"name": "Light Navy", "hex": "#CDD0E0", "review_status": "pending"}, {"name": "Light Rose", "hex": "#E3C2CD", "review_status": "pending"}, {"name": "Misty Violet", "hex": "#D0C9D1", "review_status": "pending"}, {"name": "Soft Aqua", "hex": "#C5E1E3", "review_status": "pending"}, {"name": "Soft Twilight", "hex": "#C0BCC9", "review_status": "pending"}, {"name": "Pale Cerulean", "hex": "#C8E3F1", "review_status": "pending"}, {"name": "Soft Peacock", "hex": "#C4E2DB", "review_status": "pending"}, {"name": "Misty Cranberry", "hex": "#CABBBB", "review_status": "pending"}], "caution_colors": [{"name": "Dark Rust", "hex": "#913822"}, {"name": "Black Olive", "hex": "#464832"}, {"name": "Opaque Black", "hex": "#111111"}, {"name": "Orange Ochre", "hex": "#B97A28"}], "runner_up": "True Summer"}, {"season_id": "soft-summer", "season_name": "Soft Summer", "tagline": "Muted cool harmony", "undertone": "Cool-Neutral", "value": "Medium", "chroma": "Soft/Smoky", "core_colors": [{"name": "Smoked Mauve", "hex": "#705262"}, {"name": "Misty Peony", "hex": "#755C66"}, {"name": "Pewter Lavender", "hex": "#5C586B"}, {"name": "Stormy Slate", "hex": "#495B68"}, {"name": "Greyed Spruce", "hex": "#3E5C5F"}, {"name": "Dusty Plum-Grey", "hex": "#504056"}, {"name": "Vintage Rose-Ash", "hex": "#774B5D"}, {"name": "Lichen Sage", "hex": "#566960"}, {"name": "Flannel Lavender", "hex": "#62616C"}, {"name": "Faded Denim-Slate", "hex": "#344E65"}, {"name": "Ash Lilac", "hex": "#6C5F6E"}, {"name": "Misty Begonia", "hex": "#836471"}], "power_neutrals": [{"name": "Soft White", "hex": "#EAE5EA"}, {"name": "Soft Dove", "hex": "#B8B0B6"}, {"name": "Soft Silver", "hex": "#786872"}, {"name": "Faded Navy", "hex": "#46566C"}, {"name": "Rose Mushroom", "hex": "#9C8790"}, {"name": "Slate", "hex": "#656A78"}, {"name": "Misty Black", "hex": "#271D1A", "review_status": "pending"}, {"name": "Misty Sand", "hex": "#694937", "review_status": "pending"}], "best_metals": ["Oxidized Silver", "Muted Rose Gold"], "makeup_guide": {"foundation": "Neutral cool or cool olive", "lip": {"everyday": "Dusty rose", "bold": "Muted plum berry"}, "blush": "Soft mauve", "eyeshadow": "Smoky taupe"}, "hair_directions": {"flattering": ["Mushroom brown", "Muted ash brunette"], "caution": "Bright copper"}, "inclusive_skin_note": "Compare smoky mauve against toasted peach at equal lighting and crop. On fair skin compare cheek and lip definition near Mauve. On medium and olive skin compare jaw continuity near Dried Rose, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Lavender Gray at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Soft Summer", "schema_version": 2, "family": "Summer", "extended_core_colors": [{"name": "Misty Mulberry", "hex": "#877280", "review_status": "pending"}, {"name": "Misty Flamingo", "hex": "#66585F", "review_status": "pending"}, {"name": "Misty Lilac", "hex": "#726D79", "review_status": "pending"}, {"name": "Soft Denim", "hex": "#5E6770", "review_status": "pending"}, {"name": "Misty Capri", "hex": "#495A5D", "review_status": "pending"}, {"name": "Dusty Heather", "hex": "#7F7584", "review_status": "pending"}, {"name": "Soft Begonia", "hex": "#8C6E76", "review_status": "pending"}, {"name": "Misty Seafoam", "hex": "#54605C", "review_status": "pending"}], "accent_colors": [{"name": "Misty Indigo", "hex": "#56545F", "review_status": "pending"}, {"name": "Muted Cerulean", "hex": "#677383", "review_status": "pending"}, {"name": "Soft Violet", "hex": "#7B6C80", "review_status": "pending"}, {"name": "Muted Carnation", "hex": "#927183", "review_status": "pending"}, {"name": "Misty Magenta", "hex": "#624E5A", "review_status": "pending"}, {"name": "Muted Rose", "hex": "#847479", "review_status": "pending"}, {"name": "Soft Iris", "hex": "#696579", "review_status": "pending"}, {"name": "Deep Cornflower", "hex": "#4A535B", "review_status": "pending"}], "caution_colors": [{"name": "Orange Peel", "hex": "#EE7D29"}, {"name": "Neon Lime", "hex": "#C6FA29"}, {"name": "Bright Scarlet", "hex": "#E72534"}, {"name": "Golden Brass", "hex": "#B18C43"}], "runner_up": "Soft Autumn"}, {"season_id": "true-autumn", "season_name": "True Autumn", "tagline": "Rich earthy warmth", "undertone": "Warm", "value": "Medium-Deep", "chroma": "Muted/Earthy", "core_colors": [{"name": "Classic Rust", "hex": "#9C4A2D"}, {"name": "Forest Moss", "hex": "#4F6B38"}, {"name": "Rich Mahogany", "hex": "#873F30"}, {"name": "Burnished Citron", "hex": "#6E7333"}, {"name": "Mallard Peacock", "hex": "#276E68"}, {"name": "Umber Brick", "hex": "#9D4437"}, {"name": "Autumn Cedar", "hex": "#875333"}, {"name": "Woodland Fern", "hex": "#55734D"}, {"name": "Burnt Sienna", "hex": "#A65736"}, {"name": "Burnished Buttercup", "hex": "#787033"}, {"name": "Deep Jade-Teal", "hex": "#276464"}, {"name": "Chestnut Red", "hex": "#823A1D"}], "power_neutrals": [{"name": "Cream", "hex": "#F3E4C7"}, {"name": "Khaki", "hex": "#A79A69"}, {"name": "Caramel", "hex": "#A97642"}, {"name": "Walnut", "hex": "#704631"}, {"name": "Warm Charcoal", "hex": "#514C41"}, {"name": "Tan", "hex": "#C3A47A"}, {"name": "Burnished Charcoal", "hex": "#2E1C03", "review_status": "pending"}, {"name": "Burnished Silver", "hex": "#817870", "review_status": "pending"}], "best_metals": ["Antique Brass", "Hammered Yellow Gold"], "makeup_guide": {"foundation": "Golden or warm olive", "lip": {"everyday": "Muted terracotta", "bold": "Brick red"}, "blush": "Burnt peach", "eyeshadow": "Warm olive bronze"}, "hair_directions": {"flattering": ["Chestnut brown", "Muted copper"], "caution": "Icy platinum"}, "inclusive_skin_note": "Compare grounded Deep Rust and Dark Forest Moss against brighter golden turmeric at equal lighting and crop. On fair skin compare earthy richness near Deep Rust. On medium and olive skin compare jaw continuity near Dark Forest Moss, testing olive independently of warm or cool direction. On warm brown and deep skin compare facial depth and lip definition near Roasted Mahogany at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Autumn (12-Season Core)", "schema_version": 2, "family": "Autumn", "extended_core_colors": [{"name": "Burnished Coral", "hex": "#6C3720", "review_status": "pending"}, {"name": "Burnished Pear", "hex": "#526136", "review_status": "pending"}, {"name": "Burnished Ruby", "hex": "#753427", "review_status": "pending"}, {"name": "Burnished Lemon", "hex": "#68632A", "review_status": "pending"}, {"name": "Burnished Jade", "hex": "#006359", "review_status": "pending"}, {"name": "Harvest Ruby", "hex": "#83302D", "review_status": "pending"}, {"name": "Burnished Tomato", "hex": "#63391B", "review_status": "pending"}, {"name": "Harvest Pear", "hex": "#415F2B", "review_status": "pending"}], "accent_colors": [{"name": "Harvest Tomato", "hex": "#784220", "review_status": "pending"}, {"name": "Burnished Daffodil", "hex": "#6D693E", "review_status": "pending"}, {"name": "Burnished Cyan", "hex": "#006E72", "review_status": "pending"}, {"name": "Burnished Flame", "hex": "#742B14", "review_status": "pending"}, {"name": "Harvest Coral", "hex": "#72340F", "review_status": "pending"}, {"name": "Smoky Citron", "hex": "#5F7045", "review_status": "pending"}, {"name": "Burnished Cardinal", "hex": "#792119", "review_status": "pending"}, {"name": "Burnished Straw", "hex": "#575414", "review_status": "pending"}], "caution_colors": [{"name": "Icy Aqua", "hex": "#C7F1F7"}, {"name": "Magenta", "hex": "#C71F8A"}, {"name": "Blue White", "hex": "#F5FAFF"}, {"name": "Electric Violet", "hex": "#713EF0"}], "runner_up": "Warm Autumn"}, {"season_id": "warm-autumn", "season_name": "Warm Autumn", "tagline": "Toasted golden richness", "undertone": "Warm", "value": "Medium-Light", "chroma": "Golden/Toasted", "core_colors": [{"name": "Golden Turmeric", "hex": "#EBB82E"}, {"name": "Toasted Apricot-Clay", "hex": "#DE944E"}, {"name": "Harvest Chartreuse", "hex": "#B5BA3E"}, {"name": "Sunlit Honey-Gold", "hex": "#FECD4F"}, {"name": "Spiced Peach-Clay", "hex": "#EC9F63"}, {"name": "Saffron Wheat", "hex": "#EFCF50"}, {"name": "Golden Ochre", "hex": "#DBA832"}, {"name": "Harvest Citron", "hex": "#A0AE3D"}, {"name": "Cinnamon Buff", "hex": "#C98945"}, {"name": "Pear Gold", "hex": "#CCC74A"}, {"name": "Burnished Spruce", "hex": "#58AD9B"}, {"name": "Warm Honey-Melon", "hex": "#E8A454"}], "power_neutrals": [{"name": "Custard", "hex": "#F4E2B7"}, {"name": "Saddle", "hex": "#A76C3E"}, {"name": "Suede", "hex": "#B38A58"}, {"name": "Golden Fawn", "hex": "#C5A473"}, {"name": "Cacao", "hex": "#623C29"}, {"name": "Tobacco", "hex": "#79583A"}, {"name": "Burnished Ink", "hex": "#261E12", "review_status": "pending"}, {"name": "Burnished Ash", "hex": "#827B72", "review_status": "pending"}], "best_metals": ["Antique Yellow Gold", "Brushed Copper"], "makeup_guide": {"foundation": "Golden yellow or warm olive", "lip": {"everyday": "Toasted apricot", "bold": "Burnished red"}, "blush": "Warm cinnamon peach", "eyeshadow": "Spiced bronze"}, "hair_directions": {"flattering": ["Golden chestnut", "Burnished copper"], "caution": "Cool blue ash"}, "inclusive_skin_note": "Compare Radiant Turmeric-Gold and Vivid Persimmon against darker woodland rust at equal lighting and crop. On fair skin compare sunlit warmth near Vivid Persimmon. On medium and olive skin compare golden glow along the jaw near Radiant Turmeric-Gold, testing olive independently of warm or cool direction. On warm brown and deep skin compare skin radiance and eye brightness near Sunlit Chartreuse-Moss at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Autumn / Warm Autumn", "schema_version": 2, "family": "Autumn", "extended_core_colors": [{"name": "Burnished Apricot", "hex": "#AC7F3A", "review_status": "pending"}, {"name": "Burnished Cinnamon", "hex": "#C6925E", "review_status": "pending"}, {"name": "Harvest Straw", "hex": "#ACA939", "review_status": "pending"}, {"name": "Burnished Tangerine", "hex": "#BE9351", "review_status": "pending"}, {"name": "Harvest Apricot", "hex": "#D5892A", "review_status": "pending"}, {"name": "Burnished Rust", "hex": "#A38441", "review_status": "pending"}, {"name": "Burnished Amber", "hex": "#BD8532", "review_status": "pending"}, {"name": "Burnished Goldenrod", "hex": "#9B9C36", "review_status": "pending"}], "accent_colors": [{"name": "Harvest Cinnamon", "hex": "#DBA26A", "review_status": "pending"}, {"name": "Smoky Straw", "hex": "#A6A652", "review_status": "pending"}, {"name": "Harvest Rust", "hex": "#D1984C", "review_status": "pending"}, {"name": "Harvest Tangerine", "hex": "#96722A", "review_status": "pending"}, {"name": "Burnished Pumpkin", "hex": "#B98352", "review_status": "pending"}, {"name": "Harvest Buttercup", "hex": "#AAA000", "review_status": "pending"}, {"name": "Harvest Daffodil", "hex": "#E0B754", "review_status": "pending"}, {"name": "Smoky Apricot", "hex": "#B57A36", "review_status": "pending"}], "caution_colors": [{"name": "Icy Pink", "hex": "#F4D8EF"}, {"name": "Burnished Rose", "hex": "#AD2466"}, {"name": "Cobalt Blue", "hex": "#244BCA"}, {"name": "Harvest Spruce", "hex": "#AEE8E3"}], "runner_up": "True Autumn"}, {"season_id": "soft-autumn", "season_name": "Soft Autumn", "tagline": "Gentle earthy warmth", "undertone": "Warm-Neutral", "value": "Medium", "chroma": "Soft/Muted", "core_colors": [{"name": "Burnished Persimmon", "hex": "#B67E71"}, {"name": "Muted Apricot", "hex": "#CE997D"}, {"name": "Dried Thyme", "hex": "#848D6D"}, {"name": "Soft Olive", "hex": "#939164"}, {"name": "Desert Sage", "hex": "#9BA68A"}, {"name": "Faded Teal", "hex": "#71928B"}, {"name": "Toasted Peach", "hex": "#DC9E8A"}, {"name": "Muted Mustard", "hex": "#B39B59"}, {"name": "Soft Brick", "hex": "#A96D60"}, {"name": "Coastal Pine", "hex": "#698275"}, {"name": "Dusty Papaya", "hex": "#C38A71"}, {"name": "Pale Moss", "hex": "#A5A27C"}], "power_neutrals": [{"name": "Linen", "hex": "#EFE4D2"}, {"name": "Driftwood", "hex": "#AA9482"}, {"name": "Soft Camel", "hex": "#B39672"}, {"name": "Putty", "hex": "#C5B59E"}, {"name": "Warm Cocoa", "hex": "#816858"}, {"name": "Deep Khaki", "hex": "#69644D"}, {"name": "Harvest Ash", "hex": "#2C1B17", "review_status": "pending"}, {"name": "Burnished Platinum", "hex": "#F8C6BD", "review_status": "pending"}], "best_metals": ["Satin Antique Brass", "Soft Brushed Rose Gold"], "makeup_guide": {"foundation": "Neutral warm or warm olive", "lip": {"everyday": "Muted beige rose", "bold": "Soft cinnamon"}, "blush": "Toasted peach", "eyeshadow": "Khaki taupe"}, "hair_directions": {"flattering": ["Muted chestnut", "Soft caramel lowlights"], "caution": "Icy platinum"}, "inclusive_skin_note": "Compare toasted peach against smoky mauve at equal lighting and crop. On fair skin compare cheek and lip definition near Clay Rose. On medium and olive skin compare jaw continuity near Muted Apricot, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Dried Thyme at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Soft Autumn", "schema_version": 2, "family": "Autumn", "extended_core_colors": [{"name": "Smoky Tomato", "hex": "#A37B70", "review_status": "pending"}, {"name": "Burnished Terracotta", "hex": "#AD8674", "review_status": "pending"}, {"name": "Burnished Chartreuse", "hex": "#979A7B", "review_status": "pending"}, {"name": "Burnished Saffron", "hex": "#9D977C", "review_status": "pending"}, {"name": "Burnished Olive", "hex": "#8A8E79", "review_status": "pending"}, {"name": "Burnished Lagoon", "hex": "#7D8F89", "review_status": "pending"}, {"name": "Harvest Persimmon", "hex": "#A57964", "review_status": "pending"}, {"name": "Harvest Goldenrod", "hex": "#AA9D6D", "review_status": "pending"}], "accent_colors": [{"name": "Burnished Cranberry", "hex": "#9F716C", "review_status": "pending"}, {"name": "Burnished Emerald", "hex": "#728076", "review_status": "pending"}, {"name": "Smoky Coral", "hex": "#957064", "review_status": "pending"}, {"name": "Burnished Honey", "hex": "#8E8B6D", "review_status": "pending"}, {"name": "Burnished Salmon", "hex": "#BD9081", "review_status": "pending"}, {"name": "Spiced Coral", "hex": "#B98D70", "review_status": "pending"}, {"name": "Smoky Chartreuse", "hex": "#9BA479", "review_status": "pending"}, {"name": "Smoky Goldenrod", "hex": "#ADA58A", "review_status": "pending"}], "caution_colors": [{"name": "Fuchsia", "hex": "#D8268F"}, {"name": "Icy Lilac", "hex": "#E7D9FA"}, {"name": "Blue Black", "hex": "#14172A"}, {"name": "Bright Orange", "hex": "#FF731D"}], "runner_up": "Soft Summer"}, {"season_id": "deep-autumn", "season_name": "Deep Autumn", "tagline": "Grounded burnished depth", "undertone": "Warm-Neutral", "value": "Deep", "chroma": "Deep/Burnished", "core_colors": [{"name": "Espresso Oxblood", "hex": "#5E1D10"}, {"name": "Darkest Mustard-Bronze", "hex": "#664C0C"}, {"name": "Blackened Olive", "hex": "#3E4211"}, {"name": "Black Forest Pine", "hex": "#1F3B1E"}, {"name": "Abyssal Petrol", "hex": "#153D34"}, {"name": "Roasted Clove", "hex": "#542611"}, {"name": "Burnished Umber", "hex": "#693814"}, {"name": "Midnight Pomegranate", "hex": "#5C1717"}, {"name": "Dark Tamarind", "hex": "#61400E"}, {"name": "Deepest Bark-Moss", "hex": "#2E3C0F"}, {"name": "Nocturnal Lagoon", "hex": "#144A40"}, {"name": "Dark Paprika-Root", "hex": "#6F2D1F"}], "power_neutrals": [{"name": "Parchment", "hex": "#EADBBD"}, {"name": "Dark Camel", "hex": "#A47C51"}, {"name": "Chestnut", "hex": "#754C35"}, {"name": "Dark Espresso", "hex": "#392922"}, {"name": "Deep Umber", "hex": "#52382A"}, {"name": "Warm Ink", "hex": "#263A3A"}, {"name": "Burnished Mist-Grey", "hex": "#706A61", "review_status": "pending"}, {"name": "Burnished Graphite", "hex": "#A49D93", "review_status": "pending"}], "best_metals": ["Antique Brass", "Deep Brushed Yellow Gold"], "makeup_guide": {"foundation": "Warm neutral or warm olive", "lip": {"everyday": "Warm cocoa rose", "bold": "Deep brick wine"}, "blush": "Spiced terracotta", "eyeshadow": "Espresso bronze"}, "hair_directions": {"flattering": ["Dark chestnut", "Deep auburn lowlights"], "caution": "Icy blue-black highlights"}, "inclusive_skin_note": "Compare dark pine against blue emerald at equal lighting and crop. On fair skin compare cheek and lip definition near Burnt Terracotta. On medium and olive skin compare jaw continuity near Dark Mustard, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Woodland Olive at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Deep Autumn", "schema_version": 2, "family": "Autumn", "extended_core_colors": [{"name": "Spiced Tomato", "hex": "#4C1400", "review_status": "pending"}, {"name": "Harvest Pumpkin", "hex": "#513800", "review_status": "pending"}, {"name": "Burnished Moss", "hex": "#293000", "review_status": "pending"}, {"name": "Burnished Basil", "hex": "#122F03", "review_status": "pending"}, {"name": "Smoky Spruce", "hex": "#003223", "review_status": "pending"}, {"name": "Spiced Apricot", "hex": "#562600", "review_status": "pending"}, {"name": "Dark Apricot", "hex": "#4C2900", "review_status": "pending"}, {"name": "Burnished Scarlet", "hex": "#5A0500", "review_status": "pending"}], "accent_colors": [{"name": "Smoky Tangerine", "hex": "#553300", "review_status": "pending"}, {"name": "Spiced Chartreuse", "hex": "#344302", "review_status": "pending"}, {"name": "Burnished Verdigris", "hex": "#00251A", "review_status": "pending"}, {"name": "Burnished Crimson", "hex": "#470500", "review_status": "pending"}, {"name": "Dark Tomato", "hex": "#3D1500", "review_status": "pending"}, {"name": "Harvest Honey", "hex": "#544100", "review_status": "pending"}, {"name": "Harvest Saffron", "hex": "#3D3A00", "review_status": "pending"}, {"name": "Burnished Pine", "hex": "#254218", "review_status": "pending"}], "caution_colors": [{"name": "Ice Lavender", "hex": "#E3D9FB"}, {"name": "Burnished Peacock", "hex": "#C0F1E7"}, {"name": "Burnished Carnation", "hex": "#EF8FBC"}, {"name": "Lemon Ice", "hex": "#F8F7AC"}], "runner_up": "True Autumn"}, {"season_id": "true-winter", "season_name": "True Winter", "tagline": "Crisp cool intensity", "undertone": "Cool", "value": "High-Contrast", "chroma": "Pure/Electric", "core_colors": [{"name": "Pure Blue-Red", "hex": "#D90429"}, {"name": "Primary Electric Cobalt", "hex": "#0047AB"}, {"name": "Crisp Pine-Emerald", "hex": "#00875A"}, {"name": "Pure Icy Cyan", "hex": "#9BF6FF"}, {"name": "Vivid Pure Magenta", "hex": "#E0007A"}, {"name": "Stark Icy Pink", "hex": "#FFD6EC"}, {"name": "Laser Royal Blue", "hex": "#0055D4"}, {"name": "True Jewel Emerald", "hex": "#009E6B"}, {"name": "Electric Fuchsia", "hex": "#F20089"}, {"name": "Crisp Denim", "hex": "#BDE8FF"}, {"name": "Crimson Ruby", "hex": "#C90035"}, {"name": "Pure Turquoise-Jade", "hex": "#00A88F"}], "power_neutrals": [{"name": "Optic White", "hex": "#FFFFFF"}, {"name": "Jet Black", "hex": "#000000"}, {"name": "Blue Charcoal", "hex": "#313949"}, {"name": "Cool Navy", "hex": "#172848"}, {"name": "Pewter", "hex": "#7F899C"}, {"name": "Ice Gray", "hex": "#DDE6F0"}, {"name": "Crisp Silver", "hex": "#44647D", "review_status": "pending"}, {"name": "Glacial Silver", "hex": "#B4B6DB", "review_status": "pending"}], "best_metals": ["Polished Silver", "Mirror Platinum"], "makeup_guide": {"foundation": "Cool pink or cool olive", "lip": {"everyday": "Cool berry rose", "bold": "Blue red"}, "blush": "Cool raspberry", "eyeshadow": "Graphite violet"}, "hair_directions": {"flattering": ["Cool dark brown", "Blue black"], "caution": "Golden copper"}, "inclusive_skin_note": "Compare stark Pure Blue-Red and Primary Electric Cobalt against frosted slate-indigo at equal lighting and crop. On fair skin compare crisp contrast near Pure Blue-Red. On medium and olive skin compare jaw clarity near Primary Electric Cobalt, testing olive independently of warm or cool direction. On warm brown and deep skin compare eye brightness and facial polish near Crisp Pine-Emerald at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Winter (12-Season Core)", "schema_version": 2, "family": "Winter", "extended_core_colors": [{"name": "Crisp Carnation", "hex": "#DE003B", "review_status": "pending"}, {"name": "Crisp Peacock", "hex": "#009672", "review_status": "pending"}, {"name": "Crisp Aqua", "hex": "#72E8FC", "review_status": "pending"}, {"name": "Crisp Cerise", "hex": "#BD0042", "review_status": "pending"}, {"name": "Crisp Seafoam", "hex": "#369365", "review_status": "pending"}, {"name": "Icy Carnation", "hex": "#A5003C", "review_status": "pending"}, {"name": "Crisp Pink", "hex": "#D50947", "review_status": "pending"}, {"name": "Icy Verdigris", "hex": "#00937D", "review_status": "pending"}], "accent_colors": [{"name": "Crisp Cherry", "hex": "#C33A48", "review_status": "pending"}, {"name": "Crisp Spruce", "hex": "#009955", "review_status": "pending"}, {"name": "Glacial Blush", "hex": "#E60060", "review_status": "pending"}, {"name": "Icy Spruce", "hex": "#34A47F", "review_status": "pending"}, {"name": "Crisp Peony", "hex": "#FC0076", "review_status": "pending"}, {"name": "Icy Cerise", "hex": "#EA004D", "review_status": "pending"}, {"name": "Glacial Verdigris", "hex": "#4E9B82", "review_status": "pending"}, {"name": "Icy Peony", "hex": "#B20030", "review_status": "pending"}], "caution_colors": [{"name": "Toasted Camel", "hex": "#BB905C"}, {"name": "Orange Clay", "hex": "#B55D37"}, {"name": "Muted Olive", "hex": "#818354"}, {"name": "Golden Cream", "hex": "#F4E1AC"}], "runner_up": "Cool Winter"}, {"season_id": "cool-winter", "season_name": "Cool Winter", "tagline": "Cool jewel brilliance", "undertone": "Cool", "value": "Medium-Deep", "chroma": "Frosted/Violet-Jewel", "core_colors": [{"name": "Royal Amethyst", "hex": "#6624B8"}, {"name": "Ultramarine Jewel", "hex": "#3B34AB"}, {"name": "Cool Magenta-Plum", "hex": "#991F78"}, {"name": "Imperial Purple", "hex": "#5228A1"}, {"name": "Crisp Rose", "hex": "#A11C5E"}, {"name": "Crisp Twilight", "hex": "#4D42BB"}, {"name": "Jewel Mulberry", "hex": "#871E66"}, {"name": "Crisp Azure", "hex": "#225882"}, {"name": "Icy Violet", "hex": "#D8CFF7"}, {"name": "Glacial Rose", "hex": "#ECCCE3"}, {"name": "Polar Ice Blue", "hex": "#C8D8F5"}, {"name": "Frost Lilac", "hex": "#DAC5EA"}], "power_neutrals": [{"name": "Snow White", "hex": "#F9FCFF"}, {"name": "Ink Black", "hex": "#111521"}, {"name": "Slate Charcoal", "hex": "#363C50"}, {"name": "Crisp Black", "hex": "#20294E"}, {"name": "Steel", "hex": "#8592AC"}, {"name": "Polar Gray", "hex": "#D7E1F1"}, {"name": "Jewel Silver", "hex": "#3D627D", "review_status": "pending"}, {"name": "Crisp Dove", "hex": "#6A6B83", "review_status": "pending"}], "best_metals": ["Polished White Gold", "High-Shine Silver"], "makeup_guide": {"foundation": "Cool neutral pink or cool olive", "lip": {"everyday": "Blue berry pink", "bold": "Cool magenta wine"}, "blush": "Cold rose", "eyeshadow": "Blue slate"}, "hair_directions": {"flattering": ["Cool espresso", "Inky violet brown"], "caution": "Orange-gold highlights"}, "inclusive_skin_note": "Compare Frosted Cranberry and Cool Slate-Indigo against electric neon cobalt at equal lighting and crop. On fair skin compare refined cool poise near Frosted Cranberry. On medium and olive skin compare jaw continuity near Cool Slate-Indigo, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip richness and eye clarity near Smoky Twilight Blue at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "True Winter / Cool Winter", "schema_version": 2, "family": "Winter", "extended_core_colors": [{"name": "Crisp Violet", "hex": "#6300AA", "review_status": "pending"}, {"name": "Crisp Iris", "hex": "#3D12AA", "review_status": "pending"}, {"name": "Crisp Raspberry", "hex": "#830071", "review_status": "pending"}, {"name": "Icy Iris", "hex": "#4F33CB", "review_status": "pending"}, {"name": "Crisp Orchid", "hex": "#890053", "review_status": "pending"}, {"name": "Icy Twilight", "hex": "#633BB4", "review_status": "pending"}, {"name": "Icy Orchid", "hex": "#7B005A", "review_status": "pending"}, {"name": "Icy Denim", "hex": "#00437A", "review_status": "pending"}], "accent_colors": [{"name": "Crisp Heather", "hex": "#E1CBFE", "review_status": "pending"}, {"name": "Crisp Berry", "hex": "#DDBCDB", "review_status": "pending"}, {"name": "Crisp Lilac", "hex": "#EEC9F7", "review_status": "pending"}, {"name": "Icy Heather", "hex": "#7B01B4", "review_status": "pending"}, {"name": "Crisp Navy", "hex": "#1328BA", "review_status": "pending"}, {"name": "Crisp Magenta", "hex": "#930086", "review_status": "pending"}, {"name": "Glacial Violet", "hex": "#4E0095", "review_status": "pending"}, {"name": "Crisp Flamingo", "hex": "#8A0045", "review_status": "pending"}], "caution_colors": [{"name": "Gold Ochre", "hex": "#C29935"}, {"name": "Spiced Orange", "hex": "#C36437"}, {"name": "Warm Taupe", "hex": "#AA8B72"}, {"name": "Crisp Honey", "hex": "#8D7A34"}], "runner_up": "True Winter"}, {"season_id": "bright-winter", "season_name": "Bright Winter", "tagline": "Electric cool clarity", "undertone": "Cool-Neutral", "value": "Medium-Light", "chroma": "Electric/Vivid", "core_colors": [{"name": "Neon Rose-Pink", "hex": "#FF2496"}, {"name": "Icy Azure", "hex": "#14A8FF"}, {"name": "Vivid Mint-Emerald", "hex": "#12E098"}, {"name": "Electric Violet", "hex": "#9438FF"}, {"name": "Laser Cherry", "hex": "#FF1F5A"}, {"name": "Icy Electric Aqua", "hex": "#75F8FF"}, {"name": "Neon Turquoise", "hex": "#0AD4E0"}, {"name": "Candy Flamingo-Pink", "hex": "#FF66B5"}, {"name": "Electric Azure", "hex": "#3377FF"}, {"name": "Vivid Orchid-Neon", "hex": "#D640FF"}, {"name": "Laser Lemon-Ice", "hex": "#EAFF70"}, {"name": "Glacial Mint-Ice", "hex": "#B5FFEA"}], "power_neutrals": [{"name": "Bright White", "hex": "#FCFEFF"}, {"name": "Black Ink", "hex": "#101521"}, {"name": "Blue Graphite", "hex": "#343D53"}, {"name": "Midnight Navy", "hex": "#1A2C55"}, {"name": "Silver Blue", "hex": "#91A4BF"}, {"name": "Icy Silver", "hex": "#E3EDF9"}, {"name": "Crisp Platinum", "hex": "#3F6580", "review_status": "pending"}, {"name": "Icy Slate", "hex": "#74758D", "review_status": "pending"}], "best_metals": ["Mirror Silver", "Polished Rhodium"], "makeup_guide": {"foundation": "Cool neutral or neutral olive", "lip": {"everyday": "Clear cool pink", "bold": "Electric blue cherry"}, "blush": "Bright pink", "eyeshadow": "Icy silver graphite"}, "hair_directions": {"flattering": ["Glossy cool brunette", "Clear blue black"], "caution": "Muted golden brown"}, "inclusive_skin_note": "Compare bright blue cherry against clear coral at equal lighting and crop. On fair skin compare cheek and lip definition near Hot Pink. On medium and olive skin compare jaw continuity near Electric Blue, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Clear Emerald at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Bright Winter", "schema_version": 2, "family": "Winter", "extended_core_colors": [{"name": "Icy Berry", "hex": "#FF67D5", "review_status": "pending"}, {"name": "Crisp Capri", "hex": "#00F9FF", "review_status": "pending"}, {"name": "Icy Peacock", "hex": "#56FFD7", "review_status": "pending"}, {"name": "Crisp Grape", "hex": "#DB66FF", "review_status": "pending"}, {"name": "Icy Rose", "hex": "#FF4F94", "review_status": "pending"}, {"name": "Icy Capri", "hex": "#3FEAF7", "review_status": "pending"}, {"name": "Crisp Pool", "hex": "#00E2E5", "review_status": "pending"}, {"name": "Crisp Plum", "hex": "#FF73F2", "review_status": "pending"}], "accent_colors": [{"name": "Glacial Aqua", "hex": "#31C5FF", "review_status": "pending"}, {"name": "Crisp Fuchsia", "hex": "#EE5AE9", "review_status": "pending"}, {"name": "Glacial Peacock", "hex": "#97FFF1", "review_status": "pending"}, {"name": "Icy Magenta", "hex": "#FF4EC0", "review_status": "pending"}, {"name": "Icy Pool", "hex": "#87F0FF", "review_status": "pending"}, {"name": "Jewel Verdigris", "hex": "#91FFD5", "review_status": "pending"}, {"name": "Icy Grape", "hex": "#C063FF", "review_status": "pending"}, {"name": "Glacial Pink", "hex": "#FF317B", "review_status": "pending"}], "caution_colors": [{"name": "Dusty Peach", "hex": "#C89783"}, {"name": "Olive Drab", "hex": "#7A7C4E"}, {"name": "Beige Brown", "hex": "#A78F75"}, {"name": "Soft Mauve", "hex": "#A58497"}], "runner_up": "True Winter"}, {"season_id": "deep-winter", "season_name": "Deep Winter", "tagline": "Inky cool richness", "undertone": "Cool-Neutral", "value": "Deep", "chroma": "Inky/Nocturnal", "core_colors": [{"name": "Crisp Blush", "hex": "#450A24"}, {"name": "Obsidian Sapphire", "hex": "#0D1740"}, {"name": "Crisp Verdigris", "hex": "#052E24"}, {"name": "Nocturnal Aubergine", "hex": "#250C33"}, {"name": "Icy Blush", "hex": "#581833"}, {"name": "Midnight Teal", "hex": "#072833"}, {"name": "Darkest Fuchsia-Plum", "hex": "#3F0C33"}, {"name": "Blackberry Ink", "hex": "#2E0F2E"}, {"name": "Crisp Jade", "hex": "#123430"}, {"name": "Deepest Damsel", "hex": "#481E36"}, {"name": "Night Indigo", "hex": "#1E143D"}, {"name": "Deep Royal Navy", "hex": "#18275A"}], "power_neutrals": [{"name": "Ice White", "hex": "#F2F6FC"}, {"name": "Black Onyx", "hex": "#10101B"}, {"name": "Storm Charcoal", "hex": "#353745"}, {"name": "Dark Navy", "hex": "#1D2843"}, {"name": "Crisp Slate", "hex": "#493644"}, {"name": "Crisp Ash", "hex": "#827986"}, {"name": "Muted Silver", "hex": "#496F8A", "review_status": "pending"}, {"name": "Crisp Mist-Grey", "hex": "#83A7C5", "review_status": "pending"}], "best_metals": ["Polished White Gold", "Dark Gunmetal"], "makeup_guide": {"foundation": "Cool neutral or cool olive", "lip": {"everyday": "Cool plum rose", "bold": "Black cherry wine"}, "blush": "Deep muted berry", "eyeshadow": "Smoky plum charcoal"}, "hair_directions": {"flattering": ["Cool dark chocolate", "Blackberry highlights"], "caution": "Bright golden copper"}, "inclusive_skin_note": "Compare deep blue emerald against dark olive pine at equal lighting and crop. On fair skin compare cheek and lip definition near Black Cherry. On medium and olive skin compare jaw continuity near Midnight Sapphire, testing olive independently of warm or cool direction. On warm brown and deep skin compare lip definition and facial detail near Deep Blue Emerald at unchanged exposure. Any skin depth can fit this season.", "crosswalk_12": "Deep Winter", "schema_version": 2, "family": "Winter", "extended_core_colors": [{"name": "Jewel Blush", "hex": "#34021D", "review_status": "pending"}, {"name": "Crisp Cobalt", "hex": "#0D0C41", "review_status": "pending"}, {"name": "Glacial Spruce", "hex": "#001F16", "review_status": "pending"}, {"name": "Crisp Lavender", "hex": "#300136", "review_status": "pending"}, {"name": "Glacial Cerise", "hex": "#380014", "review_status": "pending"}, {"name": "Glacial Capri", "hex": "#061C22", "review_status": "pending"}, {"name": "Glacial Magenta", "hex": "#290B1F", "review_status": "pending"}, {"name": "Glacial Grape", "hex": "#210E24", "review_status": "pending"}], "accent_colors": [{"name": "Icy Seafoam", "hex": "#002321", "review_status": "pending"}, {"name": "Icy Raspberry", "hex": "#2E0023", "review_status": "pending"}, {"name": "Glacial Heather", "hex": "#1E073D", "review_status": "pending"}, {"name": "Crisp Lapis", "hex": "#001751", "review_status": "pending"}, {"name": "Icy Flamingo", "hex": "#4F001E", "review_status": "pending"}, {"name": "Crisp Periwinkle", "hex": "#15102D", "review_status": "pending"}, {"name": "Dark Verdigris", "hex": "#162C23", "review_status": "pending"}, {"name": "Crisp Amethyst", "hex": "#301648", "review_status": "pending"}], "caution_colors": [{"name": "Golden Camel", "hex": "#C69C62"}, {"name": "Dusty Ochre", "hex": "#B8A052"}, {"name": "Warm Peach", "hex": "#F5B292"}, {"name": "Rust Orange", "hex": "#B86131"}], "runner_up": "Cool Winter"}];
 const TIE_BREAKERS = [["True Spring", "Warm Spring", "Fresh clear coral & bright aqua vs. rich spiced pumpkin & olive-lime"], ["True Summer", "Cool Summer", "Powdery dusty rose & misty sky vs. crisp sea-teal & cornflower"], ["True Autumn", "Warm Autumn", "Earthy classic rust & forest moss vs. sunlit honey-gold & saffron wheat"], ["True Winter", "Cool Winter", "Pure primary blue-red & cobalt vs. royal amethyst & glacial lilac"], ["Deep Autumn", "Deep Winter", "Warm espresso oxblood & mustard-bronze vs. cool obsidian sapphire & plum"], ["Soft Autumn", "Soft Summer", "Warm-neutral clay rose & sage vs. cool-smoky mauve & stormy slate"], ["Warm Spring", "Warm Autumn", "Deep marigold & warm turquoise vs. sunlit honey-gold & harvest chartreuse"], ["True Summer", "True Winter", "Soft powdery rose & misty blue vs. high-contrast pure blue-red & cobalt"], ["Light Spring", "Light Summer", "Airy pastel peach & cream jonquil vs. delicate chiffon rose & baby sky"], ["Bright Spring", "Bright Winter", "Warm clear coral & daffodil vs. cool neon rose-pink & electric cyan"]];
@@ -392,6 +443,18 @@ let state = {
   closetPendingFiles: null,
   closetRunning: false,
   closetCancel: false,
+  consistencySlots: [
+    { label: '1. Window daylight', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null },
+    { label: '2. Different room or time of day', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null },
+    { label: '3. Outdoor shade (or any third light)', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null }
+  ],
+  consistencyKeepNote: '',
+  passportSize: '1080x1350',
+  passportIncludePhoto: false,
+  revealCompareSeason: '',
+  revealShowName: true,
+  revealPrivacyCrop: false,
+  revealShowSwatches: false,
   seasonChosenOnce: false,
   zoom: 1, panX: 0, panY: 0
 };
@@ -409,7 +472,7 @@ if (resultsStore) {
 try {
   const qp = new URLSearchParams(window.location.search);
   const reqTool = qp.get('tool');
-  if (reqTool && ['undertone', 'inclusive', 'seasons', 'tiebreakers', 'settle', 'match', 'mypalette', 'closet'].includes(reqTool)) {
+  if (reqTool && ['undertone', 'inclusive', 'seasons', 'tiebreakers', 'settle', 'consistency', 'match', 'mypalette', 'closet'].includes(reqTool)) {
     state.tab = reqTool;
   }
 } catch (_) {}
@@ -949,6 +1012,7 @@ function render() {
         <div class="season-nav-row">
           <button type="button" class="btn btn-secondary btn-sm" id="prevSeasonBtn">&larr; Prev</button>
           <button type="button" class="btn btn-gold btn-sm" id="inlineSaveCardBtn">Save ${s.season_name} Card (PNG)</button>
+          ${`<button type="button" class="btn btn-gold btn-sm" id="createRevealSeasonsBtn" ${(state.imgSrc && state.imgSrc !== DEMO_SVG && getActiveSavedSeasonRecord()) ? '' : 'disabled title="Upload a selfie and save a season first to create your Reveal Video"'}>&#127916; Create Reveal Video</button>`}
           <button type="button" class="btn btn-secondary btn-sm" id="nextSeasonBtn">Next &rarr;</button>
         </div>
         <div class="season-info">
@@ -982,6 +1046,7 @@ function render() {
       state.seasonIdx = (state.seasonIdx + 1) % SEASONS.length; state.seasonChosenOnce = true; updatePersistentBar(); render();
     });
     document.getElementById('inlineSaveCardBtn').addEventListener('click', () => { document.getElementById('downloadCardBtn').click(); });
+    if (document.getElementById('createRevealSeasonsBtn')) { document.getElementById('createRevealSeasonsBtn').addEventListener('click', () => openRevealModal()); }
     document.getElementById('jumpTieBtn').addEventListener('click', () => {
       const idx = TIE_BREAKERS.findIndex(p => (p[0] === s.season_name && p[1] === s.runner_up) || (p[1] === s.season_name && p[0] === s.runner_up));
       if (idx >= 0) state.tieIdx = idx;
@@ -1022,12 +1087,14 @@ function render() {
         </div>
       </div>`;
     tabContent.innerHTML = `
-      <div class="pill-row">${pills}</div>
-      <p style="font-size:13px;color:var(--espresso);text-align:center;margin:0 0 8px;"><strong>Compare side by side:</strong> ${pair[2]}</p>
-      ${settleBtn}
-      <div class="split-grid">
-        ${cardHTML(sA, 'splitA')}
-        ${cardHTML(sB, 'splitB')}
+      <div id="mainStage">
+        <div class="pill-row">${pills}</div>
+        <p style="font-size:13px;color:var(--espresso);text-align:center;margin:0 0 8px;"><strong>Compare side by side:</strong> ${pair[2]}</p>
+        ${settleBtn}
+        <div class="split-grid">
+          ${cardHTML(sA, 'splitA')}
+          ${cardHTML(sB, 'splitB')}
+        </div>
       </div>`;
     tabContent.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { state.tieIdx = +b.dataset.t; render(); }));
     tabContent.querySelectorAll('[data-choose]').forEach(b => b.addEventListener('click', () => selectWinner(b.dataset.choose)));
@@ -1041,6 +1108,8 @@ function render() {
     attachStageInteractions(document.getElementById('splitB'));
   } else if (state.tab === 'settle' && FEATURES.settle_it) {
     renderSettleIt();
+  } else if (state.tab === 'consistency' && FEATURES.consistency_check) {
+    renderConsistencyCheck();
   } else if (state.tab === 'match' && FEATURES.colour_match) {
     renderColourMatch();
   } else if (state.tab === 'mypalette' && FEATURES.saved_results) {
@@ -1461,6 +1530,342 @@ function renderColourMatch() {
 }
 
 // ---------------------------------------------------------------------------
+// Feature B: Consistency Check ("Trust Score" across 2–3 lighting setups)
+// ---------------------------------------------------------------------------
+function getActiveSavedSeasonRecord() {
+  const all = resultsStore ? resultsStore.loadAll() : [];
+  if (all.length > 0) {
+    return all.find(r => r.id === state.activeSavedId) || all[0];
+  }
+  if (sharedStore) {
+    const p = sharedStore.loadProfile().profile;
+    if (p && p.colour && p.colour.primarySeason) {
+      const sObj = SEASONS.find(x => x.season_name === p.colour.primarySeason);
+      if (sObj) {
+        return {
+          id: p.colour.resultId || 'profile-active',
+          season: sObj.season_name,
+          runnerUp: p.colour.alternativeSeason || sObj.runner_up,
+          confidence: p.colour.confidence || 'Leaning',
+          createdAt: p.updatedAt || new Date().toISOString()
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function resetSingleConsistencySlot(idx) {
+  const labels = [
+    '1. Window daylight',
+    '2. Different room or time of day',
+    '3. Outdoor shade (or any third light)'
+  ];
+  const prev = state.consistencySlots[idx];
+  if (prev && prev.previewCv) { prev.previewCv.width = 0; prev.previewCv.height = 0; }
+  state.consistencySlots[idx] = {
+    label: labels[idx] || ('Slot ' + (idx + 1)),
+    w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek',
+    cheekPt: null, refPt: null, castLevel: 'unmeasured',
+    castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null
+  };
+}
+
+function recomputeConsistencySlot(idx) {
+  const sl = state.consistencySlots[idx];
+  if (!sl || !sl.rgba || !sl.w || !sl.h) return;
+  sl.gains = [1, 1, 1];
+  sl.castLevel = 'unmeasured';
+  sl.castFixApplied = false;
+  if (sl.refPt) {
+    const refLin = GlowStudioV2.computePatchLinearMean(sl.rgba, sl.w, sl.h, sl.refPt.x, sl.refPt.y, 9);
+    const ev = GlowStudioV2.evaluateReferencePatch(refLin, THRESHOLDS);
+    if (ev.valid && !ev.noFixNeeded) {
+      sl.gains = ev.gains;
+      sl.castLevel = ev.castLevel;
+      sl.castFixApplied = true;
+    } else if (ev.valid && ev.noFixNeeded) {
+      sl.castLevel = 'low';
+    } else {
+      sl.castLevel = 'invalid';
+    }
+  }
+  if (sl.cheekPt) {
+    const rawLin = GlowStudioV2.computePatchLinearMean(sl.rgba, sl.w, sl.h, sl.cheekPt.x, sl.cheekPt.y, 9);
+    const adjLin = [
+      Math.max(0, Math.min(1, rawLin[0] * sl.gains[0])),
+      Math.max(0, Math.min(1, rawLin[1] * sl.gains[1])),
+      Math.max(0, Math.min(1, rawLin[2] * sl.gains[2]))
+    ];
+    const skinLab = GlowColor.xyzToLab(GlowColor.linearRgbToXyz(adjLin));
+    const ranked = GlowStudioV2.rankSeasonsForColour(skinLab, SEASONS);
+    sl.skinLab = skinLab;
+    sl.season = ranked[0].season_name;
+    sl.family = GlowViral.seasonFamily(sl.season);
+  } else {
+    sl.skinLab = null; sl.season = null; sl.family = null;
+  }
+}
+
+function paintConsistencySlotCanvas(idx) {
+  const cv = document.getElementById('consCanvas_' + idx);
+  const sl = state.consistencySlots[idx];
+  if (!cv || !sl) return;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#EAE2D6';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  if (sl.previewCv && sl.w > 0 && sl.h > 0) {
+    ctx.drawImage(sl.previewCv, 0, 0, cv.width, cv.height);
+    if (sl.cheekPt) {
+      const cx = (sl.cheekPt.x / sl.w) * cv.width;
+      const cy = (sl.cheekPt.y / sl.h) * cv.height;
+      ctx.strokeStyle = '#1E1E1E'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (sl.refPt) {
+      const rx = (sl.refPt.x / sl.w) * cv.width;
+      const ry = (sl.refPt.y / sl.h) * cv.height;
+      ctx.strokeStyle = '#C8A97E'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(rx - 6, ry - 6, 12, 12);
+    }
+  } else {
+    ctx.fillStyle = '#4A423B';
+    ctx.font = '600 13px "DM Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Upload photo ' + (idx + 1), cv.width / 2, cv.height / 2);
+    ctx.textAlign = 'start';
+  }
+}
+
+function renderConsistencyCheck() {
+  if (!window.GlowViral) return;
+  const activeRec = getActiveSavedSeasonRecord();
+  if (!activeRec) {
+    tabContent.innerHTML = `
+      <div id="mainStage" style="max-width:680px;margin:0 auto;">
+        <div class="shortlist-box" style="text-align:center;padding:20px;">
+          <h2 style="font-family:'Playfair Display',Georgia,serif;margin:0 0 8px;font-size:20px;">Consistency Check (Trust Score)</h2>
+          <p style="margin:0 0 12px;color:var(--espresso);">Save a season first (Tab 3 or Settle-It), then come back.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="consGoTab3Btn">Go to Tab 3: All 16 Seasons &rarr;</button>
+            ${FEATURES.settle_it ? `<button type="button" class="btn btn-secondary" id="consGoSettleBtn">Go to Settle-It &rarr;</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('consGoTab3Btn').addEventListener('click', () => activateTab('seasons', true));
+    if (document.getElementById('consGoSettleBtn')) {
+      document.getElementById('consGoSettleBtn').addEventListener('click', () => activateTab('settle', true));
+    }
+    return;
+  }
+
+  const savedCheck = sharedStore ? sharedStore.loadConsistency().consistency : null;
+  const readySlots = state.consistencySlots.filter(s => s.season && s.skinLab);
+
+  const slotsHtml = state.consistencySlots.map((sl, idx) => `
+    <div style="background:var(--bg);border:1px solid var(--sand);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+      <strong style="font-size:13px;">${sl.label}</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <label class="btn btn-secondary btn-sm" for="consFile_${idx}" tabindex="0">Upload Photo ${idx + 1}</label>
+        <input type="file" id="consFile_${idx}" data-cons-file="${idx}" accept="image/*" capture="user" hidden>
+        <button type="button" class="btn btn-secondary btn-sm" id="consRetake_${idx}" data-cons-retake="${idx}" ${sl.rgba ? '' : 'disabled'}>Retake slot</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" role="group" aria-label="Sampling target for slot ${idx + 1}">
+        <button type="button" class="pill ${sl.target === 'cheek' ? 'active' : ''}" id="consModeCheek_${idx}" data-cons-mode="${idx}:cheek">1. Cheek Skin</button>
+        <button type="button" class="pill ${sl.target === 'ref' ? 'active' : ''}" id="consModeRef_${idx}" data-cons-mode="${idx}:ref">2. White Paper (Optional)</button>
+      </div>
+      <canvas id="consCanvas_${idx}" width="180" height="180" tabindex="0" aria-label="Slot ${idx + 1} photo canvas. Click to sample ${sl.target === 'cheek' ? 'cheek skin' : 'white reference'}." style="border:1.5px solid var(--gold);border-radius:10px;cursor:crosshair;background:#EAE2D6;align-self:center;"></canvas>
+      <div style="font-size:12px;color:var(--espresso);min-height:34px;" id="consSlotMeta_${idx}">
+        ${sl.season ? `<strong>${sl.season}</strong> (${sl.family}) · Cast: ${sl.castLevel}${sl.castFixApplied ? ' (fixed)' : ''}` : (sl.rgba ? 'Tap cheek skin on canvas above (and optional white paper).' : 'No photo in this slot yet.')}
+      </div>
+    </div>`).join('');
+
+  const resultHtml = savedCheck ? `
+    <div class="shortlist-box" id="consistencyResultCard" style="background:var(--white);border:2px solid var(--gold);margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--espresso);font-weight:700;">Lighting Consistency Result (${savedCheck.n} Setups)</div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;" id="trustScoreHeadline">Trust Score: ${savedCheck.trustScore}/100 · ${savedCheck.label}</div>
+        </div>
+        <span style="font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--sand);font-weight:700;">Stable Direction: ${savedCheck.stableSeason}</span>
+      </div>
+      <p style="font-size:13px;color:var(--espresso);margin:8px 0;">
+        Across ${savedCheck.n} lighting conditions, your season family matched <strong>${Math.round(savedCheck.familyAgreement * 100)}%</strong> of the time and exact sub-season matched <strong>${Math.round(savedCheck.seasonAgreement * 100)}%</strong> (max skin lighting spread: <strong>${savedCheck.spreadDe2000} ΔE2000</strong>).
+      </p>
+      <div style="overflow-x:auto;margin:8px 0;">
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+          <thead><tr style="background:var(--sand);text-align:left;"><th style="padding:6px 8px;">Lighting Slot</th><th style="padding:6px 8px;">Season</th><th style="padding:6px 8px;">Family</th><th style="padding:6px 8px;">Cast Level</th></tr></thead>
+          <tbody>
+            ${savedCheck.slots.map(r => `<tr style="border-bottom:1px solid var(--sand);"><td style="padding:6px 8px;">${r.label.replace(/</g,'&lt;')}</td><td style="padding:6px 8px;"><strong>${r.season}</strong></td><td style="padding:6px 8px;">${r.family}</td><td style="padding:6px 8px;">${r.castLevel}${r.castFixApplied ? ' (fixed)' : ''}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${savedCheck.stableSeason !== activeRec.season ? `
+        <div style="background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <span style="font-size:13px;">Your check leaned toward <strong>${savedCheck.stableSeason}</strong> (current saved season: <strong>${activeRec.season}</strong>).</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="useStableSeasonBtn">Use ${savedCheck.stableSeason} as my season</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="keepCurrentSeasonBtn">Keep my current season</button>
+          </div>
+        </div>` : ''}
+      ${state.consistencyKeepNote ? `<div style="font-size:12.5px;font-weight:600;color:var(--espresso);margin:4px 0;">${state.consistencyKeepNote}</div>` : ''}
+      <p style="font-size:12px;color:var(--espresso);margin:8px 0 0;">Consistency means your photos agree with each other; it does not guarantee accuracy.</p>
+    </div>` : '';
+
+  tabContent.innerHTML = `
+    <div id="mainStage" style="max-width:780px;margin:0 auto;">
+      <details class="photo-tool" style="margin-top:0;margin-bottom:10px;">
+        <summary>How Consistency Check (Trust Score) works &amp; privacy</summary>
+        <div class="tool-inner">
+          Upload 2 or 3 filter-free selfies taken in different natural or room lights. Tap your cheek skin (and optionally a white collar or paper edge to reduce bulb cast). Everything runs in device RAM and photos are never stored or uploaded.
+        </div>
+      </details>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;">
+        ${slotsHtml}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;">
+        <span style="font-size:12.5px;color:var(--espresso);">Active season: <strong>${activeRec.season}</strong> · Completed slots: <strong>${readySlots.length}/3</strong> (min 2)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="calcTrustScoreBtn" ${readySlots.length >= 2 ? '' : 'disabled'}>Calculate Trust Score</button>
+          <button type="button" class="btn btn-secondary" id="clearConsistencyBtn">Clear check</button>
+        </div>
+      </div>
+      ${resultHtml}
+    </div>`;
+
+  for (let i = 0; i < 3; i++) { paintConsistencySlotCanvas(i); }
+
+  tabContent.querySelectorAll('[data-cons-file]').forEach(inp => inp.addEventListener('change', async (e) => {
+    const idx = +inp.dataset.consFile;
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const loadImg = () => new Promise((resolve, reject) => {
+      const u = URL.createObjectURL(f);
+      const im = new Image();
+      im.onload = () => { URL.revokeObjectURL(u); resolve(im); };
+      im.onerror = (err) => { URL.revokeObjectURL(u); reject(err); };
+      im.src = u;
+    });
+    try {
+      const im = await loadImg();
+      const nw = im.naturalWidth || im.width || 240;
+      const nh = im.naturalHeight || im.height || 240;
+      const scale = Math.min(1, 1280 / Math.max(nw, nh));
+      const sw = Math.max(16, Math.round(nw * scale));
+      const sh = Math.max(16, Math.round(nh * scale));
+      const off = document.createElement('canvas');
+      off.width = sw; off.height = sh;
+      const octx = off.getContext('2d');
+      octx.drawImage(im, 0, 0, sw, sh);
+      const rgba = octx.getImageData(0, 0, sw, sh).data;
+      const prevCv = document.createElement('canvas');
+      prevCv.width = 180; prevCv.height = 180;
+      prevCv.getContext('2d').drawImage(off, 0, 0, 180, 180);
+      off.width = 0; off.height = 0;
+      resetSingleConsistencySlot(idx);
+      const sl = state.consistencySlots[idx];
+      sl.w = sw; sl.h = sh; sl.rgba = rgba; sl.previewCv = prevCv;
+      render();
+      announce(`Loaded photo into consistency slot ${idx + 1}. Tap cheek skin to sample.`);
+    } catch (_) {
+      announce('Could not decode photo for consistency slot.');
+    }
+  }));
+
+  tabContent.querySelectorAll('[data-cons-mode]').forEach(btn => btn.addEventListener('click', () => {
+    const [idxStr, mode] = btn.dataset.consMode.split(':');
+    state.consistencySlots[+idxStr].target = mode;
+    render();
+  }));
+
+  tabContent.querySelectorAll('[data-cons-retake]').forEach(btn => btn.addEventListener('click', () => {
+    const idx = +btn.dataset.consRetake;
+    resetSingleConsistencySlot(idx);
+    render();
+    announce(`Cleared slot ${idx + 1}.`);
+  }));
+
+  for (let idx = 0; idx < 3; idx++) {
+    const cv = document.getElementById('consCanvas_' + idx);
+    if (!cv) continue;
+    const sampleAt = (normX, normY) => {
+      const sl = state.consistencySlots[idx];
+      if (!sl || !sl.rgba) return;
+      const px = Math.max(0, Math.min(sl.w - 1, Math.round(normX * sl.w)));
+      const py = Math.max(0, Math.min(sl.h - 1, Math.round(normY * sl.h)));
+      if (sl.target === 'ref') sl.refPt = { x: px, y: py };
+      else sl.cheekPt = { x: px, y: py };
+      recomputeConsistencySlot(idx);
+      render();
+      announce(sl.season ? `Slot ${idx + 1} sampled: ${sl.season}` : `Slot ${idx + 1} reference sampled.`);
+    };
+    cv.addEventListener('click', (e) => {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      sampleAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    cv.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        sampleAt(0.5, 0.5);
+      }
+    });
+  }
+
+  document.getElementById('calcTrustScoreBtn').addEventListener('click', () => {
+    const ready = state.consistencySlots.filter(s => s.season && s.skinLab).map(s => ({
+      label: s.label,
+      season: s.season,
+      family: s.family,
+      lab: s.skinLab,
+      castLevel: s.castLevel,
+      castFixApplied: s.castFixApplied
+    }));
+    if (ready.length < 2) return;
+    const computed = GlowViral.computeTrustScore(ready, THRESHOLDS, activeRec.season);
+    computed.createdAt = new Date().toISOString();
+    state.consistencyKeepNote = '';
+    if (sharedStore) sharedStore.saveConsistency(computed);
+    render();
+    announce(`Trust Score ${computed.trustScore} out of 100: ${computed.label}.`);
+  });
+
+  document.getElementById('clearConsistencyBtn').addEventListener('click', () => {
+    for (let i = 0; i < 3; i++) resetSingleConsistencySlot(i);
+    state.consistencyKeepNote = '';
+    if (sharedStore) sharedStore.clearConsistency();
+    render();
+    announce('Consistency check cleared.');
+  });
+
+  if (document.getElementById('useStableSeasonBtn') && savedCheck) {
+    document.getElementById('useStableSeasonBtn').addEventListener('click', () => {
+      const sObj = SEASONS.find(s => s.season_name === savedCheck.stableSeason) || SEASONS[0];
+      const idx = SEASONS.indexOf(sObj);
+      if (idx >= 0) { state.seasonIdx = idx; state.seasonChosenOnce = true; updatePersistentBar(); }
+      saveResultRecord({
+        season: sObj.season_name,
+        runnerUp: sObj.runner_up,
+        confidence: savedCheck.trustScore >= 80 ? 'Clear' : 'Leaning',
+        method: 'manual',
+        candidates: [sObj.season_name, sObj.runner_up],
+        votes: { A: 1, B: 0, tie: 0 },
+        note: `Updated from Consistency Check (Trust Score ${savedCheck.trustScore})`
+      });
+    });
+  }
+  if (document.getElementById('keepCurrentSeasonBtn')) {
+    document.getElementById('keepCurrentSeasonBtn').addEventListener('click', () => {
+      state.consistencyKeepNote = `Kept ${activeRec.season} as your active direction.`;
+      render();
+      announce(state.consistencyKeepNote);
+    });
+  }
+}
+
+// ---------------------------------------------------------------------------
 // F7: Saved Results & My Palette PDF / Image Export
 // ---------------------------------------------------------------------------
 function renderMyPalette() {
@@ -1474,7 +1879,7 @@ function renderMyPalette() {
   const activeSeason = activeRec ? (SEASONS.find(s => s.season_name === activeRec.season) || SEASONS[state.seasonIdx]) : SEASONS[state.seasonIdx];
 
   const listHTML = all.length === 0
-    ? `<div class="shortlist-box">No saved results yet. Choose a season in Tab 3 or complete Settle-It in Tab 5, then click <strong>Save to My Palette</strong>.</div>`
+    ? `<div class="shortlist-box">No saved results yet. Save a season first (Tab 3 or Settle-It), then come back. <div style="margin-top:8px;"><button type="button" class="btn btn-gold btn-sm" id="myPaletteGoTab3Btn">Go to Tab 3: All 16 Seasons &rarr;</button></div></div>`
     : `<div class="no-print" style="margin-bottom:14px;">
         ${all.map(r => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border:1px solid var(--sand);border-radius:8px;margin-bottom:6px;">
           <div><strong>${r.season}</strong> (Runner-up: ${r.runnerUp} · ${r.confidence}) <span style="font-size:12px;color:var(--espresso);">${r.createdAt.slice(0,10)}${r.note ? ' · ' + r.note.replace(/</g,'&lt;') : ''}</span></div>
@@ -1514,6 +1919,8 @@ function renderMyPalette() {
             </label>
             <button type="button" class="btn btn-gold btn-sm" id="savePalettePdfBtn">Save as PDF</button>
             <button type="button" class="btn btn-sm" id="savePaletteImgBtn">Save as Image (PNG)</button>
+            ${`<button type="button" class="btn btn-gold btn-sm" id="createPassportStudioBtn" ${getActiveSavedSeasonRecord() ? '' : 'disabled title="Save a season first (Tab 3 or Settle-It), then come back."'}>&#129706; Create Colour Passport</button>`}
+            ${`<button type="button" class="btn btn-gold btn-sm" id="createRevealPaletteBtn" ${(state.imgSrc && state.imgSrc !== DEMO_SVG && getActiveSavedSeasonRecord()) ? '' : 'disabled title="Upload a selfie and save a season first to create your Reveal Video"'}>&#127916; Create Reveal Video</button>`}
             <a class="btn btn-secondary btn-sm" href="../blueprint/?season=${encodeURIComponent(activeSeason.season_name)}">Open Colour &amp; Beauty Blueprint &rarr;</a>
             <a class="btn btn-secondary btn-sm" href="../app/#reportSection">Personal Report &rarr;</a>
           </div>
@@ -1584,6 +1991,11 @@ function renderMyPalette() {
   document.getElementById('savePaletteImgBtn').addEventListener('click', () => {
     exportFullPalettePng(activeSeason, activeRec);
   });
+  if (document.getElementById('myPaletteGoTab3Btn')) {
+    document.getElementById('myPaletteGoTab3Btn').addEventListener('click', () => activateTab('seasons', true));
+  }
+  if (document.getElementById('createPassportStudioBtn')) { document.getElementById('createPassportStudioBtn').addEventListener('click', () => openPassportModal()); }
+  if (document.getElementById('createRevealPaletteBtn')) { document.getElementById('createRevealPaletteBtn').addEventListener('click', () => openRevealModal()); }
 }
 
 function exportFullPalettePng(s, rec) {
@@ -1891,6 +2303,378 @@ function closeModal() {
   const modal = document.getElementById('saveModal');
   modal.classList.remove('open');
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
+}
+
+// ---------------------------------------------------------------------------
+// Feature C (Colour Passport) & Feature A (9:16 Drape Reveal Video + Fallback)
+// ---------------------------------------------------------------------------
+
+let activePassportUrl = null;
+let activePassportTimer = null;
+let activePassportFile = null;
+
+function revokePassportUrl() {
+  if (activePassportTimer) { clearTimeout(activePassportTimer); activePassportTimer = null; }
+  if (activePassportUrl) { URL.revokeObjectURL(activePassportUrl); activePassportUrl = null; }
+  activePassportFile = null;
+}
+
+async function renderPassportIntoModal() {
+  if (!FEATURES.colour_passport || !window.GlowViral) return;
+  const rec = getActiveSavedSeasonRecord();
+  if (!rec) return;
+  const sObj = SEASONS.find(s => s.season_name === rec.season) || SEASONS[0];
+  const gObj = SEASON_GUIDES[sObj.season_name];
+  const metals = (gObj && gObj.gems_accessories && gObj.gems_accessories.metal_finishes) ? gObj.gems_accessories.metal_finishes : sObj.best_metals;
+  const cons = sharedStore ? sharedStore.loadConsistency().consistency : null;
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
+
+  let photoImg = null;
+  if (state.passportIncludePhoto && state.imgSrc && state.imgSrc !== DEMO_SVG) {
+    photoImg = await new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = state.imgSrc;
+    });
+  }
+
+  const cv = document.createElement('canvas');
+  GlowViral.renderColourPassportCanvas(cv, {
+    size: state.passportSize,
+    seasonObj: sObj,
+    runnerUp: rec.runnerUp,
+    confidence: rec.confidence,
+    consistency: cons,
+    archetypes: PASSPORT_ARCHETYPES,
+    metals,
+    brandUpper: BRAND_UPPER,
+    editionUpper: EDITION_UPPER,
+    photoImage: photoImg
+  });
+
+  const blob = await new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+  cv.width = 0; cv.height = 0;
+  if (!blob) return;
+
+  revokePassportUrl();
+  activePassportUrl = URL.createObjectURL(blob);
+  const tag = state.passportSize === '1080x1920' ? '9x16' : '4x5';
+  const fname = `capsule-glow-passport-${GlowViral.seasonSlug(sObj.season_name)}-${tag}.png`;
+  try {
+    activePassportFile = new File([blob], fname, { type: 'image/png' });
+  } catch (_) {
+    activePassportFile = null;
+  }
+
+  const imgEl = document.getElementById('passportPreviewImg');
+  const dlEl = document.getElementById('downloadPassportLink');
+  const shEl = document.getElementById('sharePassportBtn');
+  if (imgEl) imgEl.src = activePassportUrl;
+  if (dlEl) { dlEl.href = activePassportUrl; dlEl.download = fname; }
+  if (shEl) {
+    const canSh = Boolean(activePassportFile && navigator.canShare && navigator.share && navigator.canShare({ files: [activePassportFile] }));
+    shEl.style.display = canSh ? 'inline-flex' : 'none';
+  }
+  activePassportTimer = setTimeout(revokePassportUrl, 60000);
+}
+
+function openPassportModal() {
+  const modal = document.getElementById('passportModal');
+  if (!modal || !getActiveSavedSeasonRecord()) return;
+  lastFocusedBeforeModal = document.activeElement;
+  modal.classList.add('open');
+  renderPassportIntoModal();
+  announce('Colour Passport ready.');
+}
+
+function closePassportModal() {
+  const modal = document.getElementById('passportModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  revokePassportUrl();
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
+}
+
+if (FEATURES.colour_passport && document.getElementById('passportModal')) {
+  document.querySelectorAll('[data-pass-size]').forEach(btn => btn.addEventListener('click', () => {
+    state.passportSize = btn.dataset.passSize;
+    document.querySelectorAll('[data-pass-size]').forEach(x => x.classList.toggle('active', x === btn));
+    renderPassportIntoModal();
+  }));
+  document.getElementById('passIncludePhotoChk').addEventListener('change', (e) => {
+    state.passportIncludePhoto = e.target.checked;
+    renderPassportIntoModal();
+  });
+  document.getElementById('sharePassportBtn').addEventListener('click', async () => {
+    if (activePassportFile && navigator.share) {
+      try { await navigator.share({ files: [activePassportFile], title: 'My Colour Passport' }); } catch (_) {}
+    }
+  });
+  document.getElementById('closePassportModalBtn').addEventListener('click', closePassportModal);
+  document.getElementById('passportModal').addEventListener('click', (e) => { if (e.target.id === 'passportModal') closePassportModal(); });
+}
+
+let activeRevealUrls = [];
+let activeRevealTimer = null;
+let activeRevealCancelFn = null;
+
+function revokeRevealUrls() {
+  if (activeRevealTimer) { clearTimeout(activeRevealTimer); activeRevealTimer = null; }
+  activeRevealUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+  activeRevealUrls = [];
+}
+
+async function loadScaledRevealBitmap(srcUrl) {
+  const im = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = srcUrl;
+  });
+  const nw = im.naturalWidth || im.width || 480;
+  const nh = im.naturalHeight || im.height || 480;
+  const sc = Math.min(1, 1080 / Math.max(1, nw));
+  const tw = Math.max(32, Math.round(nw * sc));
+  const th = Math.max(32, Math.round(nh * sc));
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bmp = await createImageBitmap(im, { resizeWidth: tw, resizeHeight: th });
+      return { source: bmp, close: () => { try { bmp.close(); } catch (_) {} } };
+    } catch (_) {}
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = tw; tmp.height = th;
+  tmp.getContext('2d').drawImage(im, 0, 0, tw, th);
+  return { source: tmp, close: () => { tmp.width = 0; tmp.height = 0; } };
+}
+
+async function runRevealGeneration() {
+  if (!FEATURES.drape_reveal || !window.GlowViral) return;
+  if (activeRevealCancelFn) activeRevealCancelFn();
+  revokeRevealUrls();
+
+  const rec = getActiveSavedSeasonRecord();
+  if (!rec || !state.imgSrc || state.imgSrc === DEMO_SVG) return;
+  const yourS = SEASONS.find(s => s.season_name === rec.season) || SEASONS[0];
+  const compSel = document.getElementById('revealCompareSelect');
+  const compName = (compSel && compSel.value) || GlowViral.pickCompareSeason(SEASONS, yourS.season_name);
+  const compS = SEASONS.find(s => s.season_name === compName) || SEASONS.find(s => s.season_name !== yourS.season_name);
+
+  const showName = document.getElementById('revealShowNameChk').checked;
+  const privCrop = document.getElementById('revealPrivacyCropChk').checked;
+  const showSw = document.getElementById('revealShowSwatchesChk').checked;
+
+  const progWrap = document.getElementById('revealProgressWrap');
+  const progBar = document.getElementById('revealProgressBar');
+  const progFill = document.getElementById('revealProgressFill');
+  const progTxt = document.getElementById('revealProgressText');
+  const outMount = document.getElementById('revealOutputMount');
+  const cancelBtn = document.getElementById('cancelRevealBtn');
+  outMount.innerHTML = '';
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
+
+  const bmpWrap = await loadScaledRevealBitmap(state.imgSrc);
+  const timeline = GlowViral.buildRevealTimeline({ durationMs: 8000, fps: 30 });
+  const slug = GlowViral.seasonSlug(yourS.season_name);
+  const frameOpts = {
+    yourSeason: yourS,
+    compareSeason: compS,
+    photoSource: bmpWrap.source,
+    showSeasonName: showName,
+    privacyCrop: privCrop,
+    showSwatches: showSw,
+    brandName: BRAND_NAME,
+    brandUpper: BRAND_UPPER
+  };
+
+  const supportedMime = (typeof window.MediaRecorder !== 'undefined' && typeof window.MediaRecorder.isTypeSupported === 'function')
+    ? GlowViral.pickRecorderMime((m) => window.MediaRecorder.isTypeSupported(m))
+    : null;
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext('2d');
+  const canRecordVideo = Boolean(supportedMime && typeof cv.captureStream === 'function');
+
+  if (!canRecordVideo) {
+    const frameSpecs = [
+      { label: 'Split-Screen Reveal (1080x1920)', ms: 4800, fn: `capsule-glow-reveal-${slug}.png` },
+      { label: '1. Title Card', ms: 400, fn: `capsule-glow-reveal-${slug}-1-title.png` },
+      { label: '2. Compare Colour', ms: 1400, fn: `capsule-glow-reveal-${slug}-2-compare.png` },
+      { label: '3. Your Colour', ms: 6300, fn: `capsule-glow-reveal-${slug}-3-yours.png` },
+      { label: '4. Outro', ms: 7500, fn: `capsule-glow-reveal-${slug}-4-outro.png` }
+    ];
+    const items = [];
+    for (const fs of frameSpecs) {
+      GlowViral.renderRevealFrame(ctx, fs.ms, timeline, frameOpts);
+      const b = await new Promise(res => cv.toBlob(res, 'image/png'));
+      if (b) {
+        const u = URL.createObjectURL(b);
+        activeRevealUrls.push(u);
+        items.push({ ...fs, url: u });
+      }
+    }
+    cv.width = 0; cv.height = 0;
+    bmpWrap.close();
+    progWrap.style.display = 'none';
+    if (items.length > 0) {
+      outMount.innerHTML = `
+        <div class="shortlist-box" id="revealFallbackNotice" style="background:#FFF8F6;text-align:left;margin:6px 0;">
+          Video isn't supported on this browser — here are share-ready images instead.
+        </div>
+        <img id="revealFallbackImg" src="${items[0].url}" alt="1080x1920 split-screen drape reveal" style="width:100%;max-height:40vh;object-fit:contain;border-radius:8px;border:1px solid #EAE2D6;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-gold btn-sm" id="downloadRevealBtn" href="${items[0].url}" download="${items[0].fn}">Download Split Reveal PNG</a>
+          ${items.slice(1).map((it, idx) => `<a class="btn btn-secondary btn-sm" href="${it.url}" download="${it.fn}">Frame ${idx + 1}</a>`).join('')}
+        </div>`;
+      activeRevealTimer = setTimeout(revokeRevealUrls, 60000);
+    }
+    announce('Share-ready reveal images generated.');
+    return;
+  }
+
+  progWrap.style.display = 'block';
+  cancelBtn.disabled = false;
+  let cancelled = false;
+  let rafId = null;
+  let tickTimer = null;
+  let safetyTimer = null;
+  const stream = cv.captureStream(30);
+  const chunks = [];
+  let recorder;
+  try {
+    recorder = new MediaRecorder(stream, { mimeType: supportedMime, videoBitsPerSecond: 4000000 });
+  } catch (_) {
+    recorder = new MediaRecorder(stream);
+  }
+
+  const cleanupRecording = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+    stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+    cv.width = 0; cv.height = 0;
+    bmpWrap.close();
+    cancelBtn.disabled = true;
+    activeRevealCancelFn = null;
+  };
+
+  activeRevealCancelFn = () => {
+    cancelled = true;
+    try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+    cleanupRecording();
+    progWrap.style.display = 'none';
+    outMount.innerHTML = '<div style="font-size:12.5px;color:#4A423B;padding:8px;">Reveal generation cancelled and memory released.</div>';
+    announce('Reveal generation cancelled.');
+  };
+
+  recorder.ondataavailable = (ev) => {
+    if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+  };
+
+  recorder.onstop = () => {
+    if (cancelled) return;
+    cleanupRecording();
+    progWrap.style.display = 'none';
+    const finalMime = recorder.mimeType || supportedMime;
+    const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type: finalMime });
+    const url = URL.createObjectURL(blob);
+    activeRevealUrls.push(url);
+    const fname = `capsule-glow-reveal-${slug}.${ext}`;
+    let shareFile = null;
+    try { shareFile = new File([blob], fname, { type: finalMime }); } catch (_) {}
+    const canSh = Boolean(shareFile && navigator.canShare && navigator.share && navigator.canShare({ files: [shareFile] }));
+    const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    outMount.innerHTML = `
+      <video id="revealPreviewVideo" src="${url}" data-mime="${finalMime}" data-bytes="${blob.size}" controls playsinline muted ${reducedMotion ? '' : 'autoplay'} style="width:100%;max-height:42vh;border-radius:8px;border:1px solid #EAE2D6;background:#1E1E1E;margin-bottom:8px;"></video>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        ${canSh ? '<button type="button" class="btn btn-gold" id="shareRevealVideoBtn">Share Video</button>' : ''}
+        <a class="btn btn-gold" id="downloadRevealBtn" href="${url}" download="${fname}">Download Video (.${ext})</a>
+      </div>`;
+    if (canSh && document.getElementById('shareRevealVideoBtn')) {
+      document.getElementById('shareRevealVideoBtn').addEventListener('click', async () => {
+        try { await navigator.share({ files: [shareFile], title: 'My Drape Reveal' }); } catch (_) {}
+      });
+    }
+    activeRevealTimer = setTimeout(revokeRevealUrls, 60000);
+    announce('Drape Reveal video ready.');
+  };
+
+  GlowViral.renderRevealFrame(ctx, 0, timeline, frameOpts);
+  recorder.start(250);
+  const t0 = performance.now();
+
+  const paintStep = () => {
+    if (cancelled) return;
+    const elapsed = performance.now() - t0;
+    const pct = Math.min(100, Math.round((elapsed / timeline.durationMs) * 100));
+    progBar.setAttribute('aria-valuenow', String(pct));
+    progFill.style.width = pct + '%';
+    progTxt.textContent = `Encoding 9:16 reveal on device... ${pct}%`;
+    if (elapsed >= timeline.durationMs) {
+      GlowViral.renderRevealFrame(ctx, timeline.durationMs - 1, timeline, frameOpts);
+      try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+      return;
+    }
+    GlowViral.renderRevealFrame(ctx, elapsed, timeline, frameOpts);
+    const vt = stream.getVideoTracks()[0];
+    if (vt && typeof vt.requestFrame === 'function') { try { vt.requestFrame(); } catch (_) {} }
+  };
+
+  const rafLoop = () => {
+    if (cancelled || recorder.state === 'inactive') return;
+    paintStep();
+    rafId = requestAnimationFrame(rafLoop);
+  };
+  tickTimer = setInterval(paintStep, 33);
+  rafId = requestAnimationFrame(rafLoop);
+
+  safetyTimer = setTimeout(() => {
+    if (!cancelled && recorder.state !== 'inactive') {
+      cancelled = true;
+      try { recorder.stop(); } catch (_) {}
+      cleanupRecording();
+      progWrap.style.display = 'none';
+      outMount.innerHTML = '<div class="shortlist-box" style="border-color:#9E1B32;">Video generation took longer than 30 seconds on this device — please try again with fewer background tabs open.</div>';
+    }
+  }, 30000);
+}
+
+function openRevealModal() {
+  const modal = document.getElementById('revealModal');
+  const rec = getActiveSavedSeasonRecord();
+  if (!modal || !rec || !state.imgSrc || state.imgSrc === DEMO_SVG) return;
+  lastFocusedBeforeModal = document.activeElement;
+  const sel = document.getElementById('revealCompareSelect');
+  const defComp = GlowViral.pickCompareSeason(SEASONS, rec.season);
+  sel.innerHTML = SEASONS.filter(s => s.season_name !== rec.season)
+    .map(s => `<option value="${s.season_name}" ${s.season_name === defComp ? 'selected' : ''}>${s.season_name}</option>`).join('');
+  modal.classList.add('open');
+  runRevealGeneration();
+}
+
+function closeRevealModal() {
+  const modal = document.getElementById('revealModal');
+  if (!modal) return;
+  if (activeRevealCancelFn) activeRevealCancelFn();
+  revokeRevealUrls();
+  modal.classList.remove('open');
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
+}
+
+if (FEATURES.drape_reveal && document.getElementById('revealModal')) {
+  document.getElementById('regenRevealBtn').addEventListener('click', () => runRevealGeneration());
+  document.getElementById('cancelRevealBtn').addEventListener('click', () => { if (activeRevealCancelFn) activeRevealCancelFn(); });
+  document.getElementById('closeRevealModalBtn').addEventListener('click', closeRevealModal);
+  document.getElementById('revealModal').addEventListener('click', (e) => { if (e.target.id === 'revealModal') closeRevealModal(); });
 }
 
 document.getElementById('downloadCardBtn').addEventListener('click', (ev) => {

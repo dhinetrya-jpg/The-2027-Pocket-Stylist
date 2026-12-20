@@ -62,6 +62,135 @@ def build_pwa(root: Path = ROOT) -> dict:
     cfg = json.loads((root / "links.config.json").read_text(encoding="utf-8"))
     seasons = json.loads((root / "master_16_seasons.json").read_text(encoding="utf-8"))
     guides = json.loads((root / "data" / "season_guides.json").read_text(encoding="utf-8"))
+    arch_p = root / "data" / "passport_archetypes.json"
+    if not arch_p.exists():
+        arch_p = ROOT / "data" / "passport_archetypes.json"
+    passport_archetypes = json.loads(arch_p.read_text(encoding="utf-8")) if arch_p.exists() else {}
+    viral_app_needed = any(bool(features.get(k)) for k in ("drape_reveal", "consistency_check", "colour_passport"))
+    viral_app_script = '<script src="../js/viral_tools.js"></script>' if viral_app_needed else ""
+    cons_step_li = "<li>11. Run a Consistency Check (Optional)</li>" if features.get("consistency_check") else ""
+    cons_stat_box = (
+        '<div class="stat-box"><div class="k">Consistency Check</div><div class="v" id="snapConsistency"><a class="inline-link" href="../draping-studio/?tool=consistency" style="padding:0;min-height:44px;">Not checked yet &rarr;</a></div></div>'
+        if features.get("consistency_check")
+        else ""
+    )
+    cons_mod1_link = (
+        '<a class="btn btn-secondary" href="../draping-studio/?tool=consistency">Consistency</a>'
+        if features.get("consistency_check")
+        else ""
+    )
+    app_passport_btn_html = (
+        '<button type="button" class="btn btn-gold" id="openAppPassportBtn" style="margin-top:6px;width:100%;">&#129706; Create Colour Passport</button>'
+        if features.get("colour_passport")
+        else ""
+    )
+    app_passport_modal_html = """
+<div id="appPassportModal" role="dialog" aria-modal="true" aria-labelledby="appPassTitle" style="position:fixed;inset:0;background:rgba(30,30,30,0.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;">
+  <div style="background:#FAF7F2;border:1.5px solid #C8A97E;border-radius:14px;max-width:460px;width:100%;max-height:92vh;overflow-y:auto;padding:16px;text-align:center;">
+    <h2 id="appPassTitle" style="font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:0 0 8px;">Your Colour Passport</h2>
+    <div id="appPassportBody"></div>
+  </div>
+</div>""" if features.get("colour_passport") else ""
+
+    snap_consistency_js = """
+  const snapConsEl = document.getElementById('snapConsistency');
+  if (snapConsEl) {
+    if (consistency && typeof consistency.trustScore === 'number') {
+      snapConsEl.textContent = `Trust Score: ${consistency.trustScore} · ${consistency.label}`;
+    } else {
+      snapConsEl.innerHTML = `<a class="inline-link" href="../draping-studio/?tool=consistency" style="padding:0;min-height:44px;">Not checked yet &rarr;</a>`;
+    }
+  }""" if features.get("consistency_check") else ""
+
+    app_passport_js = """
+if (FEATURES.colour_passport && document.getElementById('openAppPassportBtn') && document.getElementById('appPassportModal')) {
+  let appPassUrl = null;
+  let appPassTimer = null;
+  let appPassSize = '1080x1350';
+  const modal = document.getElementById('appPassportModal');
+  const bodyEl = document.getElementById('appPassportBody');
+
+  const revokeAppPass = () => {
+    if (appPassTimer) { clearTimeout(appPassTimer); appPassTimer = null; }
+    if (appPassUrl) { URL.revokeObjectURL(appPassUrl); appPassUrl = null; }
+  };
+  const closeAppPass = () => { modal.style.display = 'none'; revokeAppPass(); };
+
+  const renderAppPass = async () => {
+    const p = store ? store.loadProfile().profile : null;
+    const v2 = store ? store.readColourResults() : [];
+    const activeName = (p && p.colour && p.colour.primarySeason) || (v2[0] ? v2[0].season : '');
+    if (!activeName || !window.GlowViral) {
+      bodyEl.innerHTML = `
+        <p style="font-size:13.5px;color:#4A423B;margin:8px 0 14px;">Save a season first (Tab 3 or Settle-It), then come back.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-gold" href="../draping-studio/">Open Draping Studio &rarr;</a>
+          <button type="button" class="btn btn-secondary" id="closeAppPassEmptyBtn">Close</button>
+        </div>`;
+      document.getElementById('closeAppPassEmptyBtn').addEventListener('click', closeAppPass);
+      return;
+    }
+    const sObj = SEASONS.find(s => s.season_name === activeName) || SEASONS[0];
+    const runnerUp = (p && p.colour && p.colour.alternativeSeason) || (v2[0] ? v2[0].runnerUp : sObj.runner_up);
+    const conf = (p && p.colour && p.colour.confidence) || (v2[0] ? v2[0].confidence : 'Leaning');
+    const cons = store ? store.loadConsistency().consistency : null;
+    const gObj = GUIDES[sObj.season_name];
+    const metals = (gObj && gObj.gems_accessories && gObj.gems_accessories.metal_finishes) ? gObj.gems_accessories.metal_finishes : (sObj.best_metals || sObj.metals || ['Gold']);
+
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
+    const cv = document.createElement('canvas');
+    GlowViral.renderColourPassportCanvas(cv, {
+      size: appPassSize,
+      seasonObj: sObj,
+      runnerUp,
+      confidence: conf,
+      consistency: cons,
+      archetypes: PASSPORT_ARCHETYPES,
+      metals,
+      brandUpper: BRAND_UPPER,
+      editionUpper: EDITION_UPPER
+    });
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    cv.width = 0; cv.height = 0;
+    if (!blob) return;
+    revokeAppPass();
+    appPassUrl = URL.createObjectURL(blob);
+    const tag = appPassSize === '1080x1920' ? '9x16' : '4x5';
+    const fname = `capsule-glow-passport-${GlowViral.seasonSlug(sObj.season_name)}-${tag}.png`;
+    let shareFile = null;
+    try { shareFile = new File([blob], fname, { type: 'image/png' }); } catch (_) {}
+    const canSh = Boolean(shareFile && navigator.canShare && navigator.share && navigator.canShare({ files: [shareFile] }));
+
+    bodyEl.innerHTML = `
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;" role="group" aria-label="Passport format size">
+        <button type="button" class="btn ${appPassSize === '1080x1350' ? '' : 'btn-secondary'}" data-app-psize="1080x1350">1080&times;1350 (Feed 4:5)</button>
+        <button type="button" class="btn ${appPassSize === '1080x1920' ? '' : 'btn-secondary'}" data-app-psize="1080x1920">1080&times;1920 (Story 9:16)</button>
+      </div>
+      <img src="${appPassUrl}" alt="Colour Passport preview" style="width:100%;max-height:46vh;object-fit:contain;border-radius:8px;border:1px solid #EAE2D6;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        ${canSh ? '<button type="button" class="btn btn-gold" id="appSharePassBtn">Share Passport</button>' : ''}
+        <a class="btn btn-gold" id="appDownloadPassLink" href="${appPassUrl}" download="${fname}">Download PNG</a>
+        <button type="button" class="btn btn-secondary" id="closeAppPassModalBtn">Close</button>
+      </div>`;
+    bodyEl.querySelectorAll('[data-app-psize]').forEach(b => b.addEventListener('click', () => {
+      appPassSize = b.dataset.appPsize;
+      renderAppPass();
+    }));
+    if (canSh && document.getElementById('appSharePassBtn')) {
+      document.getElementById('appSharePassBtn').addEventListener('click', async () => {
+        try { await navigator.share({ files: [shareFile], title: 'My Colour Passport' }); } catch (_) {}
+      });
+    }
+    document.getElementById('closeAppPassModalBtn').addEventListener('click', closeAppPass);
+    appPassTimer = setTimeout(revokeAppPass, 60000);
+  };
+
+  document.getElementById('openAppPassportBtn').addEventListener('click', () => {
+    modal.style.display = 'flex';
+    renderAppPass();
+  });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeAppPass(); });
+}""" if features.get("colour_passport") else ""
     prompts = json.loads((root / "prompts" / "prompts_v2.json").read_text(encoding="utf-8"))["prompts"]
     pol = load_policy_tokens(root)
     counts = get_product_counts(root)
@@ -225,6 +354,7 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
       <li>8. AI Prompt Vault</li>
       <li>9. Occasion Planner</li>
       <li>10. Personal Report &amp; Backup</li>
+      {cons_step_li}
     </ol>
 
     <div class="resume-bar" id="continueBanner" aria-live="polite">
@@ -236,10 +366,11 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
     </div>
 
     <div class="summary-strip" id="quickSnapshotStrip">
-      <div class="stat-box"><div class="k">Colour Direction</div><div class="v" id="snapSeason">Not saved yet</div></div>
+      <div class="stat-box"><div class="k">Colour Direction</div><div class="v" id="snapSeason">Not saved yet</div>{app_passport_btn_html}</div>
       <div class="stat-box"><div class="k">Shopping Shortlist</div><div class="v" id="snapShopping">0 saved items</div></div>
       <div class="stat-box"><div class="k">Capsule Plan</div><div class="v" id="snapCapsule">Not created yet</div></div>
       <div class="stat-box"><div class="k">Closet &amp; Occasions</div><div class="v" id="snapClosetOcc">0 closet · 0 plans</div></div>
+      {cons_stat_box}
     </div>
 
     <h2>1. Guided Modules &amp; Live Completion Status</h2>
@@ -253,6 +384,7 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <a class="btn" href="../draping-studio/">Open Studio &rarr;</a>
           <a class="btn btn-secondary" href="../draping-studio/?tool=settle">Settle-It</a>
+          {cons_mod1_link}
         </div>
       </article>
 
@@ -524,6 +656,7 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
   <span>A new offline version of the kit is ready.</span>
   <button type="button" class="btn btn-gold" id="swReloadBtn" style="min-height:44px;padding:6px 14px;">Update Now</button>
 </div>
+{app_passport_modal_html}
 
 <footer>
   <p>{licence}<br>{refund}</p>
@@ -545,7 +678,12 @@ footer nav {{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; mar
 
 <script src="../js/color_science.js"></script>
 <script src="../js/shared_store.js"></script>
+{viral_app_script}
 <script>
+const FEATURES = {json.dumps(features)};
+const PASSPORT_ARCHETYPES = {json.dumps(passport_archetypes, ensure_ascii=False)};
+const BRAND_UPPER = {json.dumps(cfg["brand_name"].upper())};
+const EDITION_UPPER = {json.dumps(cfg["edition_label"].upper())};
 const SEASONS = {json.dumps(clean_seasons, ensure_ascii=False)};
 const GUIDES = {json.dumps(guides, ensure_ascii=False)};
 const PROMPTS = {json.dumps(prompts, ensure_ascii=False)};
@@ -644,6 +782,7 @@ function refreshDashboardAndProfile() {{
   const capRes = store.loadCapsule();
   const capsule = capRes.capsule || {{ items: [], outfits: [], settings: {{}} }};
   const occasions = store.loadOccasions().occasions;
+  const consistency = store.loadConsistency().consistency;
   const progress = store.loadProgress();
   const v2List = store.readColourResults();
 
@@ -694,6 +833,7 @@ function refreshDashboardAndProfile() {{
     ? `${{capsule.items.length}} capsule slots`
     : 'Not created yet';
   document.getElementById('snapClosetOcc').textContent = `${{(wardrobe.items || []).filter(x => x.owned).length}} closet · ${{(occasions.plans || []).length}} plans`;
+{snap_consistency_js}
 
   // Continue Where I Left Off Banner
   const cTitle = document.getElementById('continueTitle');
@@ -745,6 +885,7 @@ function refreshDashboardAndProfile() {{
     shopping,
     capsule: capRes.capsule,
     occasions,
+    consistency,
     blueprintSummary: bpSummary
   }});
   latestReportObj = rep;
@@ -895,6 +1036,7 @@ pMount.querySelectorAll('[data-copy-p]').forEach(btn => btn.addEventListener('cl
 }}));
 
 refreshDashboardAndProfile();
+{app_passport_js}
 
 // PWA Install prompt + Versioned Service Worker registration (HTTPS or localhost)
 let deferredPrompt = null;
@@ -948,6 +1090,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         web_dir / "js" / "studio_v2_tools.js",
         web_dir / "js" / "closet_worker.js",
         web_dir / "js" / "shared_store.js",
+        web_dir / "js" / "viral_tools.js",
     ]:
         if p.exists():
             h.update(p.read_bytes())
@@ -980,6 +1123,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         "./js/closet_worker.js",
         "./js/shared_store.js",
     ]
+    if viral_app_needed and (web_dir / "js" / "viral_tools.js").is_file():
+        precache_list.append("./js/viral_tools.js")
     if (web_dir / "blueprint" / "index.html").is_file():
         precache_list.extend(["./blueprint/", "./blueprint/index.html"])
     if (web_dir / "planner" / "index.html").is_file():

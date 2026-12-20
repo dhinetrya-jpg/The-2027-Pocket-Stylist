@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "file_count": 81,
-  "total_bytes": 11986196,
+  "file_count": 82,
+  "total_bytes": 12082347,
   "files": [
     {
       "path": "admin/index.html",
@@ -20,8 +20,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 153521,
-      "sha256": "cc17fd7657d71d91dd43a38051670b798c6a79af496a1082a1a1a965e30342a6"
+      "size": 162599,
+      "sha256": "febc9e2685f0d1c938974502f785b194d312de16cf28e97fb5b46c8cfd870067"
     },
     {
       "path": "app/manifest.webmanifest",
@@ -280,8 +280,8 @@
     },
     {
       "path": "draping-studio/index.html",
-      "size": 248457,
-      "sha256": "2fef122daae8b04118d56c2429dd2c6c06ce06c0affc7ef20cf1e2bc00998dae"
+      "size": 292094,
+      "sha256": "ca7e49b2d1526dffbddb05d84ca464f62a8b2dd5b611f8c09cd3c44392c714e6"
     },
     {
       "path": "fonts/DMSans-Variable.woff2",
@@ -320,8 +320,8 @@
     },
     {
       "path": "help/index.html",
-      "size": 12040,
-      "sha256": "bc2c112e108de59a06fbe3ddd6d42e33c1047ded6a4c5ad27486445c3ad0abbe"
+      "size": 14260,
+      "sha256": "03e9f0688153ee00b74a6e1c083bb4dc3b56aced2f570dfaac12228170cf735f"
     },
     {
       "path": "index.html",
@@ -340,13 +340,18 @@
     },
     {
       "path": "js/shared_store.js",
-      "size": 41679,
-      "sha256": "152884b1c886a2fc6c2f95362be8b14d0a4051c8bcab1f3ae3c4ba5e7ebe2fb7"
+      "size": 47874,
+      "sha256": "3013c7289659a9251f860e5bc425858c9202cdb19c4ae3d9b23ef6cb62a5c045"
     },
     {
       "path": "js/studio_v2_tools.js",
       "size": 26455,
       "sha256": "f81c7416a70308618b4ec028cf5cacfc4c583b898b4b62528882b243c68af049"
+    },
+    {
+      "path": "js/viral_tools.js",
+      "size": 34403,
+      "sha256": "db7e35a85aeaf6b3d4d67296ca8991d2999f5dd1558cd04c0f1c649bc3c9229b"
     },
     {
       "path": "legal/index.html",
@@ -355,8 +360,8 @@
     },
     {
       "path": "licence/index.html",
-      "size": 4743,
-      "sha256": "2e8239cea75538a901257e52e84e0f4152152f3d4a3895ffabcdfb1ca9aaa340"
+      "size": 4847,
+      "sha256": "30a5ffefee242084da7501574390356bc8577bfd037aea6eb045a0cf6317c19b"
     },
     {
       "path": "order/index.html",
@@ -370,13 +375,13 @@
     },
     {
       "path": "privacy/index.html",
-      "size": 7111,
-      "sha256": "e570232476ed1938ed96570e011e1eecba24ff0d6441284b20f2c73a4bcc6e93"
+      "size": 7287,
+      "sha256": "f14263a14bdea675105f16c26b6652e54326f7f53ccec7f1b4e578eaaab4d85f"
     },
     {
       "path": "proof/index.html",
-      "size": 5725,
-      "sha256": "8d53e2b2b5cb2d77ff50e808be31b1d8eb22ce70a3edcc14c7d6b3839f8e8ee1"
+      "size": 5829,
+      "sha256": "799fb18df056428ba90f6fa26233da01e7f430e4c24dc34a3759d42e10a8e00b"
     },
     {
       "path": "refunds/index.html",
@@ -385,8 +390,8 @@
     },
     {
       "path": "sales/index.html",
-      "size": 19612,
-      "sha256": "22825b24be8247303c93c54b2c4cfcce72a5bae6e57ca043a13f224642f24d54"
+      "size": 19716,
+      "sha256": "efd315ef14da4e1d8454a07acca975710019b8c181bd273a7334a3a28b779d14"
     },
     {
       "path": "support/index.html",
@@ -395,13 +400,13 @@
     },
     {
       "path": "sw.js",
-      "size": 2668,
-      "sha256": "76907ee45ab9614241acfdae2624ab2c299663f55f60eaf465e27fdb20a399e4"
+      "size": 2694,
+      "sha256": "ff429b96e1ffdfa8e11375f5ac3284e7afc6d98740bedb660d9d5097a1230128"
     },
     {
       "path": "terms/index.html",
-      "size": 6438,
-      "sha256": "0a422eabe70172cf4eab293a135226dcca3a4ecacf629f576409af946e60c55b"
+      "size": 6542,
+      "sha256": "040c00d4beac2783e34d5881302090d17e9a0ff5943107114770269387342186"
     },
     {
       "path": "whats-new/index.html",

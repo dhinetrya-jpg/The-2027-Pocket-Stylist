@@ -1,0 +1,66 @@
+{
+  "True Spring": {
+    "title": "The Sunlit Optimist",
+    "line": "Fresh golden warmth with lively, sunlit clarity."
+  },
+  "Warm Spring": {
+    "title": "The Honeyed Radiance",
+    "line": "Rich golden undertones with effortless tropical glow."
+  },
+  "Light Spring": {
+    "title": "The Morning Blossom",
+    "line": "Delicate, airy warmth like early spring sunshine."
+  },
+  "Bright Spring": {
+    "title": "The Vivid Spark",
+    "line": "High-clarity warmth that shines in crisp jewel brights."
+  },
+  "True Summer": {
+    "title": "The Coastal Breeze",
+    "line": "Serene, cool harmony in sea-glass and rose tones."
+  },
+  "Cool Summer": {
+    "title": "The Velvet Mist",
+    "line": "Poised cool berry and slate tones with gentle grace."
+  },
+  "Light Summer": {
+    "title": "The Pearl Horizon",
+    "line": "Luminous, Weightless cool pastels and soft silver light."
+  },
+  "Soft Summer": {
+    "title": "The Cashmere Dusk",
+    "line": "Subtle twilight neutrals and quietly magnetic cool hues."
+  },
+  "True Autumn": {
+    "title": "The Harvest Ember",
+    "line": "Grounded terracotta, spice, and burnished forest warmth."
+  },
+  "Warm Autumn": {
+    "title": "The Amber Tapestry",
+    "line": "Sun-baked bronze, saffron, and rich earthy harmony."
+  },
+  "Soft Autumn": {
+    "title": "The Golden Hour Muse",
+    "line": "Warm, softly blended, and quietly magnetic in olive and sand."
+  },
+  "Deep Autumn": {
+    "title": "The Midnight Spice",
+    "line": "Velvety espresso depth paired with molten gold warmth."
+  },
+  "True Winter": {
+    "title": "The Crystal Contrast",
+    "line": "Pure, high-definition cool jewel shades and icy poise."
+  },
+  "Cool Winter": {
+    "title": "The Sapphire Frost",
+    "line": "Regal cool sapphire, silver, and crisp nocturnal polish."
+  },
+  "Bright Winter": {
+    "title": "The Prism Luminary",
+    "line": "Electric clarity and striking high-contrast brilliance."
+  },
+  "Deep Winter": {
+    "title": "The Obsidian Jewel",
+    "line": "Dramatic midnight depth illuminated by rich ruby and emerald."
+  }
+}

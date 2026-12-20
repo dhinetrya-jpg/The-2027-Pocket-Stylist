@@ -30,6 +30,12 @@ Thank you for your purchase! Your kit is a **self-guided, privacy-first digital 
    - Compare **Tab 1 (Undertone & Metals)**, **Tab 2 (Inclusive Calibration — olive & rich skin tones)**, **Tab 3 (All 16 Seasons)**, **Tab 4 (Sister Tie-Breakers)**, and **Tab 5 (Settle It)** split-face comparisons.
    - Tap **Save Result** to save your colour shortlist to your device and sync it automatically to your Personal Style Profile.
    - *Helpful reminder:* Camera white balance and screens vary, so treat photo draping as a visual aid and confirm your top two palettes with real fabrics in natural daylight.
+4. **Consistency Check ("Trust Score") (`?tool=consistency`):**
+   - Open the **✓ Consistency Check** tab and load 2 or 3 selfies taken in different lighting (indirect window daylight, indoor room light, and shaded outdoor light).
+   - Tap your cheek on each photo—and optionally tap a plain white paper edge to balance warm/cool bulb casts—then click **Calculate Trust Score** (`0–100`: `Stable`, `Mostly stable`, or `Unstable — retake in daylight`). Your non-image score saves locally to `/app/` and your Unified Report; remember that a Trust Score measures repeatability across your photos and it does not guarantee accuracy.
+5. **9:16 Drape Reveal Video & Shareable Colour Passport:**
+   - **Create Reveal Video:** On **All 16 Seasons** or **My Palette**, tap **🎬 Create Reveal Video** to render an 8-second `1080x1920` story clip comparing a contrasting palette against your saved palette (with optional **Privacy crop** and **6 signature colours**). If your mobile browser does not support video recording, the studio automatically creates a `1080x1920` split-screen PNG plus 4 story-frame PNGs instead.
+   - **Create Colour Passport:** On **My Palette** (or from your **Colour Direction** card in `/app/`), tap **🪪 Create Colour Passport** to download or share a `1080x1350 (Feed 4:5)` or `1080x1920 (Story 9:16)` editorial passport card featuring your archetype, 6 signature shades, 3 neutrals, metal & lip families, and optional circular photo.
 
 ### Module 2 — Personal Colour & Beauty Blueprint (`/blueprint/`)
 - Automatically loads your saved colour direction (or lets you explore all 16 palettes).

@@ -1,6 +1,6 @@
 # v3 Audit-Fix Build & Verification Evidence (`docs/V3_EVIDENCE.md`)
 
-- **Generated Automatically From Real Command Execution At:** `2026-12-14T17:47:35Z`
+- **Generated Automatically From Real Command Execution At:** `2026-12-20T07:31:21Z`
 - **Automated Pipeline Run Result:** `ALL COMMANDS & TEST SUITES PASSED`
 - **Live Deployment Status:** `STATIC GATES PASSED - NOT LIVE-TESTED` (Human deployment & live checks in `internal/live_check_checklist.md` and `internal/device_test_checklist.md` are required before claiming live verification.)
 
@@ -25,17 +25,25 @@ Saved JSON report -> C:\Users\Ajay Kumar\Documents\bidea\aicompanion\ver3\2027_G
 Review check complete: 288 swatch(es) pending/flagged, 16 guide(s) pending/flagged.
 ```
 
-## 3. `python package_release.py` (exit code `0`)
+## 3. `python build_final_portal.py` (exit code `0`)
 
 ```text
-Assembled release/ship/ -> 138 files, 33,838,792 bytes (32.27 MB)
+Built START_HERE_2027_Glow_Up_Kit.pdf (236,630 B) and START_HERE_Mobile_9x16.pdf (236,654 B)
+
+WARNING: support_email 'dhinetrya@gmail.com' uses free-mail domain 'gmail.com' — use a branded mailbox before scaling.
+```
+
+## 4. `python package_release.py` (exit code `0`)
+
+```text
+Assembled release/ship/ -> 139 files, 33,935,100 bytes (32.36 MB)
 
 === v3 RELEASE QUALITY GATES ===
-[PASS] 1. Release & Ship Hygiene (B9 & Schemas)   | release/ship clean (138 files, web + customer_bundle only)
+[PASS] 1. Release & Ship Hygiene (B9 & Schemas)   | release/ship clean (139 files, web + customer_bundle only)
 [PASS] 2. Palettes (16x40) & 32 Cards (>=24px)    | 16+16 PNGs (min 24px), min CIE76 14.86, WCAG 4.58:1
 [PASS] 2B. Name-Hue, Neutral C*<=20 & F3 (A5)     | 0/640 name mismatches; 32/32 new neutrals C*<=20; 640/640 F3 matches
 [PASS] 3. PDFs (A4/9:16, 2p Lookbooks & Hexes)    | Verified 23 vector PDFs
-[PASS] 4. Privacy, Fonts, Offline & JS Budget     | 0 external assets; /free-taster/ precached; JS 68.6 KB gz
+[PASS] 4. Privacy, Fonts, Offline & JS Budget     | 0 external assets; /free-taster/ precached; JS 88.3 KB gz
 [PASS] 5. Zero 'private' & Zero Draft Leaks (B2/C4) | 0 'DRAFT'/'Internal Status'/'lawyer review' in web, bundle & ship
 [PASS] 5B. Direct Checkout & Compliance Gate      | mode=landing, provider=direct_gateway, 0 Gumroad refs, 6 compliance routes present
 [PASS] 6. Delivery Parity: PDFs & ZIP (C8/G6)     | A4+9:16 PDFs & ZIP match all 7/7 config links (0 /sales/ dependency)
@@ -49,7 +57,7 @@ STATIC GATES PASSED - NOT LIVE-TESTED
 WARNING: support_email 'dhinetrya@gmail.com' uses free-mail domain 'gmail.com' — use a branded mailbox before scaling.
 ```
 
-## 4. `python tools/audit_names.py --input master_16_seasons.json --output internal_qa/v3_after.json --label "AFTER v3 (Remediated 640-Swatch Build)"` (exit code `0`)
+## 5. `python tools/audit_names.py --input master_16_seasons.json --output internal_qa/v3_after.json --label "AFTER v3 (Remediated 640-Swatch Build)"` (exit code `0`)
 
 ```text
 === AFTER v3 (Remediated 640-Swatch Build) (tools/audit_names.py) ===
@@ -64,14 +72,14 @@ New 32 neutrals: C* > 20 = 0/32, C* > 25 = 0/32, C* > 40 = 0/32, mean C* = 13.41
 Saved JSON report -> C:\Users\Ajay Kumar\Documents\bidea\aicompanion\ver3\2027_Glow_Up_Kit_Wave1_Ready\internal_qa\v3_after.json
 ```
 
-## 5. `python build_final_portal.py --strict` (exit code `1`)
+## 6. `python build_final_portal.py --strict` (exit code `1`)
 
 ```text
 WARNING: support_email 'dhinetrya@gmail.com' uses free-mail domain 'gmail.com' — use a branded mailbox before scaling.
 ERROR: WARNING: support_email 'dhinetrya@gmail.com' uses free-mail domain 'gmail.com' — use a branded mailbox before scaling.
 ```
 
-## 6. `python tools/apply_review.py --require-review` (exit code `1`)
+## 7. `python tools/apply_review.py --require-review` (exit code `1`)
 
 ```text
 Review check complete: 288 swatch(es) pending/flagged, 16 guide(s) pending/flagged.
@@ -79,7 +87,7 @@ Review check complete: 288 swatch(es) pending/flagged, 16 guide(s) pending/flagg
 ERROR (--require-review): Build blocked because 288 swatch(es) and 16 guide(s) are not yet 'approved'.
 ```
 
-## 7. `python -m unittest discover -s tests/regression -v` (exit code `0`)
+## 8. `python -m unittest discover -s tests/regression -v` (exit code `0`)
 
 ```text
 test_v1_assets_quick_cards_lookbooks_vault_guide_portal (test_v1_regression.V1RegressionSuite.test_v1_assets_quick_cards_lookbooks_vault_guide_portal) ... ok
@@ -88,12 +96,12 @@ test_v1_gift_studio_controls_themes_and_sizes (test_v1_regression.V1RegressionSu
 test_v1_studio_core_structure_and_data (test_v1_regression.V1RegressionSuite.test_v1_studio_core_structure_and_data) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.779s
+Ran 4 tests in 2.001s
 
 OK
 ```
 
-## 8. `python -m unittest discover -s tests -p test_palette_names.py -v` (exit code `0`)
+## 9. `python -m unittest discover -s tests -p test_palette_names.py -v` (exit code `0`)
 
 ```text
 test_a1_a2_640_zero_mismatches_uniqueness_and_determinism (test_palette_names.PaletteNamesAndCrossAssetTest.test_a1_a2_640_zero_mismatches_uniqueness_and_determinism) ... ok
@@ -103,12 +111,12 @@ test_a4_cross_asset_name_hex_parity_json_studio_lookbooks (test_palette_names.Pa
 test_b3_crosswalk_title_deduplication_over_all_16_seasons (test_palette_names.PaletteNamesAndCrossAssetTest.test_b3_crosswalk_title_deduplication_over_all_16_seasons) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.741s
+Ran 5 tests in 9.064s
 
 OK
 ```
 
-## 9. `python -m unittest discover -s tests -p test_release_suite.py -v` (exit code `0`)
+## 10. `python -m unittest discover -s tests -p test_release_suite.py -v` (exit code `0`)
 
 ```text
 test_c1_f1_deep_palettes_and_cards (test_release_suite.GlowUpV2Suite.test_c1_f1_deep_palettes_and_cards) ... ok
@@ -136,23 +144,23 @@ ok
 test_v3_g5_g6_gumroad_pack_images_and_standalone_delivery_parity (test_release_suite.GlowUpV2Suite.test_v3_g5_g6_gumroad_pack_images_and_standalone_delivery_parity) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 26.501s
+Ran 14 tests in 61.271s
 
 OK
 ```
 
-## 10. `python -m unittest discover -s tests -p test_shared_store.py -v` (exit code `0`)
+## 11. `python -m unittest discover -s tests -p test_shared_store.py -v` (exit code `0`)
 
 ```text
 test_shared_store_js_unit_tests (test_shared_store.SharedStoreNodeTests.test_shared_store_js_unit_tests) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.309s
+Ran 1 test in 0.536s
 
 OK
 ```
 
-## 11. `python -m unittest discover -s tests -p test_v3_upgrade_e2e.py -v` (exit code `0`)
+## 12. `python -m unittest discover -s tests -p test_v3_upgrade_e2e.py -v` (exit code `0`)
 
 ```text
 test_01_blueprint_data_16_seasons_12_combos_and_hex_integrity (test_v3_upgrade_e2e.TestV3UpgradeIntegration.test_01_blueprint_data_16_seasons_12_combos_and_hex_integrity) ... ok
@@ -161,12 +169,12 @@ test_03_hardened_6_sheet_wardrobe_xlsx_formulas_dropdowns_and_protection (test_v
 test_04_full_14_step_customer_journey_responsive_accessibility_and_offline (test_v3_upgrade_e2e.TestV3UpgradeIntegration.test_04_full_14_step_customer_journey_responsive_accessibility_and_offline) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 5.134s
+Ran 4 tests in 9.295s
 
 OK
 ```
 
-## 12. `python -m unittest discover -s tests -p test_international_compliance.py -v` (exit code `0`)
+## 13. `python -m unittest discover -s tests -p test_international_compliance.py -v` (exit code `0`)
 
 ```text
 test_01_country_registry_legal_pack_and_asset_inventory (test_international_compliance.InternationalComplianceSuite.test_01_country_registry_legal_pack_and_asset_inventory) ... ok
@@ -176,7 +184,31 @@ test_04_privacy_security_rbac_csrf_audit_chain_and_country_launch_gates (test_in
 test_05_playwright_compliance_ui_accessibility_and_viewports (test_international_compliance.InternationalComplianceSuite.test_05_playwright_compliance_ui_accessibility_and_viewports) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 5.477s
+Ran 5 tests in 9.591s
+
+OK
+```
+
+## 14. `python -m unittest discover -s tests -p test_viral_tools.py -v` (exit code `0`)
+
+```text
+test_viral_tools_js_and_archetypes_claim_linter (test_viral_tools.ViralToolsNodeTests.test_viral_tools_js_and_archetypes_claim_linter) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.806s
+
+OK
+```
+
+## 15. `python -m unittest discover -s tests -p test_viral_usps.py -v` (exit code `0`)
+
+```text
+test_01_flags_off_isolated_build_emits_zero_viral_ui_or_script (test_viral_usps.ViralUspsE2ETests.test_01_flags_off_isolated_build_emits_zero_viral_ui_or_script) ... WARNING: support_email 'dhinetrya@gmail.com' uses free-mail domain 'gmail.com' — use a branded mailbox before scaling.
+ok
+test_02_playwright_consistency_passport_reveal_video_fallback_and_viewports (test_viral_usps.ViralUspsE2ETests.test_02_playwright_consistency_passport_reveal_video_fallback_and_viewports) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 23.911s
 
 OK
 ```

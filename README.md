@@ -23,14 +23,14 @@
 
 | Module | Route | Capabilities |
 |---|---|---|
-| **Module 1 — Personal Colour Discovery Studio** | `/draping-studio/` | Guided daylight photo prep, grey-card Colour-Cast Fix, 4-Dimension Guide (Undertone, Value/Depth, Chroma, Contrast), 16-Season interactive draping (`640` harmonised swatches), 10 Tie-Breakers, Settle-It 3-pair voter, confidence indicator, and non-forced uncertain-result guidance. |
+| **Module 1 — Personal Colour Discovery Studio** | `/draping-studio/` | Guided daylight photo prep, grey-card Colour-Cast Fix, 4-Dimension Guide (Undertone, Value/Depth, Chroma, Contrast), 16-Season interactive draping (`640` harmonised swatches), 10 Tie-Breakers, Settle-It 3-pair voter, **Multi-Lighting Consistency Check ("Trust Score" `0–100`)**, **9:16 On-Device Drape Reveal Video Exporter** (`MediaRecorder` MP4/WebM + automatic 5-PNG fallback), **Shareable Colour Passport (`1080x1350` & `1080x1920`)**, confidence indicator, and non-forced uncertain-result guidance. |
 | **Module 2 — Personal Colour & Beauty Blueprint** | `/blueprint/` | Connected to saved season direction: 12 signature shades, 8 core neutrals (`C* <= 20`), 8 accents, 4 caution shades, jewellery/metal/gemstone guidance, makeup & hair families, **12 outfit combinations per season (`192` total)**, One-Page / Detailed views, A4 print layout, and `1080x1620` Digital Swatch Card PNG export. |
 | **Module 3 — Garment Colour Match & Buy-or-Skip** | `/draping-studio/?tool=match` | On-device `7x7` garment pixel sampler across 8 clothing categories, lighting/pattern quality warnings, CIEDE2000 palette compatibility, **7-factor Buy-or-Skip Assistant** (`Good potential purchase` / `Consider before purchasing` / `Probably unnecessary right now` + customer override), and saved shopping shortlist + side-by-side comparison. |
 | **Module 4 — AI Personal Stylist & Prompt Vault** | `/planner/?tab=prompts` | **12 structured prompts** across **9 styling categories** (each with 10 fields: Title, Purpose, Instructions, Inputs, Example Input/Output, Copy button, Usage, Limitations, Privacy reminder) + editable **External AI Personal Style Profile Copier** (explicitly independent of external AI subscriptions). |
 | **Module 5 — Capsule Wardrobe Builder** | `/planner/?tab=capsule` | Interactive capsule generator adapting to lifestyle, work setting, climate, target size, budget, saved colour palette, and owned closet items — with editable item rows, owned/priority toggles, and Markdown/print plan export. |
 | **Module 6 — Closet Audit, Cost-Per-Wear & Impulse Shield** | `/planner/?tab=closet` & `?tab=impulse` + `/draping-studio/?tool=closet` | Batch closet photo clustering (`Web Worker`), full multi-currency inventory (`CPW = price / wears` with zero/blank wear safety), Keep/Restyle/Repair/Donate/Sell tags, confirmed duplicate detection, category gap & spend summary, **6-worksheet Excel `.xlsx` & Google Sheets `.gs` trackers**, and **7-question Impulse Shield** with 24h / 48h reflection timers. |
 | **Module 7 — Personal Style & Occasion Planner** | `/planner/?tab=occasions` | Multi-option outfit generator across **13 occasions** (Everyday, Casual, Work, Meetings, Parties, Dinners, Christmas, New Year, Weddings, Celebrations, Travel, Holidays, Seasonal Transitions) with culturally flexible options, palette harmonies, metals/makeup notes, owned-item matching, and optional gaps. |
-| **Module 8 — Central Dashboard, Unified Report, PWA & Gift Studio** | `/app/` & `/gift-studio/` | 9-step Guided Onboarding, module completion tracker, Continue-Where-I-Left-Off, **Editable Personal Style Profile (`glowup.v3.profile`)**, **Unified Dynamic Personal Report** (renders completed sections only), JSON Backup Export/Import, Two-Step Safe Reset, Offline Service Worker (`sw.js`), and **Gift Voucher Studio** (3 themes, `4:5` PNG + `5x7"` print PDF). |
+| **Module 8 — Central Dashboard, Unified Report, PWA & Gift Studio** | `/app/` & `/gift-studio/` | Guided Onboarding (incl. optional Consistency Check step), module completion tracker, Continue-Where-I-Left-Off, **Editable Personal Style Profile (`glowup.v3.profile`)**, **Consistency Trust Score Snapshot & Colour Passport Generator**, **Unified Dynamic Personal Report** (renders completed sections only), JSON Backup Export/Import, Two-Step Safe Reset, Offline Service Worker (`sw.js`), and **Gift Voucher Studio** (3 themes, `4:5` PNG + `5x7"` print PDF). |
 
 ### Part B — Included Downloadable Digital Bundle (`release/ship/customer_bundle/`)
 - **Start Here Portals:** `START_HERE_2027_Glow_Up_Kit.pdf` (A4), `START_HERE_Mobile_9x16.pdf` (Mobile `9:16`), and `00_START_HERE_Master_Portal.html` (`7/7` verified kit links).
@@ -70,7 +70,8 @@
 │   └── thresholds.json               # CIEDE2000 & colour-cast thresholds
 ├── data/
 │   ├── season_guides.json            # 16-season beauty, hair, metals, gemstones & styling guides
-│   └── blueprint_outfits.json        # 192 structured outfit colour combinations (12 per season)
+│   ├── blueprint_16_seasons.json     # 192 structured outfit colour combinations (12 per season)
+│   └── passport_archetypes.json      # 16 seasonal archetype titles & subtitles for Colour Passport
 ├── prompts/prompts_v2.json           # 12 AI stylist prompts enriched across 10 fields & 9 categories
 ├── src/                              # Backend compliance, payment, refund, tax, privacy, support & HTTP/SQLite server
 │   ├── compliance/                   # 11-country registry, consumer/withdrawal/privacy rules, 10+9 legal docs, gates, audit
@@ -81,7 +82,7 @@
 │   ├── support/                      # 10-category ticket register & country statutory SLA tracker
 │   └── server/                       # SQLite WAL schema/migrations, RBAC/CSRF/CSP security & HTTP API server
 ├── tools/                            # Deterministic static asset, studio, PWA, spreadsheet & compliance HTML builders
-├── tests/                            # 6 automated test suites (Python unittest + Playwright Chromium + Node.js)
+├── tests/                            # 7 automated test suites (Python unittest + Playwright Chromium + Node.js)
 ├── dist/deploy_web/                  # Generated web studios, compliance portals, self-hosted WOFF2 fonts & Vanilla JS
 └── release/ship/                     # Clean production-ready ship output (`web/` + `customer_bundle/`)
 ```
@@ -114,8 +115,12 @@ python -m unittest discover -s tests -p test_v3_upgrade_e2e.py -v
 # Master Release Gates, CIEDE2000 Sharma Parity, Settle-It, Closet Audit & Mobile 360px/390px UX
 python -m unittest discover -s tests -p test_release_suite.py -v
 
-# Shared Profile & Wardrobe Data Service (31 Node.js Unit Tests)
-node tests/js/test_shared_store.mjs
+# Viral USP Pack v1 (Trust Score, 9:16 Drape Reveal Video + Fallback, Colour Passport, Flags-Off)
+python -m unittest discover -s tests -p test_viral_tools.py -v
+python -m unittest discover -s tests -p test_viral_usps.py -v
+
+# Shared Profile & Wardrobe Data Service + Viral Pure Logic (Node.js Unit Tests)
+node --test tests/js/shared_store.test.js tests/js/viral_tools.test.js
 ```
 
 ### 3. Start the Local Application & Compliance API Server

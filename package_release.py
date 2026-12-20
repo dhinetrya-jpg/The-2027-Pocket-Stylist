@@ -16,6 +16,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -140,6 +141,19 @@ def build_web_manifest(web_root: Path) -> Dict[str, Any]:
     return manifest_obj
 
 
+def _rmtree_retry(path: Path, attempts: int = 8, delay_s: float = 0.35) -> None:
+    for i in range(attempts):
+        if not path.exists():
+            return
+        try:
+            shutil.rmtree(path)
+            return
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            time.sleep(delay_s)
+
+
 def assemble_release_tree(root: Path = ROOT) -> Dict[str, int]:
     clean_stray_artifacts(root)
     rel = root / "release"
@@ -150,7 +164,7 @@ def assemble_release_tree(root: Path = ROOT) -> Dict[str, int]:
 
     for d in [rel_web, rel_cust, rel_ship]:
         if d.exists():
-            shutil.rmtree(d)
+            _rmtree_retry(d)
         d.mkdir(parents=True, exist_ok=True)
     rel_int.mkdir(parents=True, exist_ok=True)
 

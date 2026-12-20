@@ -2,7 +2,7 @@
 
 **Product (Working Upgrade Title):** 2027 Personal Colour & Capsule Wardrobe Glow-Up System  
 **Configured Brand & Product (`links.config.json`):** Capsule Glow Studio · Personal Color & Capsule Styling Kit (2027 edition)  
-**Active Branch:** `feat/glowup-2027-upgrade`  
+**Active Branch:** `main`  
 **Rollback Tag (Untouched Original Delivery):** `baseline-wave1-untouched` (`git checkout baseline-wave1-untouched`)
 
 ---
@@ -92,3 +92,21 @@
 - Added `tests/test_v3_upgrade_e2e.py` (4 integration tests including the full 14-step customer journey in Headless Chromium, multi-viewport `360/390/768/1280` overflow checks, `>= 44x44px` tap-target checks, and offline Service Worker navigation for `/blueprint/` and `/planner/`) and wired it into `build_all.py`.
 - Fixed 3 defects caught during full build & E2E testing: backward-compatible optional `col_widths` in `build_tracker_xlsx._sheet_xml`, four `11.5px -> 12px` CSS badge font sizes, and a `34px` flex-child overflow on `#bpSeasonSelect` at `360px` width on `/blueprint/`.
 - Rebuilt all PNGs, PDFs, `.xlsx` workbooks, `release/ship/` (`132` files, `32.02 MB`), verified all 11 static release gates PASS, verified all 5 automated test suites PASS, and delivered all 15 required documentation files at the repository root.
+
+---
+
+## Stage 10 — Viral USP Pack v1: Consistency Check, 9:16 Drape Reveal Video & Colour Passport (Complete)
+- **Feature Flags & Archetype Dataset (`config/features.json`, `data/passport_archetypes.json`):**
+  - Added `"drape_reveal": true`, `"consistency_check": true`, and `"colour_passport": true` in `config/features.json` (when `false`, generators omit UI and `<script src="../js/viral_tools.js">` cleanly).
+  - Created `data/passport_archetypes.json` with 16 claim-linter-verified seasonal archetype titles (`<= 24` chars) and subtitles (`<= 70` chars).
+- **Pure On-Device Viral Module (`dist/deploy_web/js/viral_tools.js`):**
+  - Implemented UMD `window.GlowViral` module: `computeTrustScore`, `validateConsistency` (with `FORBIDDEN_IMG_RE` image-payload guard), `pickCompareSeason`, `pickRecorderMime`, `buildRevealTimeline` (`8000ms @ 30fps`), `pickTextColour` (WCAG `>= 4.5:1` across all 640 swatches and `85%`-tinted backgrounds), `renderColourPassportCanvas` (`1080x1350` & `1080x1920`), and `renderRevealFrame` (`1080x1920` 5-scene animated reveal with optional privacy crop and 6 signature swatches).
+- **Feature B — Multi-Lighting Consistency Check ("Trust Score") (`tools/build_web_studios.py`, `dist/deploy_web/js/shared_store.js`, `tools/build_pwa.py`):**
+  - Added `✓ Consistency Check` tab (`data-tab="consistency"`, `?tool=consistency`) in `/draping-studio/` comparing 2–3 lighting slots with cheek skin sampling (`GlowStudioV2.rankSeasonsForColour`) and optional white-reference linear-RGB cast correction.
+  - Registered single new `localStorage` key `glowup.v3.consistency` in `shared_store.js` (backup export/import, Safe Reset, `.corrupt-backup` protection, and Unified Report section when present) plus `/app/` snapshot card and optional onboarding step 11.
+- **Feature C — Shareable Colour Passport (`tools/build_web_studios.py`, `tools/build_pwa.py`):**
+  - Added `"🪪 Create Colour Passport"` modal in `/draping-studio/` (`mypalette` tab) and `/app/` (Colour Direction card) supporting `1080x1350 (Feed 4:5)` and `1080x1920 (Story 9:16)`, optional unticked circular photo crop, deterministic `CGS-...` passport code, Web Share (`navigator.canShare`) or PNG download.
+- **Feature A — 9:16 Drape Reveal Video Exporter (`tools/build_web_studios.py`):**
+  - Added `"🎬 Create Reveal Video"` modal in `/draping-studio/` (`seasons` and `mypalette` tabs) with compare-season picker (`pickCompareSeason`), `Show season name` / `Privacy crop` / `Add my 6 signature colours` toggles, `canvas.captureStream(30)` + `MediaRecorder` (`4 Mbps` MP4/WebM), and automatic `1080x1920` split PNG + 4-frame PNG fallback when `MediaRecorder` is unsupported.
+- **Help, Docs & Automated Tests (`tools/build_web_pages.py`, `tests/js/viral_tools.test.js`, `tests/test_viral_tools.py`, `tests/test_viral_usps.py`, `build_all.py`):**
+  - Added FAQs `#13–#15` on `/help/`, updated `/privacy/` storage disclosure, added Node unit tests (`tests/js/viral_tools.test.js`) and Playwright Chromium E2E + fallback + flags-off suite (`tests/test_viral_usps.py`), and wired `[Tests G]` into `build_all.py`.

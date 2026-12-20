@@ -244,6 +244,10 @@ def main() -> None:
             print("\n[Tests F] Running 11-Country International Legal Compliance, Checkout, Refund, Tax, Privacy, Security & UI Suite (tests/test_international_compliance.py)...")
             _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_international_compliance.py", "-v"], evidence_log)
 
+            print("\n[Tests G] Running Viral USP Pack v1 Unit & Playwright E2E Suite (tests/test_viral_tools.py & tests/test_viral_usps.py)...")
+            _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_viral_tools.py", "-v"], evidence_log)
+            _run_logged([sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_viral_usps.py", "-v"], evidence_log)
+
         if args.require_review:
             _run_logged([sys.executable, str(ROOT / "tools" / "apply_review.py"), "--require-review"], evidence_log)
 

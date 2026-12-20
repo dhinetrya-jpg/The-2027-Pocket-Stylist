@@ -16,6 +16,7 @@
   const CAPSULE_KEY = 'glowup.v3.capsule';
   const OCCASIONS_KEY = 'glowup.v3.occasions';
   const PROGRESS_KEY = 'glowup.v3.progress';
+  const CONSISTENCY_KEY = 'glowup.v3.consistency';
   const RESULTS_KEY = 'glowup.v2.results'; // READ-ONLY here; owned by studio_v2_tools.js
   const BACKUP_SUFFIX = '.corrupt-backup';
   const PROFILE_VERSION = 1;
@@ -528,11 +529,79 @@
       return clean;
     }
 
+    // ---- consistency check (Trust Score — glowup.v3.consistency)
+    function validateConsistencyRecord(raw) {
+      const errors = [];
+      if (!isObj(raw)) return { ok: false, errors: ['consistency record must be an object'] };
+      let serialized = '';
+      try { serialized = JSON.stringify(raw); } catch (_) { return { ok: false, errors: ['unserializable'] }; }
+      if (FORBIDDEN_IMG_RE.test(serialized)) return { ok: false, errors: ['image data is never accepted'] };
+      const topAllowed = ['schemaVersion', 'createdAt', 'slots', 'n', 'familyAgreement', 'seasonAgreement', 'spreadDe2000', 'trustScore', 'label', 'stableSeason'];
+      Object.keys(raw).forEach((k) => { if (topAllowed.indexOf(k) < 0) errors.push('unknown key: ' + k); });
+      if (raw.schemaVersion !== 1) errors.push('schemaVersion must be 1');
+      if (typeof raw.createdAt !== 'string' || !raw.createdAt.trim() || raw.createdAt.length > 40) errors.push('invalid createdAt');
+      if (raw.n !== 2 && raw.n !== 3) errors.push('n must be 2 or 3');
+      const allowedLabels = ['Stable', 'Mostly stable', 'Unstable — retake in daylight'];
+      const allowedCast = ['unmeasured', 'low', 'medium', 'high', 'invalid'];
+      if (!Array.isArray(raw.slots) || raw.slots.length !== raw.n) {
+        errors.push('slots length must equal n');
+      } else {
+        const slotAllowed = ['label', 'season', 'family', 'lab', 'castLevel', 'castFixApplied'];
+        raw.slots.forEach((sl, idx) => {
+          if (!isObj(sl)) { errors.push('slot ' + idx + ' must be object'); return; }
+          Object.keys(sl).forEach((sk) => { if (slotAllowed.indexOf(sk) < 0) errors.push('unknown slot key: ' + sk); });
+          if (typeof sl.label !== 'string' || !sl.label.trim() || sl.label.length > 80) errors.push('slot ' + idx + ' bad label');
+          if (SEASONS16.indexOf(sl.season) < 0) errors.push('slot ' + idx + ' bad season');
+          const expFam = String(sl.season || '').trim().split(/\s+/).pop();
+          if (sl.family !== expFam) errors.push('slot ' + idx + ' family mismatch');
+          if (!Array.isArray(sl.lab) || sl.lab.length !== 3 || !sl.lab.every((v) => typeof v === 'number' && isFinite(v))) errors.push('slot ' + idx + ' bad lab');
+          if (allowedCast.indexOf(sl.castLevel) < 0) errors.push('slot ' + idx + ' bad castLevel');
+          if (typeof sl.castFixApplied !== 'boolean') errors.push('slot ' + idx + ' bad castFixApplied');
+        });
+      }
+      if (typeof raw.familyAgreement !== 'number' || raw.familyAgreement < 0 || raw.familyAgreement > 1) errors.push('bad familyAgreement');
+      if (typeof raw.seasonAgreement !== 'number' || raw.seasonAgreement < 0 || raw.seasonAgreement > 1) errors.push('bad seasonAgreement');
+      if (typeof raw.spreadDe2000 !== 'number' || !isFinite(raw.spreadDe2000) || raw.spreadDe2000 < 0 || raw.spreadDe2000 > 200) errors.push('bad spreadDe2000');
+      if (typeof raw.trustScore !== 'number' || !Number.isInteger(raw.trustScore) || raw.trustScore < 0 || raw.trustScore > 100) errors.push('bad trustScore');
+      if (allowedLabels.indexOf(raw.label) < 0) errors.push('bad label');
+      if (SEASONS16.indexOf(raw.stableSeason) < 0) errors.push('bad stableSeason');
+      if (errors.length) return { ok: false, errors };
+      const clean = JSON.parse(serialized);
+      clean.slots.forEach((sl) => { sl.lab = [Number(sl.lab[0].toFixed(1)), Number(sl.lab[1].toFixed(1)), Number(sl.lab[2].toFixed(1))]; });
+      return { ok: true, value: clean };
+    }
+
+    function loadConsistency() {
+      const r = readJson(CONSISTENCY_KEY);
+      if (r.status === 'empty' || r.status === 'unavailable') return { status: r.status, consistency: null };
+      if (r.status === 'corrupt') { backupOnce(CONSISTENCY_KEY, r.raw); return { status: 'corrupt', consistency: null }; }
+      if (isObj(r.data) && typeof r.data.schemaVersion === 'number' && r.data.schemaVersion > 1) return { status: 'newer_version', consistency: null };
+      const v = validateConsistencyRecord(r.data);
+      if (!v.ok) { backupOnce(CONSISTENCY_KEY, r.raw); return { status: 'invalid', consistency: null, errors: v.errors }; }
+      return { status: 'ok', consistency: v.value };
+    }
+
+    function saveConsistency(recObj) {
+      const cur = loadConsistency();
+      if (cur.status === 'newer_version') return { ok: false, errors: ['newer version'] };
+      const candidate = isObj(recObj) ? Object.assign({ schemaVersion: 1, createdAt: recObj.createdAt || now() }, recObj) : recObj;
+      const v = validateConsistencyRecord(candidate);
+      if (!v.ok) return { ok: false, errors: v.errors };
+      const w = write(CONSISTENCY_KEY, v.value);
+      return w.ok ? { ok: true, consistency: v.value } : w;
+    }
+
+    function clearConsistency() {
+      try { storage.removeItem(CONSISTENCY_KEY); } catch (_) { /* ignore */ }
+      return { ok: true };
+    }
+
     // ---- export / import / reset
     function exportAll() {
       const shop = loadShopping();
       const cap = loadCapsule();
       const occ = loadOccasions();
+      const cons = loadConsistency();
       const payload = {
         exportVersion: 1,
         exportedAt: now(),
@@ -544,6 +613,7 @@
       if (shop.status === 'ok' && (shop.shopping.matchItems.length || shop.shopping.impulseItems.length)) payload.shopping = shop.shopping;
       if (cap.status === 'ok' && cap.capsule) payload.capsule = cap.capsule;
       if (occ.status === 'ok' && occ.occasions.plans.length) payload.occasions = occ.occasions;
+      if (cons.status === 'ok' && cons.consistency) payload.consistency = cons.consistency;
       return JSON.stringify(payload, null, 2);
     }
 
@@ -556,20 +626,25 @@
       try { d = JSON.parse(text); } catch (_) { return { ok: false, errors: ['not valid JSON'] }; }
       if (!isObj(d) || d.exportVersion !== 1) return { ok: false, errors: ['unsupported or missing exportVersion'] };
       const errors = [];
-      let pv = null; let wv = null;
+      let pv = null; let wv = null; let cv = null;
       if (d.profile !== null && d.profile !== undefined) { pv = validateProfile(d.profile); if (!pv.ok) pv.errors.forEach((e) => errors.push('profile: ' + e)); }
       if (d.wardrobe !== null && d.wardrobe !== undefined) { wv = validateWardrobe(d.wardrobe); if (!wv.ok) wv.errors.forEach((e) => errors.push('wardrobe: ' + e)); }
       if (d.shopping !== undefined && d.shopping !== null && !isObj(d.shopping)) errors.push('shopping: must be an object');
       if (d.capsule !== undefined && d.capsule !== null && !isObj(d.capsule)) errors.push('capsule: must be an object');
       if (d.occasions !== undefined && d.occasions !== null && !isObj(d.occasions)) errors.push('occasions: must be an object');
+      if (d.consistency !== undefined && d.consistency !== null) {
+        cv = validateConsistencyRecord(d.consistency);
+        if (!cv.ok) cv.errors.forEach((e) => errors.push('consistency: ' + e));
+      }
       if (errors.length) return { ok: false, errors };
       if (!options.replace) {
         const lp = loadProfile(); const lw = loadWardrobe();
-        const ls = loadShopping(); const lc = loadCapsule(); const lo = loadOccasions();
+        const ls = loadShopping(); const lc = loadCapsule(); const lo = loadOccasions(); const lcon = loadConsistency();
         if ((pv && lp.status === 'ok') || (wv && lw.status === 'ok' && lw.wardrobe.items.length)
             || (d.shopping && ls.status === 'ok' && (ls.shopping.matchItems.length || ls.shopping.impulseItems.length))
             || (d.capsule && lc.status === 'ok' && lc.capsule)
-            || (d.occasions && lo.status === 'ok' && lo.occasions.plans.length)) {
+            || (d.occasions && lo.status === 'ok' && lo.occasions.plans.length)
+            || (cv && lcon.status === 'ok' && lcon.consistency)) {
           return { ok: false, errors: ['existing data found; pass { replace: true } after the customer confirms'] };
         }
       }
@@ -579,6 +654,7 @@
       if (d.shopping && isObj(d.shopping)) { const w = saveShopping(d.shopping); if (!w.ok) return w; imported.push('shopping'); }
       if (d.capsule && isObj(d.capsule)) { const w = saveCapsule(d.capsule); if (!w.ok) return w; imported.push('capsule'); }
       if (d.occasions && isObj(d.occasions)) { const w = write(OCCASIONS_KEY, { schemaVersion: 1, updatedAt: now(), plans: Array.isArray(d.occasions.plans) ? d.occasions.plans.slice(0, 60) : [] }); if (!w.ok) return w; imported.push('occasions'); }
+      if (cv) { const w = write(CONSISTENCY_KEY, cv.value); if (!w.ok) return w; imported.push('consistency'); }
       return { ok: true, imported, ignored: ['colourResults'] };
     }
 
@@ -591,6 +667,7 @@
         SHOPPING_KEY, SHOPPING_KEY + BACKUP_SUFFIX,
         CAPSULE_KEY, CAPSULE_KEY + BACKUP_SUFFIX,
         OCCASIONS_KEY, OCCASIONS_KEY + BACKUP_SUFFIX,
+        CONSISTENCY_KEY, CONSISTENCY_KEY + BACKUP_SUFFIX,
         PROGRESS_KEY
       ].forEach((k) => {
         try { if (storage.getItem(k) !== null) { storage.removeItem(k); removed.push(k); } } catch (_) { /* ignore */ }
@@ -608,6 +685,7 @@
       loadShopping, saveShopping, addShoppingMatch, updateShoppingMatch, removeShoppingMatch,
       loadCapsule, saveCapsule,
       loadOccasions, saveOccasionPlan, removeOccasionPlan,
+      loadConsistency, saveConsistency, clearConsistency,
       loadProgress, recordProgress,
       exportAll, importAll, reset
     };
@@ -693,6 +771,18 @@
     if (input && input.blueprintSummary && Array.isArray(input.blueprintSummary.lines) && input.blueprintSummary.lines.length) {
       sections.push({ id: 'blueprint', title: 'Colour & beauty recommendations', lines: input.blueprintSummary.lines });
     }
+    if (input && isObj(input.consistency) && typeof input.consistency.trustScore === 'number') {
+      const cn = input.consistency;
+      sections.push({
+        id: 'consistency',
+        title: 'Consistency check',
+        lines: [
+          'Trust Score: ' + cn.trustScore + '/100 (' + cn.label + ')',
+          'Most consistent direction across ' + cn.n + ' lighting setups: ' + cn.stableSeason + ' (spread ΔE2000 ' + cn.spreadDe2000 + ')',
+          'Consistency means your photos agree with each other; it does not guarantee accuracy.'
+        ]
+      });
+    }
     if (profile && ((profile.fit && profile.fit.notes) || (profile.wardrobe && profile.wardrobe.notes))) {
       const nLines = [];
       if (profile.fit && profile.fit.notes) nLines.push('Fit & comfort notes: ' + profile.fit.notes);
@@ -724,7 +814,7 @@
   }
 
   return {
-    PROFILE_KEY, WARDROBE_KEY, SHOPPING_KEY, CAPSULE_KEY, OCCASIONS_KEY, PROGRESS_KEY, RESULTS_KEY, SEASONS16, ENUMS,
+    PROFILE_KEY, WARDROBE_KEY, SHOPPING_KEY, CAPSULE_KEY, OCCASIONS_KEY, PROGRESS_KEY, CONSISTENCY_KEY, RESULTS_KEY, SEASONS16, ENUMS,
     createStorage, createSharedStore,
     validateProfile, validateItem, validateWardrobe, emptyProfile,
     costPerWear, buildReport, renderText, renderHtml

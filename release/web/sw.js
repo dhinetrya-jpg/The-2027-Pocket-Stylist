@@ -1,7 +1,7 @@
 /* F10 Versioned Offline Service Worker — Same-Origin Only, <= 12 MB Core Shell */
 'use strict';
 
-const CACHE_VERSION = "glowup-v3-d57afff160";
+const CACHE_VERSION = "glowup-v3-66a3c2e8df";
 const LAZY_CACHE = CACHE_VERSION + '-assets';
 const PRECACHE_URLS = [
   "./",
@@ -29,6 +29,7 @@ const PRECACHE_URLS = [
   "./js/studio_v2_tools.js",
   "./js/closet_worker.js",
   "./js/shared_store.js",
+  "./js/viral_tools.js",
   "./blueprint/",
   "./blueprint/index.html",
   "./planner/",

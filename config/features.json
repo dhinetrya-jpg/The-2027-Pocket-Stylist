@@ -10,5 +10,8 @@
   "pwa": true,
   "human_review": false,
   "drape_duel": false,
-  "palette_twins": false
+  "palette_twins": false,
+  "drape_reveal": true,
+  "consistency_check": true,
+  "colour_passport": true
 }

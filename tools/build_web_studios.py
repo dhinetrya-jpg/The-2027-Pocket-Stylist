@@ -92,6 +92,460 @@ def build_studios(root: Path = ROOT) -> None:
     thresholds = json.loads((root / "config" / "thresholds.json").read_text(encoding="utf-8"))
     guides_path = root / "data" / "season_guides.json"
     season_guides = json.loads(guides_path.read_text(encoding="utf-8")) if guides_path.exists() else {}
+    arch_path = root / "data" / "passport_archetypes.json"
+    if not arch_path.exists():
+        arch_path = ROOT / "data" / "passport_archetypes.json"
+    passport_archetypes = json.loads(arch_path.read_text(encoding="utf-8")) if arch_path.exists() else {}
+    viral_js_needed = any(bool(features.get(k)) for k in ("drape_reveal", "consistency_check", "colour_passport"))
+    viral_script_tag = '<script src="../js/viral_tools.js"></script>' if viral_js_needed else ""
+    passport_modal_html = """
+<div class="save-modal-backdrop" id="passportModal" role="dialog" aria-modal="true" aria-labelledby="passportModalTitle">
+  <div class="save-modal" style="max-width:460px;max-height:92vh;overflow-y:auto;">
+    <h2 id="passportModalTitle" style="font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 8px;">Your Colour Passport</h2>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;" role="group" aria-label="Choose Colour Passport size">
+      <button type="button" class="pill active" id="passSize4x5Btn" data-pass-size="1080x1350">1080&times;1350 (Feed 4:5)</button>
+      <button type="button" class="pill" id="passSize9x16Btn" data-pass-size="1080x1920">1080&times;1920 (Story 9:16)</button>
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;font-weight:600;margin-bottom:8px;">
+      <input type="checkbox" id="passIncludePhotoChk"> Include my photo
+    </label>
+    <img id="passportPreviewImg" alt="Colour Passport preview" style="width:100%;max-height:46vh;object-fit:contain;border-radius:8px;border:1px solid #EAE2D6;margin-bottom:10px;">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-gold" id="sharePassportBtn" style="display:none;">Share Passport</button>
+      <a class="btn btn-gold" id="downloadPassportLink" href="#" download="capsule-glow-passport.png">Download PNG</a>
+      <button type="button" class="btn btn-secondary" id="closePassportModalBtn">Close</button>
+    </div>
+  </div>
+</div>""" if features.get("colour_passport") else ""
+
+    reveal_modal_html = """
+<div class="save-modal-backdrop" id="revealModal" role="dialog" aria-modal="true" aria-labelledby="revealModalTitle">
+  <div class="save-modal" style="max-width:490px;max-height:92vh;overflow-y:auto;text-align:left;">
+    <h2 id="revealModalTitle" style="font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0 0 6px;text-align:center;">9:16 Drape Reveal Video</h2>
+    <div style="display:grid;gap:6px;margin-bottom:8px;">
+      <label style="font-size:12.5px;font-weight:600;display:flex;flex-direction:column;gap:4px;">Compare season:
+        <select id="revealCompareSelect" class="export-select"></select>
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealShowNameChk" checked> Show season name</label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealPrivacyCropChk"> Privacy crop (lower face &amp; neck only)</label>
+      <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:12.5px;"><input type="checkbox" id="revealShowSwatchesChk"> Add my 6 signature colours at the end</label>
+    </div>
+    <div id="revealProgressWrap" style="display:none;margin:8px 0;">
+      <div role="progressbar" id="revealProgressBar" aria-label="Drape Reveal encoding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:14px;background:#EAE2D6;border-radius:999px;overflow:hidden;">
+        <div id="revealProgressFill" style="width:0%;height:100%;background:#C8A97E;"></div>
+      </div>
+      <div id="revealProgressText" style="font-size:12px;color:#4A423B;margin-top:4px;text-align:center;">Rendering 9:16 reveal on your device...</div>
+    </div>
+    <div id="revealOutputMount" style="text-align:center;"></div>
+    <p style="font-size:12px;color:#4A423B;margin:8px 0;text-align:center;">This video contains your photo. Nothing is uploaded &mdash; you choose where to share it.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary btn-sm" id="regenRevealBtn">Regenerate</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="cancelRevealBtn" disabled>Cancel</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="closeRevealModalBtn">Close</button>
+    </div>
+  </div>
+</div>""" if features.get("drape_reveal") else ""
+
+    reveal_seasons_btn_js = (
+        '`<button type="button" class="btn btn-gold btn-sm" id="createRevealSeasonsBtn" ${(state.imgSrc && state.imgSrc !== DEMO_SVG && getActiveSavedSeasonRecord()) ? \'\' : \'disabled title="Upload a selfie and save a season first to create your Reveal Video"\'}>&#127916; Create Reveal Video</button>`'
+        if features.get("drape_reveal")
+        else "''"
+    )
+    reveal_seasons_bind_js = (
+        "if (document.getElementById('createRevealSeasonsBtn')) { document.getElementById('createRevealSeasonsBtn').addEventListener('click', () => openRevealModal()); }"
+        if features.get("drape_reveal")
+        else ""
+    )
+    passport_palette_btn_js = (
+        '`<button type="button" class="btn btn-gold btn-sm" id="createPassportStudioBtn" ${getActiveSavedSeasonRecord() ? \'\' : \'disabled title="Save a season first (Tab 3 or Settle-It), then come back."\'}>&#129706; Create Colour Passport</button>`'
+        if features.get("colour_passport")
+        else "''"
+    )
+    passport_palette_bind_js = (
+        "if (document.getElementById('createPassportStudioBtn')) { document.getElementById('createPassportStudioBtn').addEventListener('click', () => openPassportModal()); }"
+        if features.get("colour_passport")
+        else ""
+    )
+    reveal_palette_btn_js = (
+        '`<button type="button" class="btn btn-gold btn-sm" id="createRevealPaletteBtn" ${(state.imgSrc && state.imgSrc !== DEMO_SVG && getActiveSavedSeasonRecord()) ? \'\' : \'disabled title="Upload a selfie and save a season first to create your Reveal Video"\'}>&#127916; Create Reveal Video</button>`'
+        if features.get("drape_reveal")
+        else "''"
+    )
+    reveal_palette_bind_js = (
+        "if (document.getElementById('createRevealPaletteBtn')) { document.getElementById('createRevealPaletteBtn').addEventListener('click', () => openRevealModal()); }"
+        if features.get("drape_reveal")
+        else ""
+    )
+
+    passport_runtime_js = """
+let activePassportUrl = null;
+let activePassportTimer = null;
+let activePassportFile = null;
+
+function revokePassportUrl() {
+  if (activePassportTimer) { clearTimeout(activePassportTimer); activePassportTimer = null; }
+  if (activePassportUrl) { URL.revokeObjectURL(activePassportUrl); activePassportUrl = null; }
+  activePassportFile = null;
+}
+
+async function renderPassportIntoModal() {
+  if (!FEATURES.colour_passport || !window.GlowViral) return;
+  const rec = getActiveSavedSeasonRecord();
+  if (!rec) return;
+  const sObj = SEASONS.find(s => s.season_name === rec.season) || SEASONS[0];
+  const gObj = SEASON_GUIDES[sObj.season_name];
+  const metals = (gObj && gObj.gems_accessories && gObj.gems_accessories.metal_finishes) ? gObj.gems_accessories.metal_finishes : sObj.best_metals;
+  const cons = sharedStore ? sharedStore.loadConsistency().consistency : null;
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
+
+  let photoImg = null;
+  if (state.passportIncludePhoto && state.imgSrc && state.imgSrc !== DEMO_SVG) {
+    photoImg = await new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = state.imgSrc;
+    });
+  }
+
+  const cv = document.createElement('canvas');
+  GlowViral.renderColourPassportCanvas(cv, {
+    size: state.passportSize,
+    seasonObj: sObj,
+    runnerUp: rec.runnerUp,
+    confidence: rec.confidence,
+    consistency: cons,
+    archetypes: PASSPORT_ARCHETYPES,
+    metals,
+    brandUpper: BRAND_UPPER,
+    editionUpper: EDITION_UPPER,
+    photoImage: photoImg
+  });
+
+  const blob = await new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+  cv.width = 0; cv.height = 0;
+  if (!blob) return;
+
+  revokePassportUrl();
+  activePassportUrl = URL.createObjectURL(blob);
+  const tag = state.passportSize === '1080x1920' ? '9x16' : '4x5';
+  const fname = `capsule-glow-passport-${GlowViral.seasonSlug(sObj.season_name)}-${tag}.png`;
+  try {
+    activePassportFile = new File([blob], fname, { type: 'image/png' });
+  } catch (_) {
+    activePassportFile = null;
+  }
+
+  const imgEl = document.getElementById('passportPreviewImg');
+  const dlEl = document.getElementById('downloadPassportLink');
+  const shEl = document.getElementById('sharePassportBtn');
+  if (imgEl) imgEl.src = activePassportUrl;
+  if (dlEl) { dlEl.href = activePassportUrl; dlEl.download = fname; }
+  if (shEl) {
+    const canSh = Boolean(activePassportFile && navigator.canShare && navigator.share && navigator.canShare({ files: [activePassportFile] }));
+    shEl.style.display = canSh ? 'inline-flex' : 'none';
+  }
+  activePassportTimer = setTimeout(revokePassportUrl, 60000);
+}
+
+function openPassportModal() {
+  const modal = document.getElementById('passportModal');
+  if (!modal || !getActiveSavedSeasonRecord()) return;
+  lastFocusedBeforeModal = document.activeElement;
+  modal.classList.add('open');
+  renderPassportIntoModal();
+  announce('Colour Passport ready.');
+}
+
+function closePassportModal() {
+  const modal = document.getElementById('passportModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  revokePassportUrl();
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
+}
+
+if (FEATURES.colour_passport && document.getElementById('passportModal')) {
+  document.querySelectorAll('[data-pass-size]').forEach(btn => btn.addEventListener('click', () => {
+    state.passportSize = btn.dataset.passSize;
+    document.querySelectorAll('[data-pass-size]').forEach(x => x.classList.toggle('active', x === btn));
+    renderPassportIntoModal();
+  }));
+  document.getElementById('passIncludePhotoChk').addEventListener('change', (e) => {
+    state.passportIncludePhoto = e.target.checked;
+    renderPassportIntoModal();
+  });
+  document.getElementById('sharePassportBtn').addEventListener('click', async () => {
+    if (activePassportFile && navigator.share) {
+      try { await navigator.share({ files: [activePassportFile], title: 'My Colour Passport' }); } catch (_) {}
+    }
+  });
+  document.getElementById('closePassportModalBtn').addEventListener('click', closePassportModal);
+  document.getElementById('passportModal').addEventListener('click', (e) => { if (e.target.id === 'passportModal') closePassportModal(); });
+}""" if features.get("colour_passport") else ""
+
+    reveal_runtime_js = """
+let activeRevealUrls = [];
+let activeRevealTimer = null;
+let activeRevealCancelFn = null;
+
+function revokeRevealUrls() {
+  if (activeRevealTimer) { clearTimeout(activeRevealTimer); activeRevealTimer = null; }
+  activeRevealUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (_) {} });
+  activeRevealUrls = [];
+}
+
+async function loadScaledRevealBitmap(srcUrl) {
+  const im = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = srcUrl;
+  });
+  const nw = im.naturalWidth || im.width || 480;
+  const nh = im.naturalHeight || im.height || 480;
+  const sc = Math.min(1, 1080 / Math.max(1, nw));
+  const tw = Math.max(32, Math.round(nw * sc));
+  const th = Math.max(32, Math.round(nh * sc));
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bmp = await createImageBitmap(im, { resizeWidth: tw, resizeHeight: th });
+      return { source: bmp, close: () => { try { bmp.close(); } catch (_) {} } };
+    } catch (_) {}
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = tw; tmp.height = th;
+  tmp.getContext('2d').drawImage(im, 0, 0, tw, th);
+  return { source: tmp, close: () => { tmp.width = 0; tmp.height = 0; } };
+}
+
+async function runRevealGeneration() {
+  if (!FEATURES.drape_reveal || !window.GlowViral) return;
+  if (activeRevealCancelFn) activeRevealCancelFn();
+  revokeRevealUrls();
+
+  const rec = getActiveSavedSeasonRecord();
+  if (!rec || !state.imgSrc || state.imgSrc === DEMO_SVG) return;
+  const yourS = SEASONS.find(s => s.season_name === rec.season) || SEASONS[0];
+  const compSel = document.getElementById('revealCompareSelect');
+  const compName = (compSel && compSel.value) || GlowViral.pickCompareSeason(SEASONS, yourS.season_name);
+  const compS = SEASONS.find(s => s.season_name === compName) || SEASONS.find(s => s.season_name !== yourS.season_name);
+
+  const showName = document.getElementById('revealShowNameChk').checked;
+  const privCrop = document.getElementById('revealPrivacyCropChk').checked;
+  const showSw = document.getElementById('revealShowSwatchesChk').checked;
+
+  const progWrap = document.getElementById('revealProgressWrap');
+  const progBar = document.getElementById('revealProgressBar');
+  const progFill = document.getElementById('revealProgressFill');
+  const progTxt = document.getElementById('revealProgressText');
+  const outMount = document.getElementById('revealOutputMount');
+  const cancelBtn = document.getElementById('cancelRevealBtn');
+  outMount.innerHTML = '';
+
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (_) {}
+  }
+
+  const bmpWrap = await loadScaledRevealBitmap(state.imgSrc);
+  const timeline = GlowViral.buildRevealTimeline({ durationMs: 8000, fps: 30 });
+  const slug = GlowViral.seasonSlug(yourS.season_name);
+  const frameOpts = {
+    yourSeason: yourS,
+    compareSeason: compS,
+    photoSource: bmpWrap.source,
+    showSeasonName: showName,
+    privacyCrop: privCrop,
+    showSwatches: showSw,
+    brandName: BRAND_NAME,
+    brandUpper: BRAND_UPPER
+  };
+
+  const supportedMime = (typeof window.MediaRecorder !== 'undefined' && typeof window.MediaRecorder.isTypeSupported === 'function')
+    ? GlowViral.pickRecorderMime((m) => window.MediaRecorder.isTypeSupported(m))
+    : null;
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext('2d');
+  const canRecordVideo = Boolean(supportedMime && typeof cv.captureStream === 'function');
+
+  if (!canRecordVideo) {
+    const frameSpecs = [
+      { label: 'Split-Screen Reveal (1080x1920)', ms: 4800, fn: `capsule-glow-reveal-${slug}.png` },
+      { label: '1. Title Card', ms: 400, fn: `capsule-glow-reveal-${slug}-1-title.png` },
+      { label: '2. Compare Colour', ms: 1400, fn: `capsule-glow-reveal-${slug}-2-compare.png` },
+      { label: '3. Your Colour', ms: 6300, fn: `capsule-glow-reveal-${slug}-3-yours.png` },
+      { label: '4. Outro', ms: 7500, fn: `capsule-glow-reveal-${slug}-4-outro.png` }
+    ];
+    const items = [];
+    for (const fs of frameSpecs) {
+      GlowViral.renderRevealFrame(ctx, fs.ms, timeline, frameOpts);
+      const b = await new Promise(res => cv.toBlob(res, 'image/png'));
+      if (b) {
+        const u = URL.createObjectURL(b);
+        activeRevealUrls.push(u);
+        items.push({ ...fs, url: u });
+      }
+    }
+    cv.width = 0; cv.height = 0;
+    bmpWrap.close();
+    progWrap.style.display = 'none';
+    if (items.length > 0) {
+      outMount.innerHTML = `
+        <div class="shortlist-box" id="revealFallbackNotice" style="background:#FFF8F6;text-align:left;margin:6px 0;">
+          Video isn't supported on this browser — here are share-ready images instead.
+        </div>
+        <img id="revealFallbackImg" src="${items[0].url}" alt="1080x1920 split-screen drape reveal" style="width:100%;max-height:40vh;object-fit:contain;border-radius:8px;border:1px solid #EAE2D6;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-gold btn-sm" id="downloadRevealBtn" href="${items[0].url}" download="${items[0].fn}">Download Split Reveal PNG</a>
+          ${items.slice(1).map((it, idx) => `<a class="btn btn-secondary btn-sm" href="${it.url}" download="${it.fn}">Frame ${idx + 1}</a>`).join('')}
+        </div>`;
+      activeRevealTimer = setTimeout(revokeRevealUrls, 60000);
+    }
+    announce('Share-ready reveal images generated.');
+    return;
+  }
+
+  progWrap.style.display = 'block';
+  cancelBtn.disabled = false;
+  let cancelled = false;
+  let rafId = null;
+  let tickTimer = null;
+  let safetyTimer = null;
+  const stream = cv.captureStream(30);
+  const chunks = [];
+  let recorder;
+  try {
+    recorder = new MediaRecorder(stream, { mimeType: supportedMime, videoBitsPerSecond: 4000000 });
+  } catch (_) {
+    recorder = new MediaRecorder(stream);
+  }
+
+  const cleanupRecording = () => {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+    stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+    cv.width = 0; cv.height = 0;
+    bmpWrap.close();
+    cancelBtn.disabled = true;
+    activeRevealCancelFn = null;
+  };
+
+  activeRevealCancelFn = () => {
+    cancelled = true;
+    try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+    cleanupRecording();
+    progWrap.style.display = 'none';
+    outMount.innerHTML = '<div style="font-size:12.5px;color:#4A423B;padding:8px;">Reveal generation cancelled and memory released.</div>';
+    announce('Reveal generation cancelled.');
+  };
+
+  recorder.ondataavailable = (ev) => {
+    if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+  };
+
+  recorder.onstop = () => {
+    if (cancelled) return;
+    cleanupRecording();
+    progWrap.style.display = 'none';
+    const finalMime = recorder.mimeType || supportedMime;
+    const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type: finalMime });
+    const url = URL.createObjectURL(blob);
+    activeRevealUrls.push(url);
+    const fname = `capsule-glow-reveal-${slug}.${ext}`;
+    let shareFile = null;
+    try { shareFile = new File([blob], fname, { type: finalMime }); } catch (_) {}
+    const canSh = Boolean(shareFile && navigator.canShare && navigator.share && navigator.canShare({ files: [shareFile] }));
+    const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    outMount.innerHTML = `
+      <video id="revealPreviewVideo" src="${url}" data-mime="${finalMime}" data-bytes="${blob.size}" controls playsinline muted ${reducedMotion ? '' : 'autoplay'} style="width:100%;max-height:42vh;border-radius:8px;border:1px solid #EAE2D6;background:#1E1E1E;margin-bottom:8px;"></video>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        ${canSh ? '<button type="button" class="btn btn-gold" id="shareRevealVideoBtn">Share Video</button>' : ''}
+        <a class="btn btn-gold" id="downloadRevealBtn" href="${url}" download="${fname}">Download Video (.${ext})</a>
+      </div>`;
+    if (canSh && document.getElementById('shareRevealVideoBtn')) {
+      document.getElementById('shareRevealVideoBtn').addEventListener('click', async () => {
+        try { await navigator.share({ files: [shareFile], title: 'My Drape Reveal' }); } catch (_) {}
+      });
+    }
+    activeRevealTimer = setTimeout(revokeRevealUrls, 60000);
+    announce('Drape Reveal video ready.');
+  };
+
+  GlowViral.renderRevealFrame(ctx, 0, timeline, frameOpts);
+  recorder.start(250);
+  const t0 = performance.now();
+
+  const paintStep = () => {
+    if (cancelled) return;
+    const elapsed = performance.now() - t0;
+    const pct = Math.min(100, Math.round((elapsed / timeline.durationMs) * 100));
+    progBar.setAttribute('aria-valuenow', String(pct));
+    progFill.style.width = pct + '%';
+    progTxt.textContent = `Encoding 9:16 reveal on device... ${pct}%`;
+    if (elapsed >= timeline.durationMs) {
+      GlowViral.renderRevealFrame(ctx, timeline.durationMs - 1, timeline, frameOpts);
+      try { if (recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+      return;
+    }
+    GlowViral.renderRevealFrame(ctx, elapsed, timeline, frameOpts);
+    const vt = stream.getVideoTracks()[0];
+    if (vt && typeof vt.requestFrame === 'function') { try { vt.requestFrame(); } catch (_) {} }
+  };
+
+  const rafLoop = () => {
+    if (cancelled || recorder.state === 'inactive') return;
+    paintStep();
+    rafId = requestAnimationFrame(rafLoop);
+  };
+  tickTimer = setInterval(paintStep, 33);
+  rafId = requestAnimationFrame(rafLoop);
+
+  safetyTimer = setTimeout(() => {
+    if (!cancelled && recorder.state !== 'inactive') {
+      cancelled = true;
+      try { recorder.stop(); } catch (_) {}
+      cleanupRecording();
+      progWrap.style.display = 'none';
+      outMount.innerHTML = '<div class="shortlist-box" style="border-color:#9E1B32;">Video generation took longer than 30 seconds on this device — please try again with fewer background tabs open.</div>';
+    }
+  }, 30000);
+}
+
+function openRevealModal() {
+  const modal = document.getElementById('revealModal');
+  const rec = getActiveSavedSeasonRecord();
+  if (!modal || !rec || !state.imgSrc || state.imgSrc === DEMO_SVG) return;
+  lastFocusedBeforeModal = document.activeElement;
+  const sel = document.getElementById('revealCompareSelect');
+  const defComp = GlowViral.pickCompareSeason(SEASONS, rec.season);
+  sel.innerHTML = SEASONS.filter(s => s.season_name !== rec.season)
+    .map(s => `<option value="${s.season_name}" ${s.season_name === defComp ? 'selected' : ''}>${s.season_name}</option>`).join('');
+  modal.classList.add('open');
+  runRevealGeneration();
+}
+
+function closeRevealModal() {
+  const modal = document.getElementById('revealModal');
+  if (!modal) return;
+  if (activeRevealCancelFn) activeRevealCancelFn();
+  revokeRevealUrls();
+  modal.classList.remove('open');
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
+}
+
+if (FEATURES.drape_reveal && document.getElementById('revealModal')) {
+  document.getElementById('regenRevealBtn').addEventListener('click', () => runRevealGeneration());
+  document.getElementById('cancelRevealBtn').addEventListener('click', () => { if (activeRevealCancelFn) activeRevealCancelFn(); });
+  document.getElementById('closeRevealModalBtn').addEventListener('click', closeRevealModal);
+  document.getElementById('revealModal').addEventListener('click', (e) => { if (e.target.id === 'revealModal') closeRevealModal(); });
+}""" if features.get("drape_reveal") else ""
     prompts_data = json.loads((root / "prompts" / "prompts_v2.json").read_text(encoding="utf-8"))
     prompt_01_tpl = prompts_data["prompts"][0]["template"]
     i18n = json.loads((root / "i18n" / "en.json").read_text(encoding="utf-8"))
@@ -266,6 +720,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     extra_tabs_html = []
     if features.get("settle_it"):
         extra_tabs_html.append('<button type="button" class="tab-btn" role="tab" id="tabBtn-settle" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="settle">5. Settle It</button>')
+    if features.get("consistency_check"):
+        extra_tabs_html.append('<button type="button" class="tab-btn" role="tab" id="tabBtn-consistency" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="consistency">&#10003; Consistency Check</button>')
     if features.get("colour_match"):
         extra_tabs_html.append('<button type="button" class="tab-btn" role="tab" id="tabBtn-match" aria-selected="false" aria-controls="tabContent" tabindex="-1" data-tab="match">6. Colour Match</button>')
     if features.get("saved_results"):
@@ -598,13 +1054,20 @@ footer.site-foot a {{ color:var(--ink); font-weight:600; padding:10px 14px; min-
   </div>
 </div>
 <canvas id="exportCanvas" width="1080" height="1350" hidden></canvas>
+{passport_modal_html}
+{reveal_modal_html}
 
 <script src="../js/color_science.js"></script>
 <script src="../js/studio_v2_tools.js"></script>
 <script src="../js/shared_store.js"></script>
+{viral_script_tag}
 <script>
 const FEATURES = {json.dumps(features)};
 const THRESHOLDS = {json.dumps(thresholds)};
+const PASSPORT_ARCHETYPES = {json.dumps(passport_archetypes, ensure_ascii=False)};
+const BRAND_NAME = {json.dumps(cfg["brand_name"])};
+const BRAND_UPPER = {json.dumps(cfg["brand_name"].upper())};
+const EDITION_UPPER = {json.dumps(cfg["edition_label"].upper())};
 const I18N = {json.dumps(i18n["studio"], ensure_ascii=False)};
 const SEASONS = {json.dumps(clean_seasons, ensure_ascii=False)};
 const TIE_BREAKERS = {json.dumps(TIE_BREAKERS_10, ensure_ascii=False)};
@@ -679,6 +1142,18 @@ let state = {{
   closetPendingFiles: null,
   closetRunning: false,
   closetCancel: false,
+  consistencySlots: [
+    {{ label: '1. Window daylight', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null }},
+    {{ label: '2. Different room or time of day', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null }},
+    {{ label: '3. Outdoor shade (or any third light)', w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek', cheekPt: null, refPt: null, castLevel: 'unmeasured', castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null }}
+  ],
+  consistencyKeepNote: '',
+  passportSize: '1080x1350',
+  passportIncludePhoto: false,
+  revealCompareSeason: '',
+  revealShowName: true,
+  revealPrivacyCrop: false,
+  revealShowSwatches: false,
   seasonChosenOnce: false,
   zoom: 1, panX: 0, panY: 0
 }};
@@ -696,7 +1171,7 @@ if (resultsStore) {{
 try {{
   const qp = new URLSearchParams(window.location.search);
   const reqTool = qp.get('tool');
-  if (reqTool && ['undertone', 'inclusive', 'seasons', 'tiebreakers', 'settle', 'match', 'mypalette', 'closet'].includes(reqTool)) {{
+  if (reqTool && ['undertone', 'inclusive', 'seasons', 'tiebreakers', 'settle', 'consistency', 'match', 'mypalette', 'closet'].includes(reqTool)) {{
     state.tab = reqTool;
   }}
 }} catch (_) {{}}
@@ -1236,6 +1711,7 @@ function render() {{
         <div class="season-nav-row">
           <button type="button" class="btn btn-secondary btn-sm" id="prevSeasonBtn">&larr; Prev</button>
           <button type="button" class="btn btn-gold btn-sm" id="inlineSaveCardBtn">Save ${{s.season_name}} Card (PNG)</button>
+          ${{{reveal_seasons_btn_js}}}
           <button type="button" class="btn btn-secondary btn-sm" id="nextSeasonBtn">Next &rarr;</button>
         </div>
         <div class="season-info">
@@ -1269,6 +1745,7 @@ function render() {{
       state.seasonIdx = (state.seasonIdx + 1) % SEASONS.length; state.seasonChosenOnce = true; updatePersistentBar(); render();
     }});
     document.getElementById('inlineSaveCardBtn').addEventListener('click', () => {{ document.getElementById('downloadCardBtn').click(); }});
+    {reveal_seasons_bind_js}
     document.getElementById('jumpTieBtn').addEventListener('click', () => {{
       const idx = TIE_BREAKERS.findIndex(p => (p[0] === s.season_name && p[1] === s.runner_up) || (p[1] === s.season_name && p[0] === s.runner_up));
       if (idx >= 0) state.tieIdx = idx;
@@ -1309,12 +1786,14 @@ function render() {{
         </div>
       </div>`;
     tabContent.innerHTML = `
-      <div class="pill-row">${{pills}}</div>
-      <p style="font-size:13px;color:var(--espresso);text-align:center;margin:0 0 8px;"><strong>Compare side by side:</strong> ${{pair[2]}}</p>
-      ${{settleBtn}}
-      <div class="split-grid">
-        ${{cardHTML(sA, 'splitA')}}
-        ${{cardHTML(sB, 'splitB')}}
+      <div id="mainStage">
+        <div class="pill-row">${{pills}}</div>
+        <p style="font-size:13px;color:var(--espresso);text-align:center;margin:0 0 8px;"><strong>Compare side by side:</strong> ${{pair[2]}}</p>
+        ${{settleBtn}}
+        <div class="split-grid">
+          ${{cardHTML(sA, 'splitA')}}
+          ${{cardHTML(sB, 'splitB')}}
+        </div>
       </div>`;
     tabContent.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {{ state.tieIdx = +b.dataset.t; render(); }}));
     tabContent.querySelectorAll('[data-choose]').forEach(b => b.addEventListener('click', () => selectWinner(b.dataset.choose)));
@@ -1328,6 +1807,8 @@ function render() {{
     attachStageInteractions(document.getElementById('splitB'));
   }} else if (state.tab === 'settle' && FEATURES.settle_it) {{
     renderSettleIt();
+  }} else if (state.tab === 'consistency' && FEATURES.consistency_check) {{
+    renderConsistencyCheck();
   }} else if (state.tab === 'match' && FEATURES.colour_match) {{
     renderColourMatch();
   }} else if (state.tab === 'mypalette' && FEATURES.saved_results) {{
@@ -1748,6 +2229,342 @@ function renderColourMatch() {{
 }}
 
 // ---------------------------------------------------------------------------
+// Feature B: Consistency Check ("Trust Score" across 2–3 lighting setups)
+// ---------------------------------------------------------------------------
+function getActiveSavedSeasonRecord() {{
+  const all = resultsStore ? resultsStore.loadAll() : [];
+  if (all.length > 0) {{
+    return all.find(r => r.id === state.activeSavedId) || all[0];
+  }}
+  if (sharedStore) {{
+    const p = sharedStore.loadProfile().profile;
+    if (p && p.colour && p.colour.primarySeason) {{
+      const sObj = SEASONS.find(x => x.season_name === p.colour.primarySeason);
+      if (sObj) {{
+        return {{
+          id: p.colour.resultId || 'profile-active',
+          season: sObj.season_name,
+          runnerUp: p.colour.alternativeSeason || sObj.runner_up,
+          confidence: p.colour.confidence || 'Leaning',
+          createdAt: p.updatedAt || new Date().toISOString()
+        }};
+      }}
+    }}
+  }}
+  return null;
+}}
+
+function resetSingleConsistencySlot(idx) {{
+  const labels = [
+    '1. Window daylight',
+    '2. Different room or time of day',
+    '3. Outdoor shade (or any third light)'
+  ];
+  const prev = state.consistencySlots[idx];
+  if (prev && prev.previewCv) {{ prev.previewCv.width = 0; prev.previewCv.height = 0; }}
+  state.consistencySlots[idx] = {{
+    label: labels[idx] || ('Slot ' + (idx + 1)),
+    w: 0, h: 0, rgba: null, previewCv: null, target: 'cheek',
+    cheekPt: null, refPt: null, castLevel: 'unmeasured',
+    castFixApplied: false, gains: [1, 1, 1], skinLab: null, season: null, family: null
+  }};
+}}
+
+function recomputeConsistencySlot(idx) {{
+  const sl = state.consistencySlots[idx];
+  if (!sl || !sl.rgba || !sl.w || !sl.h) return;
+  sl.gains = [1, 1, 1];
+  sl.castLevel = 'unmeasured';
+  sl.castFixApplied = false;
+  if (sl.refPt) {{
+    const refLin = GlowStudioV2.computePatchLinearMean(sl.rgba, sl.w, sl.h, sl.refPt.x, sl.refPt.y, 9);
+    const ev = GlowStudioV2.evaluateReferencePatch(refLin, THRESHOLDS);
+    if (ev.valid && !ev.noFixNeeded) {{
+      sl.gains = ev.gains;
+      sl.castLevel = ev.castLevel;
+      sl.castFixApplied = true;
+    }} else if (ev.valid && ev.noFixNeeded) {{
+      sl.castLevel = 'low';
+    }} else {{
+      sl.castLevel = 'invalid';
+    }}
+  }}
+  if (sl.cheekPt) {{
+    const rawLin = GlowStudioV2.computePatchLinearMean(sl.rgba, sl.w, sl.h, sl.cheekPt.x, sl.cheekPt.y, 9);
+    const adjLin = [
+      Math.max(0, Math.min(1, rawLin[0] * sl.gains[0])),
+      Math.max(0, Math.min(1, rawLin[1] * sl.gains[1])),
+      Math.max(0, Math.min(1, rawLin[2] * sl.gains[2]))
+    ];
+    const skinLab = GlowColor.xyzToLab(GlowColor.linearRgbToXyz(adjLin));
+    const ranked = GlowStudioV2.rankSeasonsForColour(skinLab, SEASONS);
+    sl.skinLab = skinLab;
+    sl.season = ranked[0].season_name;
+    sl.family = GlowViral.seasonFamily(sl.season);
+  }} else {{
+    sl.skinLab = null; sl.season = null; sl.family = null;
+  }}
+}}
+
+function paintConsistencySlotCanvas(idx) {{
+  const cv = document.getElementById('consCanvas_' + idx);
+  const sl = state.consistencySlots[idx];
+  if (!cv || !sl) return;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#EAE2D6';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  if (sl.previewCv && sl.w > 0 && sl.h > 0) {{
+    ctx.drawImage(sl.previewCv, 0, 0, cv.width, cv.height);
+    if (sl.cheekPt) {{
+      const cx = (sl.cheekPt.x / sl.w) * cv.width;
+      const cy = (sl.cheekPt.y / sl.h) * cv.height;
+      ctx.strokeStyle = '#1E1E1E'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.stroke();
+    }}
+    if (sl.refPt) {{
+      const rx = (sl.refPt.x / sl.w) * cv.width;
+      const ry = (sl.refPt.y / sl.h) * cv.height;
+      ctx.strokeStyle = '#C8A97E'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(rx - 6, ry - 6, 12, 12);
+    }}
+  }} else {{
+    ctx.fillStyle = '#4A423B';
+    ctx.font = '600 13px "DM Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Upload photo ' + (idx + 1), cv.width / 2, cv.height / 2);
+    ctx.textAlign = 'start';
+  }}
+}}
+
+function renderConsistencyCheck() {{
+  if (!window.GlowViral) return;
+  const activeRec = getActiveSavedSeasonRecord();
+  if (!activeRec) {{
+    tabContent.innerHTML = `
+      <div id="mainStage" style="max-width:680px;margin:0 auto;">
+        <div class="shortlist-box" style="text-align:center;padding:20px;">
+          <h2 style="font-family:'Playfair Display',Georgia,serif;margin:0 0 8px;font-size:20px;">Consistency Check (Trust Score)</h2>
+          <p style="margin:0 0 12px;color:var(--espresso);">Save a season first (Tab 3 or Settle-It), then come back.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" id="consGoTab3Btn">Go to Tab 3: All 16 Seasons &rarr;</button>
+            ${{FEATURES.settle_it ? `<button type="button" class="btn btn-secondary" id="consGoSettleBtn">Go to Settle-It &rarr;</button>` : ''}}
+          </div>
+        </div>
+      </div>`;
+    document.getElementById('consGoTab3Btn').addEventListener('click', () => activateTab('seasons', true));
+    if (document.getElementById('consGoSettleBtn')) {{
+      document.getElementById('consGoSettleBtn').addEventListener('click', () => activateTab('settle', true));
+    }}
+    return;
+  }}
+
+  const savedCheck = sharedStore ? sharedStore.loadConsistency().consistency : null;
+  const readySlots = state.consistencySlots.filter(s => s.season && s.skinLab);
+
+  const slotsHtml = state.consistencySlots.map((sl, idx) => `
+    <div style="background:var(--bg);border:1px solid var(--sand);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+      <strong style="font-size:13px;">${{sl.label}}</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <label class="btn btn-secondary btn-sm" for="consFile_${{idx}}" tabindex="0">Upload Photo ${{idx + 1}}</label>
+        <input type="file" id="consFile_${{idx}}" data-cons-file="${{idx}}" accept="image/*" capture="user" hidden>
+        <button type="button" class="btn btn-secondary btn-sm" id="consRetake_${{idx}}" data-cons-retake="${{idx}}" ${{sl.rgba ? '' : 'disabled'}}>Retake slot</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" role="group" aria-label="Sampling target for slot ${{idx + 1}}">
+        <button type="button" class="pill ${{sl.target === 'cheek' ? 'active' : ''}}" id="consModeCheek_${{idx}}" data-cons-mode="${{idx}}:cheek">1. Cheek Skin</button>
+        <button type="button" class="pill ${{sl.target === 'ref' ? 'active' : ''}}" id="consModeRef_${{idx}}" data-cons-mode="${{idx}}:ref">2. White Paper (Optional)</button>
+      </div>
+      <canvas id="consCanvas_${{idx}}" width="180" height="180" tabindex="0" aria-label="Slot ${{idx + 1}} photo canvas. Click to sample ${{sl.target === 'cheek' ? 'cheek skin' : 'white reference'}}." style="border:1.5px solid var(--gold);border-radius:10px;cursor:crosshair;background:#EAE2D6;align-self:center;"></canvas>
+      <div style="font-size:12px;color:var(--espresso);min-height:34px;" id="consSlotMeta_${{idx}}">
+        ${{sl.season ? `<strong>${{sl.season}}</strong> (${{sl.family}}) · Cast: ${{sl.castLevel}}${{sl.castFixApplied ? ' (fixed)' : ''}}` : (sl.rgba ? 'Tap cheek skin on canvas above (and optional white paper).' : 'No photo in this slot yet.')}}
+      </div>
+    </div>`).join('');
+
+  const resultHtml = savedCheck ? `
+    <div class="shortlist-box" id="consistencyResultCard" style="background:var(--white);border:2px solid var(--gold);margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--espresso);font-weight:700;">Lighting Consistency Result (${{savedCheck.n}} Setups)</div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;" id="trustScoreHeadline">Trust Score: ${{savedCheck.trustScore}}/100 · ${{savedCheck.label}}</div>
+        </div>
+        <span style="font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--sand);font-weight:700;">Stable Direction: ${{savedCheck.stableSeason}}</span>
+      </div>
+      <p style="font-size:13px;color:var(--espresso);margin:8px 0;">
+        Across ${{savedCheck.n}} lighting conditions, your season family matched <strong>${{Math.round(savedCheck.familyAgreement * 100)}}%</strong> of the time and exact sub-season matched <strong>${{Math.round(savedCheck.seasonAgreement * 100)}}%</strong> (max skin lighting spread: <strong>${{savedCheck.spreadDe2000}} ΔE2000</strong>).
+      </p>
+      <div style="overflow-x:auto;margin:8px 0;">
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+          <thead><tr style="background:var(--sand);text-align:left;"><th style="padding:6px 8px;">Lighting Slot</th><th style="padding:6px 8px;">Season</th><th style="padding:6px 8px;">Family</th><th style="padding:6px 8px;">Cast Level</th></tr></thead>
+          <tbody>
+            ${{savedCheck.slots.map(r => `<tr style="border-bottom:1px solid var(--sand);"><td style="padding:6px 8px;">${{r.label.replace(/</g,'&lt;')}}</td><td style="padding:6px 8px;"><strong>${{r.season}}</strong></td><td style="padding:6px 8px;">${{r.family}}</td><td style="padding:6px 8px;">${{r.castLevel}}${{r.castFixApplied ? ' (fixed)' : ''}}</td></tr>`).join('')}}
+          </tbody>
+        </table>
+      </div>
+      ${{savedCheck.stableSeason !== activeRec.season ? `
+        <div style="background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+          <span style="font-size:13px;">Your check leaned toward <strong>${{savedCheck.stableSeason}}</strong> (current saved season: <strong>${{activeRec.season}}</strong>).</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="useStableSeasonBtn">Use ${{savedCheck.stableSeason}} as my season</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="keepCurrentSeasonBtn">Keep my current season</button>
+          </div>
+        </div>` : ''}}
+      ${{state.consistencyKeepNote ? `<div style="font-size:12.5px;font-weight:600;color:var(--espresso);margin:4px 0;">${{state.consistencyKeepNote}}</div>` : ''}}
+      <p style="font-size:12px;color:var(--espresso);margin:8px 0 0;">Consistency means your photos agree with each other; it does not guarantee accuracy.</p>
+    </div>` : '';
+
+  tabContent.innerHTML = `
+    <div id="mainStage" style="max-width:780px;margin:0 auto;">
+      <details class="photo-tool" style="margin-top:0;margin-bottom:10px;">
+        <summary>How Consistency Check (Trust Score) works &amp; privacy</summary>
+        <div class="tool-inner">
+          Upload 2 or 3 filter-free selfies taken in different natural or room lights. Tap your cheek skin (and optionally a white collar or paper edge to reduce bulb cast). Everything runs in device RAM and photos are never stored or uploaded.
+        </div>
+      </details>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;">
+        ${{slotsHtml}}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;">
+        <span style="font-size:12.5px;color:var(--espresso);">Active season: <strong>${{activeRec.season}}</strong> · Completed slots: <strong>${{readySlots.length}}/3</strong> (min 2)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="calcTrustScoreBtn" ${{readySlots.length >= 2 ? '' : 'disabled'}}>Calculate Trust Score</button>
+          <button type="button" class="btn btn-secondary" id="clearConsistencyBtn">Clear check</button>
+        </div>
+      </div>
+      ${{resultHtml}}
+    </div>`;
+
+  for (let i = 0; i < 3; i++) {{ paintConsistencySlotCanvas(i); }}
+
+  tabContent.querySelectorAll('[data-cons-file]').forEach(inp => inp.addEventListener('change', async (e) => {{
+    const idx = +inp.dataset.consFile;
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const loadImg = () => new Promise((resolve, reject) => {{
+      const u = URL.createObjectURL(f);
+      const im = new Image();
+      im.onload = () => {{ URL.revokeObjectURL(u); resolve(im); }};
+      im.onerror = (err) => {{ URL.revokeObjectURL(u); reject(err); }};
+      im.src = u;
+    }});
+    try {{
+      const im = await loadImg();
+      const nw = im.naturalWidth || im.width || 240;
+      const nh = im.naturalHeight || im.height || 240;
+      const scale = Math.min(1, 1280 / Math.max(nw, nh));
+      const sw = Math.max(16, Math.round(nw * scale));
+      const sh = Math.max(16, Math.round(nh * scale));
+      const off = document.createElement('canvas');
+      off.width = sw; off.height = sh;
+      const octx = off.getContext('2d');
+      octx.drawImage(im, 0, 0, sw, sh);
+      const rgba = octx.getImageData(0, 0, sw, sh).data;
+      const prevCv = document.createElement('canvas');
+      prevCv.width = 180; prevCv.height = 180;
+      prevCv.getContext('2d').drawImage(off, 0, 0, 180, 180);
+      off.width = 0; off.height = 0;
+      resetSingleConsistencySlot(idx);
+      const sl = state.consistencySlots[idx];
+      sl.w = sw; sl.h = sh; sl.rgba = rgba; sl.previewCv = prevCv;
+      render();
+      announce(`Loaded photo into consistency slot ${{idx + 1}}. Tap cheek skin to sample.`);
+    }} catch (_) {{
+      announce('Could not decode photo for consistency slot.');
+    }}
+  }}));
+
+  tabContent.querySelectorAll('[data-cons-mode]').forEach(btn => btn.addEventListener('click', () => {{
+    const [idxStr, mode] = btn.dataset.consMode.split(':');
+    state.consistencySlots[+idxStr].target = mode;
+    render();
+  }}));
+
+  tabContent.querySelectorAll('[data-cons-retake]').forEach(btn => btn.addEventListener('click', () => {{
+    const idx = +btn.dataset.consRetake;
+    resetSingleConsistencySlot(idx);
+    render();
+    announce(`Cleared slot ${{idx + 1}}.`);
+  }}));
+
+  for (let idx = 0; idx < 3; idx++) {{
+    const cv = document.getElementById('consCanvas_' + idx);
+    if (!cv) continue;
+    const sampleAt = (normX, normY) => {{
+      const sl = state.consistencySlots[idx];
+      if (!sl || !sl.rgba) return;
+      const px = Math.max(0, Math.min(sl.w - 1, Math.round(normX * sl.w)));
+      const py = Math.max(0, Math.min(sl.h - 1, Math.round(normY * sl.h)));
+      if (sl.target === 'ref') sl.refPt = {{ x: px, y: py }};
+      else sl.cheekPt = {{ x: px, y: py }};
+      recomputeConsistencySlot(idx);
+      render();
+      announce(sl.season ? `Slot ${{idx + 1}} sampled: ${{sl.season}}` : `Slot ${{idx + 1}} reference sampled.`);
+    }};
+    cv.addEventListener('click', (e) => {{
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      sampleAt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    }});
+    cv.addEventListener('keydown', (e) => {{
+      if (e.key === 'Enter' || e.key === ' ') {{
+        e.preventDefault();
+        sampleAt(0.5, 0.5);
+      }}
+    }});
+  }}
+
+  document.getElementById('calcTrustScoreBtn').addEventListener('click', () => {{
+    const ready = state.consistencySlots.filter(s => s.season && s.skinLab).map(s => ({{
+      label: s.label,
+      season: s.season,
+      family: s.family,
+      lab: s.skinLab,
+      castLevel: s.castLevel,
+      castFixApplied: s.castFixApplied
+    }}));
+    if (ready.length < 2) return;
+    const computed = GlowViral.computeTrustScore(ready, THRESHOLDS, activeRec.season);
+    computed.createdAt = new Date().toISOString();
+    state.consistencyKeepNote = '';
+    if (sharedStore) sharedStore.saveConsistency(computed);
+    render();
+    announce(`Trust Score ${{computed.trustScore}} out of 100: ${{computed.label}}.`);
+  }});
+
+  document.getElementById('clearConsistencyBtn').addEventListener('click', () => {{
+    for (let i = 0; i < 3; i++) resetSingleConsistencySlot(i);
+    state.consistencyKeepNote = '';
+    if (sharedStore) sharedStore.clearConsistency();
+    render();
+    announce('Consistency check cleared.');
+  }});
+
+  if (document.getElementById('useStableSeasonBtn') && savedCheck) {{
+    document.getElementById('useStableSeasonBtn').addEventListener('click', () => {{
+      const sObj = SEASONS.find(s => s.season_name === savedCheck.stableSeason) || SEASONS[0];
+      const idx = SEASONS.indexOf(sObj);
+      if (idx >= 0) {{ state.seasonIdx = idx; state.seasonChosenOnce = true; updatePersistentBar(); }}
+      saveResultRecord({{
+        season: sObj.season_name,
+        runnerUp: sObj.runner_up,
+        confidence: savedCheck.trustScore >= 80 ? 'Clear' : 'Leaning',
+        method: 'manual',
+        candidates: [sObj.season_name, sObj.runner_up],
+        votes: {{ A: 1, B: 0, tie: 0 }},
+        note: `Updated from Consistency Check (Trust Score ${{savedCheck.trustScore}})`
+      }});
+    }});
+  }}
+  if (document.getElementById('keepCurrentSeasonBtn')) {{
+    document.getElementById('keepCurrentSeasonBtn').addEventListener('click', () => {{
+      state.consistencyKeepNote = `Kept ${{activeRec.season}} as your active direction.`;
+      render();
+      announce(state.consistencyKeepNote);
+    }});
+  }}
+}}
+
+// ---------------------------------------------------------------------------
 // F7: Saved Results & My Palette PDF / Image Export
 // ---------------------------------------------------------------------------
 function renderMyPalette() {{
@@ -1761,7 +2578,7 @@ function renderMyPalette() {{
   const activeSeason = activeRec ? (SEASONS.find(s => s.season_name === activeRec.season) || SEASONS[state.seasonIdx]) : SEASONS[state.seasonIdx];
 
   const listHTML = all.length === 0
-    ? `<div class="shortlist-box">No saved results yet. Choose a season in Tab 3 or complete Settle-It in Tab 5, then click <strong>Save to My Palette</strong>.</div>`
+    ? `<div class="shortlist-box">No saved results yet. Save a season first (Tab 3 or Settle-It), then come back. <div style="margin-top:8px;"><button type="button" class="btn btn-gold btn-sm" id="myPaletteGoTab3Btn">Go to Tab 3: All 16 Seasons &rarr;</button></div></div>`
     : `<div class="no-print" style="margin-bottom:14px;">
         ${{all.map(r => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border:1px solid var(--sand);border-radius:8px;margin-bottom:6px;">
           <div><strong>${{r.season}}</strong> (Runner-up: ${{r.runnerUp}} · ${{r.confidence}}) <span style="font-size:12px;color:var(--espresso);">${{r.createdAt.slice(0,10)}}${{r.note ? ' · ' + r.note.replace(/</g,'&lt;') : ''}}</span></div>
@@ -1801,6 +2618,8 @@ function renderMyPalette() {{
             </label>
             <button type="button" class="btn btn-gold btn-sm" id="savePalettePdfBtn">Save as PDF</button>
             <button type="button" class="btn btn-sm" id="savePaletteImgBtn">Save as Image (PNG)</button>
+            ${{{passport_palette_btn_js}}}
+            ${{{reveal_palette_btn_js}}}
             <a class="btn btn-secondary btn-sm" href="../blueprint/?season=${{encodeURIComponent(activeSeason.season_name)}}">Open Colour &amp; Beauty Blueprint &rarr;</a>
             <a class="btn btn-secondary btn-sm" href="../app/#reportSection">Personal Report &rarr;</a>
           </div>
@@ -1871,6 +2690,11 @@ function renderMyPalette() {{
   document.getElementById('savePaletteImgBtn').addEventListener('click', () => {{
     exportFullPalettePng(activeSeason, activeRec);
   }});
+  if (document.getElementById('myPaletteGoTab3Btn')) {{
+    document.getElementById('myPaletteGoTab3Btn').addEventListener('click', () => activateTab('seasons', true));
+  }}
+  {passport_palette_bind_js}
+  {reveal_palette_bind_js}
 }}
 
 function exportFullPalettePng(s, rec) {{
@@ -2179,6 +3003,12 @@ function closeModal() {{
   modal.classList.remove('open');
   if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') lastFocusedBeforeModal.focus();
 }}
+
+// ---------------------------------------------------------------------------
+// Feature C (Colour Passport) & Feature A (9:16 Drape Reveal Video + Fallback)
+// ---------------------------------------------------------------------------
+{passport_runtime_js}
+{reveal_runtime_js}
 
 document.getElementById('downloadCardBtn').addEventListener('click', (ev) => {{
   const s = SEASONS[state.seasonIdx];
